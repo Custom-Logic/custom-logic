@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reliability lessons from operating a live procurement data platform: ingestion, data quality, recovery, notifications and operational visibility.">
+<link rel="canonical" href="https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/">
+<meta property="og:title" content="Reliability lessons from operating a live data platform">
+<meta property="og:description" content="What operating production software teaches about data quality and recovery.">
+<meta property="og:url" content="https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/">
+<meta property="og:type" content="article">
+<title>Reliability lessons from operating a live data platform | Custom Logic</title>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reliability lessons from operating a live data platform","description":"What operating production software teaches about data quality and recovery.","author":{"@type":"Organization","name":"Custom Logic Editorial"},"publisher":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/" aria-label="Custom Logic home"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a aria-current="page" href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="section">
+<div class="wrap prose">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><a href="/insights/software-engineering/">Software engineering</a></p>
+<div class="article-header">
+<span class="tag">Software engineering</span>
+<h1 style="margin-top:16px">Reliability lessons from operating a live data platform</h1>
+<p class="lead">Most reliability problems in a data platform are not dramatic outages. They are quiet failures in ingestion, data quality and recovery that erode trust over time.</p>
+<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>5 min read</span></div>
+</div>
+<h2>Ingestion needs to be observable</h2>
+<p>A scheduled pipeline that fails silently is worse than one that fails loudly. Track each run, record counts and surface anomalies. If a source changes shape, the platform should notice before customers do.</p>
+<ul>
+<li>Record the outcome of every ingestion run.</li>
+<li>Alert on missing or unexpectedly small batches.</li>
+<li>Keep source timestamps and update history.</li>
+<li>Make reprocessing safe and repeatable.</li>
+</ul>
+<h2>Data quality is a product feature</h2>
+<p>Users judge a data platform by what they can find and trust. Normalisation, deduplication and clear handling of missing values are not back-office chores; they are the product.</p>
+<h2>Design for recovery</h2>
+<p>Production systems fail in mundane ways: a timeout, a partial write, a provider change. Recovery should be planned, tested and visible. A platform that can explain what happened and restore a known-good state earns trust.</p>
+<h2>Notifications are part of reliability</h2>
+<p>Alerts and updates only work if they are timely and accurate. A late or noisy notification is a reliability failure even when the underlying data is correct.</p>
+<h2>What operating Tenders-SA taught us</h2>
+<p>Running a live procurement platform reinforced a simple lesson: improve data quality, workflow clarity and operational visibility before adding features. Those fundamentals determine whether the product is useful on a normal day, not only in a demo.</p>
+<h2>Sources and further reading</h2>
+<p>Custom Logic engineering experience from operating Tenders-SA; published Tenders-SA engineering material on the Developer API and application workspace.</p>
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic Editorial</strong>
+<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating Tenders-SA.</p>
+</div>
+</div>
+<div class="related">
+<p class="eyebrow">Related</p>
+<p><a class="link-arrow" href="/insights/software-engineering/scalable-saas-south-africa/">Building scalable SaaS platforms in South Africa →</a></p>
+<p><a class="link-arrow" href="/engineering/">Custom Logic engineering overview →</a></p>
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African technology company delivering software development projects and applied artificial intelligence.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+</div>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>

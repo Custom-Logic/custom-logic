@@ -1,1 +1,145 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How Custom Logic built and operates Tenders-SA, a live procurement intelligence platform."><link rel="canonical" href="https://customlogic.tech/work/tenders-sa/"><title>Tenders-SA case study | Custom Logic</title><link rel="stylesheet" href="/site.css"></head><body><main><section class="page-hero"><div class="wrap page-intro"><p class="eyebrow">Case study · Live product</p><h1>Tenders-SA turns procurement information into a connected workflow.</h1><p class="lead">Custom Logic built and operates the live procurement intelligence platform for South African suppliers.</p><a class="button" href="https://www.tenders-sa.org/">Explore Tenders-SA ↗</a></div></section><section class="section"><div class="wrap company-facts"><div><span>Industry</span><strong>Public procurement intelligence</strong></div><div><span>Market</span><strong>South Africa</strong></div><div><span>Status</span><strong>Live and operating</strong></div><div><span>Traction</span><strong>2,000+ registered users, September 2026</strong></div></div></section><section class="section section-muted"><div class="wrap story"><div><p class="eyebrow">The product</p><h2>From discovery to prepared response.</h2></div><div class="story-copy"><p>Tenders-SA helps suppliers discover OCPO procurement opportunities, understand requirements, assess company readiness, track procurement intelligence and prepare applications.</p><p>Its connected capabilities include search and filtering, Tender Radar, document intelligence, Company Intelligence and award data, Supplier Readiness, Procurement Watch, Application Workspace, subscriptions and supported AI-assistant integrations.</p></div></div></section><section class="section"><div class="wrap card-grid"><article class="card"><span class="card-tag">AUTHORITATIVE DATA</span><h3>OCPO tender data</h3><p>Authoritative procurement data becomes structured search, tender discovery and supplier-facing workflows.</p></article><article class="card"><span class="card-tag">INTELLIGENCE</span><h3>Government signals</h3><p>Separate government intelligence sources provide policy, audit, enforcement and gazette context.</p></article><article class="card"><span class="card-tag">OPERATIONS</span><h3>Live product delivery</h3><p>Scheduled processing, document analysis, accounts, permissions, payments, notifications and recovery support the platform.</p></article></div></section><section class="section section-muted"><div class="wrap cta"><div class="cta-copy"><p class="eyebrow">Build a similar platform</p><h2>Need to turn difficult data and workflows into usable software?</h2></div><a class="button" href="/contact/?intent=build-product">Build with Custom Logic</a></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How Custom Logic built and operates Tenders-SA: the problem, engineering challenge, architecture, results and lessons from a live platform.">
+<link rel="canonical" href="https://customlogic.tech/work/tenders-sa/">
+<meta property="og:title" content="Tenders-SA case study | Custom Logic">
+<meta property="og:description" content="From fragmented procurement data to a connected supplier workflow.">
+<meta property="og:url" content="https://customlogic.tech/work/tenders-sa/">
+<meta property="og:type" content="article">
+<title>Tenders-SA case study | Custom Logic</title>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tenders-SA case study","description":"How Custom Logic built and operates a live procurement intelligence platform.","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"publisher":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"mainEntityOfPage":"https://customlogic.tech/work/tenders-sa/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/" aria-label="Custom Logic home"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a aria-current="page" href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero">
+<div class="wrap page-intro">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/work/">Case Studies</a><span>/</span>Tenders-SA</p>
+<p class="eyebrow">Case study · Live product</p>
+<h1>Tenders-SA turns procurement information into a connected workflow.</h1>
+<p class="lead">Custom Logic built and operates the live procurement intelligence platform for South African suppliers.</p>
+<div class="actions" style="margin-top:24px">
+<a class="button" href="https://www.tenders-sa.org/" rel="noopener">Explore Tenders-SA ↗</a>
+<a class="button ghost" href="/products/tenders-sa/">Product overview</a>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="meta-grid">
+<div><span>Industry</span><strong>Public procurement</strong></div>
+<div><span>Market</span><strong>South Africa</strong></div>
+<div><span>Status</span><strong>Live and operating</strong></div>
+<div><span>Traction</span><strong>2,000+ users, September 2026</strong></div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="wrap prose">
+<h2>1. The problem</h2>
+<p>South African suppliers had to track opportunities across fragmented sources, interpret demanding tender documents and move from discovery to a credible response with limited time and specialist support. The information existed, but the workflow did not: discovery, requirements, readiness and preparation lived in different places.</p>
+<p>Tenders-SA was built to connect that journey into one product.</p>
+<h2>2. The engineering challenge</h2>
+<p>The platform had to ingest frequent procurement data and turn it into structured, searchable information without losing accuracy. It also had to support document extraction, analysis, user accounts, permissions, subscriptions, notifications and the operational recovery a live product needs.</p>
+<p>AI assistance added a further constraint: any generated or summarised material had to remain grounded and subject to human review. The system could not present generation as autonomous decision-making.</p>
+<h2>3. Architecture and approach</h2>
+<p>We separated the concerns of the platform:</p>
+<ul>
+<li><strong>Data ingestion and normalisation</strong> from authoritative OCPO/OCDS procurement sources.</li>
+<li><strong>A separate intelligence pipeline</strong> for official policy, audit, enforcement and gazette signals.</li>
+<li><strong>Structured search and filtering</strong> by category, province, organisation and company fit.</li>
+<li><strong>Document processing</strong> for requirements and tender detail.</li>
+<li><strong>User and company accounts</strong> with permissions, readiness data and application workspaces.</li>
+<li><strong>Subscription and entitlement management</strong> for paid access.</li>
+<li><strong>Scheduled processing and notifications</strong> for timely updates and alerts.</li>
+</ul>
+<h2>4. Technologies used</h2>
+<p>The platform combines edge/serverless delivery, relational data storage, search and filtering, document processing, AI-assisted analysis, payment integration, authenticated APIs and production monitoring. Specific infrastructure details remain private for security reasons.</p>
+<h2>5. Implementation</h2>
+<p>We built the product in useful increments: establish reliable ingestion and search first, then add procurement intelligence, document analysis, readiness and application workflows, and continuously improve data quality and reliability using production evidence.</p>
+<p>Operation is part of the implementation. Scheduled processing, recovery and support are treated as product features, not post-launch extras.</p>
+<h2>6. Results and outcomes</h2>
+<p>Tenders-SA is a live product with real paying customers and more than 2,000 registered users as of September 2026. It gives suppliers a single route from opportunity discovery to a prepared response, and gives Custom Logic a production platform on which to test product, data and AI decisions.</p>
+<h2>7. Lessons learned</h2>
+<p>Data quality, clear workflows and reliable operations matter more than feature volume. Grounded AI assistance is most useful when it helps people understand requirements, not when it tries to replace their judgement. Owning the product end to end keeps those lessons honest.</p>
+</div>
+</section>
+<section class="section section-muted">
+<div class="wrap story">
+<div>
+<p class="eyebrow">Related</p>
+<h2>Explore the product and the research.</h2>
+</div>
+<div class="story-copy">
+<p><a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p>
+<p><a class="link-arrow" href="/insights/procurement-technology/how-procurement-intelligence-works/">How procurement intelligence works →</a></p>
+<p><a class="link-arrow" href="/insights/tenders-sa-engineering/">Published Tenders-SA engineering material →</a></p>
+</div>
+</div>
+</section>
+<section class="section section-dark">
+<div class="wrap cta">
+<div class="cta-copy">
+<p class="eyebrow">Build a similar platform</p>
+<h2>Need to turn difficult data and workflows into usable software?</h2>
+<p class="lead">Talk to the team that built and operates Tenders-SA.</p>
+</div>
+<a class="button" href="/contact/?intent=build-product">Build with Custom Logic</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African technology company delivering software development projects and applied artificial intelligence.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+</div>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>

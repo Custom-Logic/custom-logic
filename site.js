@@ -1,1 +1,161 @@
-(() => {const menuButton=document.querySelector('[data-menu-button]');const menu=document.querySelector('[data-menu]');if(menuButton&&menu){const close=()=>{menu.dataset.open='false';menuButton.setAttribute('aria-expanded','false')};menuButton.addEventListener('click',()=>{const open=menu.dataset.open!=='true';menu.dataset.open=String(open);menuButton.setAttribute('aria-expanded',String(open))});menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));document.addEventListener('keydown',event=>{if(event.key==='Escape')close()})}const form=document.querySelector('[data-contact-form]');if(form){const requestedIntent=new URLSearchParams(location.search).get('intent');const intent=form.elements.intent;if(requestedIntent&&intent?.querySelector(`option[value="${requestedIntent}"]`))intent.value=requestedIntent;form.addEventListener('submit',event=>{event.preventDefault();let valid=true;form.querySelectorAll('[required]').forEach(field=>{const error=document.querySelector(`#${field.id}-error`);if(!field.checkValidity()){valid=false;field.setAttribute('aria-invalid','true');if(error)error.textContent=field.type==='checkbox'?'Consent is required before continuing.':field.validity.typeMismatch?'Enter a valid email address.':'Please complete this field.'}else{field.removeAttribute('aria-invalid');if(error)error.textContent=''}});if(!valid){form.querySelector('[aria-invalid=true]')?.focus();return}document.querySelector('[data-form-status]').hidden=false;form.querySelector('[data-form-status]').focus()})}})();
+(() => {
+  const track = (name, params = {}) => {
+    const payload = { event: name, ...params };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+    if (typeof window.plausible === 'function') window.plausible(name, { props: params });
+    document.dispatchEvent(new CustomEvent('cl:analytics', { detail: payload }));
+  };
+  window.clTrack = track;
+
+  const menuButton = document.querySelector('[data-menu-button]');
+  const menu = document.querySelector('[data-menu]');
+
+  if (menuButton && menu) {
+    const setOpen = (open) => {
+      menu.dataset.open = String(open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
+
+    menuButton.addEventListener('click', () => {
+      setOpen(menu.dataset.open !== 'true');
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (menu.dataset.open !== 'true') return;
+      if (menu.contains(event.target) || menuButton.contains(event.target)) return;
+      setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.dataset.open === 'true') {
+        setOpen(false);
+        menuButton.focus();
+      }
+    });
+
+    const wide = window.matchMedia('(min-width: 881px)');
+    wide.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+
+  const path = location.pathname;
+  const onInsights = path.startsWith('/insights/');
+  const productDomains = [
+    { pattern: 'tenders-sa.org', product: 'Tenders-SA' },
+    { pattern: 'aitenderssa.co.za', product: 'AI Tenders SA' },
+    { pattern: 'psirasecurity.co.za', product: 'PSiRA Security' }
+  ];
+
+  document.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const href = link.getAttribute('href') || '';
+      const external = productDomains.find((item) => href.includes(item.pattern));
+      if (external) {
+        track('external_product_click', { product: external.product, page: path });
+        return;
+      }
+      if (href.startsWith('/work/') && href !== '/work/') {
+        track('product_case_study_opened', { case_study: href, page: path });
+        return;
+      }
+      if (onInsights && href.startsWith('/products/')) {
+        track('insight_to_product', { destination: href, page: path });
+        return;
+      }
+      if (onInsights && href.startsWith('/services/')) {
+        track('insight_to_service', { destination: href, page: path });
+        return;
+      }
+      if (!onInsights && href.startsWith('/services/')) {
+        track('service_selected', { destination: href, page: path });
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-print-report]').forEach((button) => {
+    button.addEventListener('click', () => {
+      track('research_download', { report: button.dataset.report || document.title });
+      window.print();
+    });
+  });
+
+  document.querySelectorAll('[data-copy-citation]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const panel = button.closest('.panel');
+      const target = panel?.querySelector('[data-citation]');
+      const text = target?.textContent.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = 'Copy citation'; }, 2000);
+      } catch {
+        button.textContent = 'Select and copy';
+      }
+    });
+  });
+
+  const form = document.querySelector('[data-contact-form]');
+  if (form) {
+    const requestedIntent = new URLSearchParams(location.search).get('intent');
+    const intent = form.elements.intent;
+    if (requestedIntent && intent?.querySelector(`option[value="${requestedIntent}"]`)) {
+      intent.value = requestedIntent;
+    }
+
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      track('project_enquiry_started', { intent: intent?.value || '' });
+    };
+    form.addEventListener('focusin', start);
+    form.addEventListener('input', start);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let valid = true;
+      form.querySelectorAll('[required]').forEach((field) => {
+        const error = document.querySelector(`#${field.id}-error`);
+        if (!field.checkValidity()) {
+          valid = false;
+          field.setAttribute('aria-invalid', 'true');
+          if (error) {
+            error.textContent = field.type === 'checkbox'
+              ? 'Consent is required before continuing.'
+              : field.validity.typeMismatch
+                ? 'Enter a valid email address.'
+                : 'Please complete this field.';
+          }
+        } else {
+          field.removeAttribute('aria-invalid');
+          if (error) error.textContent = '';
+        }
+      });
+      if (!valid) {
+        form.querySelector('[aria-invalid="true"]')?.focus();
+        return;
+      }
+      const selected = intent?.value || '';
+      if (selected === 'partnership') {
+        track('partnership_enquiry_submitted', { intent: selected });
+      } else if (selected === 'enterprise-tenders') {
+        track('enterprise_enquiry_submitted', { intent: selected });
+      } else {
+        track('project_enquiry_submitted', { intent: selected });
+      }
+      const status = form.querySelector('[data-form-status]');
+      if (status) {
+        status.hidden = false;
+        status.focus();
+      }
+    });
+  }
+})();

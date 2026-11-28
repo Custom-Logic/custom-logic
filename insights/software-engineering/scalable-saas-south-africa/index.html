@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practical lessons on building scalable SaaS platforms in South Africa: architecture, data, payments, operations and the constraints that matter locally.">
+<link rel="canonical" href="https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/">
+<meta property="og:title" content="Building scalable SaaS platforms in South Africa">
+<meta property="og:description" content="Architecture and operational lessons from running production software in a local market.">
+<meta property="og:url" content="https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/">
+<meta property="og:type" content="article">
+<title>Building scalable SaaS platforms in South Africa | Custom Logic</title>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building scalable SaaS platforms in South Africa","description":"Architecture and operational lessons from running production software in a local market.","author":{"@type":"Organization","name":"Custom Logic Editorial"},"publisher":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/" aria-label="Custom Logic home"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a aria-current="page" href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="section">
+<div class="wrap prose">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><a href="/insights/software-engineering/">Software engineering</a></p>
+<div class="article-header">
+<span class="tag">Software engineering</span>
+<h1 style="margin-top:16px">Building scalable SaaS platforms in South Africa</h1>
+<p class="lead">Scalable software is less about a fashionable stack and more about data quality, clear operations and decisions that still hold when real customers arrive.</p>
+<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>6 min read</span></div>
+</div>
+<h2>Start with the operating constraints</h2>
+<p>South African products operate under particular constraints: variable connectivity, data costs, payment integrations, and customers who need dependable support. Good architecture reduces the impact of those constraints rather than ignoring them.</p>
+<p>That means responsive interfaces, sensible caching, clear failure states, and operations that do not assume perfect connectivity.</p>
+<h2>Architecture that ages well</h2>
+<ul>
+<li><strong>Serverless or edge delivery</strong> where it reduces operational overhead.</li>
+<li><strong>Relational data</strong> for structured business records and reporting.</li>
+<li><strong>Search and filtering</strong> for large, browsable information sets.</li>
+<li><strong>Scheduled processing</strong> for ingestion and recurring work.</li>
+<li><strong>Observability</strong> so problems are visible before customers report them.</li>
+<li><strong>Billing and entitlements</strong> designed into the product, not bolted on.</li>
+</ul>
+<h2>Scaling in practice</h2>
+<p>Most early scaling problems are not infrastructure problems. They are data-quality problems, unclear permissions and workflows that break under exceptions. Investing in normalisation, access control and recovery pays back long before traffic becomes the constraint.</p>
+<p>It also helps to separate concerns: ingestion, application logic, documents, billing and notifications each fail in different ways. Keeping those boundaries clean makes the system easier to operate and improve.</p>
+<h2>Build for operation</h2>
+<p>A product is not finished at launch. Monitoring, recovery, support and incremental improvement are part of the engineering. Teams that treat operations as a feature tend to ship more confidently because they can see and fix what matters.</p>
+<h2>How Tenders-SA reflects this</h2>
+<p>Tenders-SA combines ingestion of authoritative procurement data, structured search, document analysis, accounts and permissions, subscriptions and scheduled processing. Operating it has reinforced that data quality and reliability matter more than feature volume.</p>
+<h2>Sources and further reading</h2>
+<p>Custom Logic engineering experience from operating Tenders-SA; Cloudflare Workers and D1 documentation referenced in our published Tenders-SA engineering material.</p>
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic Editorial</strong>
+<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating Tenders-SA.</p>
+</div>
+</div>
+<div class="related">
+<p class="eyebrow">Related</p>
+<p><a class="link-arrow" href="/engineering/">Custom Logic engineering overview →</a></p>
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/company/technology/">Technology and infrastructure →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African technology company delivering software development projects and applied artificial intelligence.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+</div>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>

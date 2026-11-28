@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A technical deep dive into the procurement data pipeline behind Tenders-SA: ingestion, validation, normalisation, search and operational monitoring.">
+<link rel="canonical" href="https://customlogic.tech/work/procurement-data-pipeline/">
+<meta property="og:title" content="Procurement data pipeline | Custom Logic">
+<meta property="og:description" content="From OCDS records to useful, searchable procurement intelligence.">
+<meta property="og:url" content="https://customlogic.tech/work/procurement-data-pipeline/">
+<meta property="og:type" content="article">
+<title>Procurement data pipeline | Technical deep dive | Custom Logic</title>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Procurement data pipeline","description":"A technical deep dive into the data pipeline behind Tenders-SA.","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"publisher":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"mainEntityOfPage":"https://customlogic.tech/work/procurement-data-pipeline/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/" aria-label="Custom Logic home"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a aria-current="page" href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero">
+<div class="wrap page-intro">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/work/">Case Studies</a><span>/</span>Procurement data pipeline</p>
+<p class="eyebrow">Technical deep dive</p>
+<h1>From OCDS records to useful procurement intelligence.</h1>
+<p class="lead">A technical view of the ingestion, normalisation and search work behind Tenders-SA, without exposing sensitive infrastructure.</p>
+<div class="actions" style="margin-top:24px">
+<a class="button" href="/work/tenders-sa/">Tenders-SA case study</a>
+<a class="button ghost" href="/products/tenders-sa/">Product overview</a>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="meta-grid">
+<div><span>Domain</span><strong>Data engineering</strong></div>
+<div><span>Platform</span><strong>Tenders-SA</strong></div>
+<div><span>Status</span><strong>In production</strong></div>
+<div><span>Market</span><strong>South Africa</strong></div>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="wrap prose">
+<h2>1. The problem</h2>
+<p>Published procurement data is not automatically usable. Records arrive with inconsistent categories, variable document availability and fields that do not line up across sources. A supplier needs search, not a raw feed; the gap between the two is engineering.</p>
+<h2>2. The engineering challenge</h2>
+<p>The pipeline had to ingest frequently, validate what arrived, normalise records into a consistent shape and keep search results current. It also had to preserve enough source context to let users check the underlying information, while handling missing documents and partial records honestly.</p>
+<h2>3. Architecture and approach</h2>
+<p>We separated the pipeline into clear stages:</p>
+<ul>
+<li><strong>Ingestion</strong> of authoritative OCPO/OCDS procurement data on a schedule.</li>
+<li><strong>Validation</strong> of schema, required fields and document availability.</li>
+<li><strong>Normalisation</strong> of categories, organisations, provinces and identifiers.</li>
+<li><strong>Storage</strong> of structured records with source and update history.</li>
+<li><strong>Search</strong> across category, province, organisation and company fit.</li>
+<li><strong>Intelligence</strong> from a separate pipeline for policy, audit, enforcement and gazette signals.</li>
+</ul>
+<p>Keeping these stages distinct makes failures easier to locate and reprocessing safer.</p>
+<h2>4. Technologies used</h2>
+<p>The system uses edge/serverless delivery, relational data storage, scheduled processing, document extraction, search and filtering, and production monitoring. Specific infrastructure and security details remain private.</p>
+<h2>5. Implementation</h2>
+<p>We delivered the pipeline in increments: reliable ingestion and search first, then normalisation refinements, document handling and intelligence features. Each increment included checks for freshness, completeness and duplicates so that quality problems surfaced early rather than in user reports.</p>
+<h2>6. Results and outcomes</h2>
+<p>The pipeline supports the live Tenders-SA platform, which has more than 2,000 registered users as of September 2026. We do not publish separate pipeline throughput metrics; the meaningful result is that suppliers can discover and act on procurement information in one connected workflow.</p>
+<h2>7. Lessons learned</h2>
+<p>Data quality and observability matter more than throughput. Backfills and reprocessing should be routine, not heroic. And the product should be honest about missing documents and partial data rather than hiding gaps behind a polished interface.</p>
+</div>
+</section>
+<section class="section section-muted">
+<div class="wrap story">
+<div>
+<p class="eyebrow">Related</p>
+<h2>Explore the platform and the insights.</h2>
+</div>
+<div class="story-copy">
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/insights/data-intelligence/data-quality-checks-procurement/">Data quality checks for procurement pipelines →</a></p>
+<p><a class="link-arrow" href="/company/technology/">Technology and infrastructure →</a></p>
+</div>
+</div>
+</section>
+<section class="section section-dark">
+<div class="wrap cta">
+<div class="cta-copy">
+<p class="eyebrow">Data engineering</p>
+<h2>Need to turn inconsistent data into a dependable product?</h2>
+<p class="lead">Talk to us about ingestion, normalisation and search for your domain.</p>
+</div>
+<a class="button" href="/contact/?intent=build-product">Start a project</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African technology company delivering software development projects and applied artificial intelligence.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+</div>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>

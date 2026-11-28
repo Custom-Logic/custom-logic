@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practical data quality checks for procurement pipelines: schema, completeness, uniqueness, freshness, referential integrity and anomaly monitoring.">
+<link rel="canonical" href="https://customlogic.tech/insights/data-intelligence/data-quality-checks-procurement/">
+<meta property="og:title" content="Data quality checks for procurement pipelines">
+<meta property="og:description" content="The checks that stop quiet data failures from eroding trust.">
+<meta property="og:url" content="https://customlogic.tech/insights/data-intelligence/data-quality-checks-procurement/">
+<meta property="og:type" content="article">
+<title>Data quality checks for procurement pipelines | Custom Logic</title>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Data quality checks for procurement pipelines","description":"Practical data quality checks for procurement data platforms.","author":{"@type":"Organization","name":"Custom Logic Editorial"},"publisher":{"@type":"Organization","name":"Custom Logic SA Pty Ltd"},"datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":"https://customlogic.tech/insights/data-intelligence/data-quality-checks-procurement/"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/" aria-label="Custom Logic home"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a aria-current="page" href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="section">
+<div class="wrap prose">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><a href="/insights/data-intelligence/">Data intelligence</a></p>
+<div class="article-header">
+<span class="tag">Data intelligence</span>
+<h1 style="margin-top:16px">Data quality checks for procurement pipelines</h1>
+<p class="lead">A procurement platform is only as good as the data flowing through it. These checks catch the quiet failures that erode trust.</p>
+<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>5 min read</span></div>
+</div>
+<h2>Why checks are not optional</h2>
+<p>Procurement data changes shape. Sources update, fields go missing and documents vary. Without checks, a pipeline can keep running while producing incomplete or misleading results. People then lose confidence in the platform, often without knowing why.</p>
+<h2>Six checks worth implementing</h2>
+<ul>
+<li><strong>Schema checks.</strong> Confirm expected fields and types. Fail loudly when a source changes unexpectedly.</li>
+<li><strong>Completeness checks.</strong> Measure how many records have the fields required for search and readiness.</li>
+<li><strong>Uniqueness checks.</strong> Detect duplicates created by repeated ingestion or inconsistent identifiers.</li>
+<li><strong>Freshness checks.</strong> Confirm that new data arrived within the expected window.</li>
+<li><strong>Referential checks.</strong> Ensure links between tenders, organisations and documents resolve.</li>
+<li><strong>Anomaly checks.</strong> Flag unusual drops or spikes in record counts that may indicate a broken source.</li>
+</ul>
+<h2>Handle failures deliberately</h2>
+<p>A failed check should lead to a defined response: block the bad data, quarantine it, alert an operator or mark it as incomplete. Silent acceptance is the worst option because it turns a detectable problem into a trust problem.</p>
+<h2>Make quality visible</h2>
+<p>Expose freshness and completeness where users can see them. A supplier should be able to tell whether a result set is current and whether a document is available. Visible quality builds confidence; hidden quality does not.</p>
+<h2>How Tenders-SA applies this</h2>
+<p>Tenders-SA ingests authoritative OCPO/OCDS procurement data and normalises it into structured records. Reliable ingestion, document availability and freshness are treated as product concerns, not back-office details.</p>
+<h2>Sources and further reading</h2>
+<p>Office of the Chief Procurement Officer (National Treasury), OCDS procurement publications; Custom Logic product experience from operating Tenders-SA.</p>
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic Editorial</strong>
+<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating Tenders-SA.</p>
+</div>
+</div>
+<div class="related">
+<p class="eyebrow">Related</p>
+<p><a class="link-arrow" href="/insights/data-intelligence/public-procurement-data-intelligence/">Turning public procurement data into useful intelligence →</a></p>
+<p><a class="link-arrow" href="/resources/research/digital-public-procurement-sa/">The State of Digital Public Procurement in South Africa →</a></p>
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African technology company delivering software development projects and applied artificial intelligence.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+</div>
+</footer>
+<script src="/site.js"></script>
+</body>
+</html>

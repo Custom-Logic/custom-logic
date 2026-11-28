@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
+
+Disallow: /admin/
+Disallow: /transfer/
+Disallow: /docs/
+Disallow: /prompts/
+Disallow: /blog_content/
+Disallow: /blog_templates/
+
 Sitemap: https://customlogic.tech/sitemap.xml
