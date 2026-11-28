@@ -30,7 +30,7 @@ Custom Logic Research & Intelligence publishes original research, technical guid
 | **Tenders-SA** | **Available · actively developed** | AI-powered procurement intelligence and tender matching/application platform for South African suppliers. Aggregates official OCDS/OCPO tender data and supports discovery, readiness and application workflows. Passed **2,000+ registered users in September 2026**. | [tenders-sa.org](https://www.tenders-sa.org/) · [Case study](https://customlogic.tech/work/tenders-sa/) |
 | **AI Tenders SA** | Available | Practical AI tender guidance, readiness checks and returnable document tools for South African suppliers. | [aitenderssa.co.za](https://aitenderssa.co.za/) · [Repository](https://github.com/Tenders-SA/satendersai) |
 | **PSiRA Security** | Available | PSiRA compliance, security workforce verification and tender readiness for South African security companies. | [psirasecurity.co.za](https://psirasecurity.co.za/) · [Case study](https://customlogic.tech/work/psira-security/) |
-| **UniLedger** | Available | Web platform for company transactions and ledger records. | [uniledger.co.za](https://uniledger.co.za/) |
+| **UniLedger** | Available | Bookkeeping for South African businesses: bank statement import, clean books, VAT schedules, management reports and accountant collaboration. | [uniledger.co.za](https://uniledger.co.za/) · [Product overview](https://customlogic.tech/products/uniledger/) |
 | **Custom Logic website** | Available | The corporate site for the company, its products, engineering, research and insights. | [customlogic.tech](https://customlogic.tech/) · [Repository](https://github.com/Custom-Logic/custom-logic) |
 
 ## Tenders-SA developer platform and data
