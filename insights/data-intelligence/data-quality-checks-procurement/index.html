@@ -63,7 +63,7 @@
 <span class="tag">Data intelligence</span>
 <h1 style="margin-top:16px">Data quality checks for procurement pipelines</h1>
 <p class="lead">A procurement platform is only as good as the data flowing through it. These checks catch the quiet failures that erode trust.</p>
-<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>5 min read</span></div>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
 <h2>Why checks are not optional</h2>
 <p>Procurement data changes shape. Sources update, fields go missing and documents vary. Without checks, a pipeline can keep running while producing incomplete or misleading results. People then lose confidence in the platform, often without knowing why.</p>
@@ -82,13 +82,18 @@
 <p>Expose freshness and completeness where users can see them. A supplier should be able to tell whether a result set is current and whether a document is available. Visible quality builds confidence; hidden quality does not.</p>
 <h2>How Tenders-SA applies this</h2>
 <p>Tenders-SA ingests authoritative OCPO/OCDS procurement data and normalises it into structured records. Reliable ingestion, document availability and freshness are treated as product concerns, not back-office details.</p>
+<h2>Checks that catch quiet data failures</h2>
+<p>Validate the schema first. Missing identifiers, impossible dates, unknown province codes and broken document links should fail before a record reaches search. Then check relationships: does the buyer exist, does the award point to a real tender, does the document belong to the right opportunity?</p>
+<p>Look for duplicates and near-duplicates. Procurement data often contains the same opportunity under slightly different titles, reference numbers or organisation names. Entity resolution needs to be tested with real examples, not assumed.</p>
+<p>Monitor freshness and volume. A pipeline that silently stops updating looks healthy until a supplier misses a deadline. Track the latest successful ingestion, the number of new records and the number of records rejected, and alert when those numbers move outside their normal range.</p>
+<p>Keep a sample of records that a person reviews each week. Automated checks find structural problems; people find the semantic ones, such as a category that is technically valid but wrong for the tender.</p>
 <h2>Sources and further reading</h2>
-<p>Office of the Chief Procurement Officer (National Treasury), OCDS procurement publications; Custom Logic product experience from operating Tenders-SA.</p>
+<ul><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li><li><a href="https://ocpo.treasury.gov.za/" rel="noopener">Office of the Chief Procurement Officer, National Treasury</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
 <strong>Custom Logic Editorial</strong>
-<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating Tenders-SA.</p>
+<p class="help" style="margin:4px 0 0">Maintained by the Custom Logic engineering team and reviewed before publication. It draws on the platforms we build and operate. <a href="/company/about/">About Custom Logic</a>.</p>
 </div>
 </div>
 <div class="related">
@@ -99,6 +104,7 @@
 </div>
 </div>
 </section>
+<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

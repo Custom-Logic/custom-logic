@@ -63,7 +63,7 @@
 <span class="tag">Software engineering</span>
 <h1 style="margin-top:16px">Reliability lessons from operating a live data platform</h1>
 <p class="lead">Most reliability problems in a data platform are not dramatic outages. They are quiet failures in ingestion, data quality and recovery that erode trust over time.</p>
-<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>5 min read</span></div>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
 <h2>Ingestion needs to be observable</h2>
 <p>A scheduled pipeline that fails silently is worse than one that fails loudly. Track each run, record counts and surface anomalies. If a source changes shape, the platform should notice before customers do.</p>
@@ -81,13 +81,18 @@
 <p>Alerts and updates only work if they are timely and accurate. A late or noisy notification is a reliability failure even when the underlying data is correct.</p>
 <h2>What operating Tenders-SA taught us</h2>
 <p>Running a live procurement platform reinforced a simple lesson: improve data quality, workflow clarity and operational visibility before adding features. Those fundamentals determine whether the product is useful on a normal day, not only in a demo.</p>
+<h2>Operating the data pipeline</h2>
+<p>Make ingestion idempotent. A retry should update or skip a record rather than create a duplicate, and every run should leave a checkpoint that shows what was processed. When a source changes format, the pipeline should fail visibly instead of quietly writing bad data.</p>
+<p>Separate the queue from the request. Long-running extraction and enrichment work should not block a user-facing search. A queue with retries, a dead-letter path and visible backlog gives the team time to respond without taking the platform down.</p>
+<p>Expose freshness. Show the last successful update, the number of records processed and the number rejected. An operator should be able to answer whether the data is current without opening a database console.</p>
+<p>Write the runbook before the incident. Who is called, what is checked first, how a rollback works and how users are told. After an incident, review the timeline and fix the system that allowed the failure, not only the immediate cause.</p>
 <h2>Sources and further reading</h2>
-<p>Custom Logic engineering experience from operating Tenders-SA; published Tenders-SA engineering material on the Developer API and application workspace.</p>
+<ul><li><a href="https://developers.cloudflare.com/workers/" rel="noopener">Cloudflare Workers documentation</a></li><li><a href="https://developers.cloudflare.com/d1/" rel="noopener">Cloudflare D1 documentation</a></li><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
 <strong>Custom Logic Editorial</strong>
-<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating Tenders-SA.</p>
+<p class="help" style="margin:4px 0 0">Maintained by the Custom Logic engineering team and reviewed before publication. It draws on the platforms we build and operate. <a href="/company/about/">About Custom Logic</a>.</p>
 </div>
 </div>
 <div class="related">
@@ -98,6 +103,7 @@
 </div>
 </div>
 </section>
+<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

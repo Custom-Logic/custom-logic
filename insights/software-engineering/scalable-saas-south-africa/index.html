@@ -63,7 +63,7 @@
 <span class="tag">Software engineering</span>
 <h1 style="margin-top:16px">Building scalable SaaS platforms in South Africa</h1>
 <p class="lead">Scalable software is less about a fashionable stack and more about data quality, clear operations and decisions that still hold when real customers arrive.</p>
-<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>6 min read</span></div>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
 <h2>Start with the operating constraints</h2>
 <p>South African products operate under particular constraints: variable connectivity, data costs, payment integrations, and customers who need dependable support. Good architecture reduces the impact of those constraints rather than ignoring them.</p>
@@ -84,13 +84,18 @@
 <p>A product is not finished at launch. Monitoring, recovery, support and incremental improvement are part of the engineering. Teams that treat operations as a feature tend to ship more confidently because they can see and fix what matters.</p>
 <h2>How Tenders-SA reflects this</h2>
 <p>Tenders-SA combines ingestion of authoritative procurement data, structured search, document analysis, accounts and permissions, subscriptions and scheduled processing. Operating it has reinforced that data quality and reliability matter more than feature volume.</p>
+<h2>Scaling decisions that age well</h2>
+<p>Choose infrastructure the team can operate. A smaller set of well-understood services, with clear ownership and boring deployment, usually scales further than a complex architecture that nobody can debug at 02:00.</p>
+<p>Make data ownership explicit. Decide which system owns each record, how identifiers are generated and what happens when two systems disagree. Most scaling problems in business software are data problems wearing a performance costume.</p>
+<p>Design for backpressure. Queues, rate limits, retries and idempotency protect a platform when a customer imports a large file or a source system slows down. These are not advanced features; they are the difference between a busy day and an outage.</p>
+<p>Measure cost and latency from the start. South African teams often work with constrained connectivity and careful budgets, so visibility into slow queries, heavy pages and expensive jobs is part of product quality, not an afterthought.</p>
 <h2>Sources and further reading</h2>
-<p>Custom Logic engineering experience from operating Tenders-SA; Cloudflare Workers and D1 documentation referenced in our published Tenders-SA engineering material.</p>
+<ul><li><a href="https://developers.cloudflare.com/workers/" rel="noopener">Cloudflare Workers documentation</a></li><li><a href="https://developers.cloudflare.com/d1/" rel="noopener">Cloudflare D1 documentation</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
 <strong>Custom Logic Editorial</strong>
-<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating Tenders-SA.</p>
+<p class="help" style="margin:4px 0 0">Maintained by the Custom Logic engineering team and reviewed before publication. It draws on the platforms we build and operate. <a href="/company/about/">About Custom Logic</a>.</p>
 </div>
 </div>
 <div class="related">
@@ -101,6 +106,7 @@
 </div>
 </div>
 </section>
+<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

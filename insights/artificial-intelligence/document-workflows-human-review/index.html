@@ -63,13 +63,13 @@
 <span class="tag">Artificial intelligence</span>
 <h1 style="margin-top:16px">Designing document workflows with human review</h1>
 <p class="lead">Document analysis is one of the most practical applications of AI. It is also one of the easiest to get wrong if the workflow does not separate extraction, interpretation and accountability.</p>
-<div class="article-meta"><span>By Custom Logic Editorial</span><span>Published 28 November 2026</span><span>Reviewed 28 November 2026</span><span>5 min read</span></div>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
 <h2>Separate extraction from interpretation</h2>
 <p>Extraction is the work of finding text, fields and requirements in a document. Interpretation is the work of deciding what they mean for a specific response. Mixing the two produces output that looks authoritative but cannot be checked.</p>
 <p>A better pattern keeps them distinct: show the extracted source, then show the interpretation separately, with a clear link between them.</p>
 <h2>Put review where it matters</h2>
-<p>Not every step needs the same scrutiny. Low-risk tasks such as locating a section can be mostly automatic. Consequential steps — eligibility, pricing, declarations, submissions — need a person to review and approve.</p>
+<p>Not every step needs the same scrutiny. Low-risk tasks such as locating a section can be mostly automatic. Consequential steps such as eligibility, pricing, declarations and submissions need a person to review and approve.</p>
 <ul>
 <li>Mark each output with its source and confidence.</li>
 <li>Make review a required step for consequential decisions.</li>
@@ -80,13 +80,18 @@
 <p>Documents are messy. Pages are scanned, tables are inconsistent and requirements overlap. A workflow should surface uncertainty rather than hide it. When something cannot be extracted reliably, say so and ask for input.</p>
 <h2>How we apply this</h2>
 <p>Tenders-SA and AI Tenders SA use AI-assisted analysis to help suppliers understand tender requirements. The design keeps human judgement central: the systems help people read, compare and prepare, while people decide and submit.</p>
+<h2>Designing the document review queue</h2>
+<p>The queue is the product. A useful review interface shows the extracted field, the source page and the surrounding text together, so the reviewer can confirm or correct without hunting through the original file. Each decision should record who made it, when, and what changed.</p>
+<p>Triage by consequence. A missing contact number can be corrected in passing. An eligibility statement, a price, a declaration or a submitted form needs a named reviewer and a clear approval step. The system should make the risky items impossible to miss rather than treating every field with the same urgency.</p>
+<p>Track disagreements between automatic extraction and human review. A rising correction rate is an early signal that document formats have changed or that a model is drifting. That signal is more useful than a single accuracy score because it points to the specific step that needs attention.</p>
+<p>Keep a manual route for anything the system cannot parse. Exceptions are normal in procurement documents, and a workflow that only handles clean inputs will fail when it matters.</p>
 <h2>Sources and further reading</h2>
-<p>Custom Logic product experience from operating Tenders-SA and AI Tenders SA; Protection of Personal Information Act (POPIA).</p>
+<ul><li><a href="https://ocpo.treasury.gov.za/" rel="noopener">Office of the Chief Procurement Officer, National Treasury</a></li><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
 <strong>Custom Logic Editorial</strong>
-<p class="help" style="margin:4px 0 0">Writing about the technology, data and engineering behind Custom Logic's products. This article draws on the company's work building and operating AI-assisted products.</p>
+<p class="help" style="margin:4px 0 0">Maintained by the Custom Logic engineering team and reviewed before publication. It draws on the platforms we build and operate. <a href="/company/about/">About Custom Logic</a>.</p>
 </div>
 </div>
 <div class="related">
@@ -97,6 +102,7 @@
 </div>
 </div>
 </section>
+<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">
