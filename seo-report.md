@@ -206,13 +206,42 @@ Commits:
 
 ## 4. Deployment
 
-The site is a Cloudflare Worker with static assets. Nothing has been deployed.
+The site is a Cloudflare Worker with static assets. Deployed on 1 December 2026 as version `99b01b4d-4fb6-4d02-b4b9-04bfcc75e513`.
 
 1. Optional: run `npm run build` to regenerate heads and assets. This needs Chrome or Edge installed, or `CHROME_PATH` set. The generated files are already committed, so this is only needed after a content metadata change.
 2. Deploy with `wrangler deploy`.
 3. Confirm `_headers` is applied. Check that `/site.webmanifest` returns `application/manifest+json`, `/favicon.ico` returns `image/x-icon` and the WOFF2 files return `font/woff2`.
 4. Confirm `/does-not-exist` returns HTTP 404 and the branded page.
 5. Re-run Lighthouse on the live home, product and article URLs. Expect SEO 100 once the robots issue in the next section is resolved.
+
+### Live verification after deployment
+
+Deployment uploaded 126 changed assets. The live site was then checked directly.
+
+| Check | Result |
+| --- | --- |
+| Home, product, article HTML | 200 |
+| All icons and `site.webmanifest` | 200 with `image/x-icon`, `image/svg+xml`, `image/png`, `application/manifest+json` |
+| Per-page OG images | 200 with `image/png` |
+| Fonts | 200 with `font/woff2` |
+| `robots.txt` and `sitemap.xml` | 200 with `text/plain` and `application/xml` |
+| Missing URL | 404 with the branded page and `noindex` |
+| Sitemap | 55 URLs, single `lastmod` of 2026-12-01 |
+| Live home | 5 JSON-LD blocks, 6 icon links, page OG image, canonical self, no em dash, no promo bar |
+| Live product | 4 JSON-LD blocks, page OG image, canonical self |
+| Live article | 4 JSON-LD blocks, page OG image, canonical self, H1 without brand |
+
+Live Lighthouse after deployment:
+
+| Template | Performance | Accessibility | Best practices | SEO | CLS |
+| --- | --- | --- | --- | --- | --- |
+| Home | 88 | 100 | 100 | 92 | 0 |
+| Product | 88 | 100 | 100 | 92 | 0 |
+| Article | 98 | 100 | 100 | 92 | 0 |
+
+The article first measured 76 with a 840 ms TBT. Two immediate re-runs measured 98 with 0 to 40 ms TBT, and the long task was attributed to the Cloudflare beacon in the outlier run. Treat 98 as the representative result and monitor the field data.
+
+SEO is 92 on every live template for one reason only: the deployed `robots.txt` is invalid to Lighthouse because Cloudflare prepends `Content-Signal`. The remaining audits in the SEO category pass.
 
 Cloudflare caveat:
 
