@@ -129,10 +129,10 @@ function jsonLdFor(pathname, data, ogImage) {
     blocks.push(page);
   } else if (['article', 'case', 'report'].includes(data.type)) {
     const author = data.author || { name: 'Custom Logic Editorial', url: '/company/about/' };
-    const authorNode = author.type === 'Organization'
-      ? { '@type': 'Organization', name: author.name, url: SITE + author.url }
-      : { '@type': 'Person', name: author.name, url: SITE + author.url };
-    blocks.push({
+    const authorNode = author.type === 'Person'
+      ? { '@type': 'Person', name: author.name, url: SITE + author.url }
+      : { '@type': 'Organization', name: author.name, url: SITE + author.url };
+    const node = {
       '@context': 'https://schema.org',
       '@type': data.type === 'report' ? 'Report' : 'Article',
       '@id': pageUrl + '#article',
@@ -144,10 +144,11 @@ function jsonLdFor(pathname, data, ogImage) {
       author: authorNode,
       publisher: { '@id': ORG_ID },
       mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
-      articleSection: data.section,
       inLanguage: 'en-ZA',
       isPartOf: { '@id': WEBSITE_ID },
-    });
+    };
+    if (data.type !== 'report') node.articleSection = data.section;
+    blocks.push(node);
   } else if (data.type === 'service') {
     blocks.push({
       '@context': 'https://schema.org',
@@ -159,7 +160,6 @@ function jsonLdFor(pathname, data, ogImage) {
       areaServed: { '@type': 'Country', name: 'South Africa' },
       description: data.description,
       url: pageUrl,
-      inLanguage: 'en-ZA',
     });
   } else if (data.type === 'product') {
     blocks.push({

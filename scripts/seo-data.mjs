@@ -345,6 +345,11 @@ export const PAGES = {
     title: 'Tenders-SA Engineering Case Studies | Custom Logic',
     description: 'Technical deep dives from the Tenders-SA platform, covering procurement data, application workspaces and developer interfaces.',
     h1: 'Published Tenders-SA platform deep dives.',
+    items: list([
+      ['Procurement data pipeline', '/work/procurement-data-pipeline/'],
+      ['Reliability lessons from a live platform', '/insights/software-engineering/reliability-lessons-live-platform/'],
+      ['Document workflows with human review', '/insights/artificial-intelligence/document-workflows-human-review/'],
+    ]),
   },
   '/privacy/': {
     type: 'legal',
