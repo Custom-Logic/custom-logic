@@ -210,6 +210,8 @@ function buildHead(pathname, data) {
     `<meta name="description" content="${esc(data.description)}">`,
     `<link rel="canonical" href="${pageUrl}">`,
     `<link rel="preload" href="${FONT_PRELOAD}" as="font" type="font/woff2" crossorigin>`,
+    '<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>',
+    '<link rel="preload" href="/assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="stylesheet" href="/site.css">',
   ];
   const icons = iconsHead();
