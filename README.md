@@ -9,6 +9,7 @@ Custom Logic is a South African technology company. We design, build and operate
 - **Location:** South Africa
 - **Contact:** [info@customlogic.tech](mailto:info@customlogic.tech)
 - **GitHub:** [Custom-Logic](https://github.com/Custom-Logic) · [Tenders-SA](https://github.com/Tenders-SA)
+- **Founder:** Justice Ndou — [GitHub](https://github.com/freelancing-solutions) · [GitHub Wrapped 2026](https://git-wrapped.com/2026/freelancing-solutions)
 
 ## What we do
 
