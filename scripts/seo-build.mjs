@@ -3,7 +3,7 @@ import path from 'node:path';
 import { PAGES, SITE, BRAND, DEFAULT_OG, OG_DIR, FONT_PRELOAD, breadcrumbsFor, ogSlug } from './seo-data.mjs';
 
 const ROOT = path.resolve('F:/projects/custom-logic');
-const WITH_JSONLD = process.env.SEO_JSONLD === '1';
+const WITH_JSONLD = process.env.SEO_JSONLD !== '0';
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.wrangler', '.kiro', '.vscode', 'blog_content', 'blog_templates', 'docs', 'prompts', 'admin', 'transfer']);
 const ROOT_ARTIFACTS = /^(anime|combined_templates|mobile-menu-tests|original_pos|pos_quote|pos|son_of_anton|404)\.html$/;
 

@@ -1,0 +1,12 @@
+{
+  "name": "custom-logic-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free static site for customlogic.tech with build-time SEO assets.",
+  "scripts": {
+    "assets": "node scripts/generate-assets.mjs",
+    "seo": "node scripts/seo-build.mjs",
+    "build": "node scripts/generate-assets.mjs && node scripts/seo-build.mjs"
+  }
+}

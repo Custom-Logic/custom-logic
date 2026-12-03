@@ -26,3 +26,9 @@ normal.css
 run-mobile-menu-tests.js
 mobile-menu-validation.js
 wrangler.toml
+scripts
+package.json
+package-lock.json
+seo-audit.md
+seo-report.md
+seo-keyword-map.md
