@@ -35,3 +35,11 @@
 
 /assets/og/*
   Cache-Control: public, max-age=86400
+
+/site.js
+  Cache-Control: no-cache
+
+/contact/
+  Cache-Control: no-cache
+/contact/index.html
+  Cache-Control: no-cache

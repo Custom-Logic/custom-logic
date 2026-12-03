@@ -3,10 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Dependency-free static site for customlogic.tech with build-time SEO assets.",
+  "description": "Static site for customlogic.tech with build-time SEO assets and a Workers lead endpoint.",
   "scripts": {
     "assets": "node scripts/generate-assets.mjs",
     "seo": "node scripts/seo-build.mjs",
-    "build": "node scripts/generate-assets.mjs && node scripts/seo-build.mjs"
+    "build": "node scripts/generate-assets.mjs && node scripts/seo-build.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.170.0"
   }
 }

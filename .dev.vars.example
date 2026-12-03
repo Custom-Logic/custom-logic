@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+EMAIL_FROM=notifications@customlogic.tech
+EMAIL_FROM_NAME=Custom Logic
+LEADS_NOTIFICATION_EMAIL=mobiusndou@gmail.com
+APP_URL=http://localhost:8787

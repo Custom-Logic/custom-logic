@@ -119,7 +119,7 @@
     form.addEventListener('focusin', start);
     form.addEventListener('input', start);
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       let valid = true;
       form.querySelectorAll('[required]').forEach((field) => {
@@ -152,9 +152,53 @@
         track('project_enquiry_submitted', { intent: selected });
       }
       const status = form.querySelector('[data-form-status]');
-      if (status) {
+      const button = form.querySelector('button[type="submit"]');
+      const setStatus = (message, ok) => {
+        if (!status) return;
         status.hidden = false;
+        status.textContent = message;
+        status.dataset.state = ok ? 'success' : 'error';
         status.focus();
+      };
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.consent = Boolean(form.elements.consent?.checked);
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Sending...';
+      }
+
+      try {
+        const response = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          if (response.status === 400 && Array.isArray(result.issues)) {
+            setStatus('Please check the highlighted fields and try again.', false);
+          } else {
+            setStatus('We could not send your enquiry. Please email info@customlogic.tech instead.', false);
+          }
+          return;
+        }
+
+        form.reset();
+        if (result.emailFailed) {
+          setStatus('Your enquiry was saved, but the confirmation email could not be sent. We will still review it, or you can email info@customlogic.tech directly.', false);
+        } else {
+          setStatus('Thank you. Your enquiry has been sent and we will reply by email.', true);
+        }
+      } catch {
+        setStatus('We could not send your enquiry. Please email info@customlogic.tech instead.', false);
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.textContent = 'Send enquiry';
+        }
       }
     });
   }

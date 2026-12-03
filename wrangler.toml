@@ -1,12 +1,28 @@
 name = "custom-logic"
+main = "src/worker.ts"
 compatibility_date = "2026-11-28"
 
 [assets]
 directory = "."
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
 
 [observability]
-enabled = false
+enabled = true
+
+[[kv_namespaces]]
+binding = "LEADS"
+id = "200da199cbeb487d8088c5618f0251f0"
+
+[[send_email]]
+name = "EMAIL"
+remote = true
+
+[vars]
+APP_URL = "https://customlogic.tech"
+EMAIL_FROM = "notifications@customlogic.tech"
+EMAIL_FROM_NAME = "Custom Logic"
 
 [[routes]]
 pattern = "customlogic.tech"
