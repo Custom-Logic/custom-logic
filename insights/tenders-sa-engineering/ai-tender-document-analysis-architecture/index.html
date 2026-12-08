@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Tender Document Analysis Architecture | Custom Logic</title>
+<meta name="description" content="How Custom Logic built the document analysis pipeline behind Tenders-SA.org: deterministic extraction first, LLMs second, and hard limits on hallucination.">
+<link rel="canonical" href="https://customlogic.tech/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3D2E">
+<meta property="og:title" content="AI Tender Document Analysis Architecture | Custom Logic">
+<meta property="og:description" content="How Custom Logic built the document analysis pipeline behind Tenders-SA.org: deterministic extraction first, LLMs second, and hard limits on hallucination.">
+<meta property="og:url" content="https://customlogic.tech/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Custom Logic">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:image" content="https://customlogic.tech/assets/og/pages/insights-tenders-sa-engineering-ai-tender-document-analysis-architecture.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How we built AI tender document analysis that doesn't make things up | Custom Logic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Tender Document Analysis Architecture | Custom Logic">
+<meta name="twitter:description" content="How Custom Logic built the document analysis pipeline behind Tenders-SA.org: deterministic extraction first, LLMs second, and hard limits on hallucination.">
+<meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-tenders-sa-engineering-ai-tender-document-analysis-architecture.png">
+<meta name="twitter:image:alt" content="How we built AI tender document analysis that doesn't make things up | Custom Logic">
+<meta property="article:published_time" content="2026-12-08T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-08T00:00:00+02:00">
+<meta property="article:author" content="Custom Logic SA Pty Ltd">
+<meta property="article:section" content="Tenders-SA engineering">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Tenders-SA engineering","item":"https://customlogic.tech/insights/tenders-sa-engineering/"},{"@type":"ListItem","position":4,"name":"AI tender document analysis architecture","item":"https://customlogic.tech/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/#article","headline":"How we built AI tender document analysis that doesn't make things up","description":"How Custom Logic built the document analysis pipeline behind Tenders-SA.org: deterministic extraction first, LLMs second, and hard limits on hallucination.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-tenders-sa-engineering-ai-tender-document-analysis-architecture.png","width":1200,"height":630},"datePublished":"2026-12-08T00:00:00+02:00","dateModified":"2026-12-08T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Tenders-SA engineering"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a aria-current="page" href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="section">
+<div class="wrap prose">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><a href="/insights/tenders-sa-engineering/">Tenders-SA engineering</a><span>/</span><span aria-current="page">AI tender document analysis architecture</span></p>
+<div class="article-header">
+<span class="tag">Tenders-SA engineering</span>
+<h1 style="margin-top:16px">How we built AI tender document analysis that doesn't make things up</h1>
+<p class="lead">The document analysis pipeline behind Tenders-SA.org puts deterministic extraction first and the language model second. This is how it handles hallucination, large files, mixed formats and zipped bid packs.</p>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic SA Pty Ltd</a></span><span>Published 8 December 2026</span><span>8 min read</span></div>
+</div>
+
+<p>South African government tenders live in PDFs. They run 50 to 200 pages, come from dozens of issuers, and every municipality, department and state-owned entity uses its own template. A "Scope of Work" in one document is "Terms of Reference" in the next. Getting a closing date wrong, or missing a compulsory briefing session, costs a business a bid.</p>
+<p>At Custom Logic SA we built <a href="https://www.tenders-sa.org" rel="noopener">Tenders-SA.org</a> to aggregate tenders from more than 50 government sources and make them readable. The hard part was never fetching documents. It was reading them reliably. This article explains the architecture we landed on and the problems it had to solve.</p>
+
+<h2>The naive approach, and why we dropped it</h2>
+<p>The obvious solution is to pass the whole PDF to a language model and ask for structured fields. We tried the thinking behind it and rejected it for three reasons. It is expensive at scale, it is slow, and it is not reproducible: the same document can produce different answers on different runs. For a platform processing thousands of tenders a day, that is a cost problem and a trust problem.</p>
+<p>So we inverted the design. Deterministic code does the reading. The language model only does the writing.</p>
+
+<h2>Architecture: two stages, four steps</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Stage</th><th>Technology</th><th>Speed</th><th>Cost</th><th>Runs on</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Extraction</td><td>PyMuPDF and regex</td><td>Sub-second to a few seconds</td><td>CPU only, no API spend</td><td>Every document</td></tr>
+<tr><td>2. AI enrichment</td><td>Provider chain: OpenRouter, DeepSeek, NVIDIA</td><td>Seconds to tens of seconds</td><td>Metered per token, cents per document</td><td>Low confidence, missing critical fields or prioritised tenders</td></tr>
+</tbody>
+</table>
+</div>
+<p>The flow has four steps. A Cloudflare Worker fetches documents and stores them in R2. A format detector routes each file. A deterministic extractor pulls text and fields, and a three-layer classifier sorts content into sections. A three-pass language model rewrite then produces the final analysis. Work runs on Redis-backed queues keyed by pipeline stage (extract, index, analyse and rewrite), each with its own lease and attempt ceiling. Results, confidence scores and processing logs live in PostgreSQL through Prisma.</p>
+
+<figure class="article-figure">
+<svg viewBox="0 0 960 400" role="img" aria-labelledby="pipeline-title pipeline-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="pipeline-title">Tenders-SA document analysis pipeline</title>
+<desc id="pipeline-desc">Documents are fetched and stored in R2, format detection routes each file, deterministic extraction and a three-layer classifier produce sections, and a three-pass AI rewrite runs only when needed. Redis queues carry the stages and PostgreSQL stores the results.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="398" rx="14" fill="#F7F5EF" stroke="#E3E0D6"/>
+<text x="32" y="42" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0A0A0A">Document analysis pipeline</text>
+<text x="32" y="66" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5B665F">DETERMINISTIC FIRST, LLM SECOND</text>
+<rect x="32" y="96" width="270" height="228" rx="10" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="2"/>
+<text x="52" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#0B3D2E">STAGE 1</text>
+<text x="52" y="150" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A">Deterministic read</text>
+<text x="52" y="180" font-family="Inter, sans-serif" font-size="13" fill="#333">Cloudflare Worker fetch, R2 store</text>
+<text x="52" y="204" font-family="Inter, sans-serif" font-size="13" fill="#333">Magic bytes, extension, MIME</text>
+<text x="52" y="228" font-family="Inter, sans-serif" font-size="13" fill="#333">PyMuPDF full read, 200-page cap</text>
+<text x="52" y="252" font-family="Inter, sans-serif" font-size="13" fill="#333">15 section pattern groups</text>
+<text x="52" y="276" font-family="Inter, sans-serif" font-size="13" fill="#333">Keyword-score fallback</text>
+<text x="52" y="300" font-family="DM Mono, monospace" font-size="12" fill="#1F7A5A">runs on every document</text>
+<line x1="302" y1="210" x2="352" y2="210" stroke="#1F7A5A" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="352" y="96" width="196" height="228" rx="10" fill="#FFFFFF" stroke="#C9A227" stroke-width="2"/>
+<text x="372" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#8A6D16">CONFIDENCE GATE</text>
+<text x="372" y="150" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A">Decide</text>
+<text x="372" y="180" font-family="Inter, sans-serif" font-size="13" fill="#333">Complete extraction</text>
+<text x="372" y="204" font-family="Inter, sans-serif" font-size="13" fill="#333">lands around 0.85+</text>
+<text x="372" y="228" font-family="Inter, sans-serif" font-size="13" fill="#333">Below 0.55 (0.40 for RFQs)</text>
+<text x="372" y="252" font-family="Inter, sans-serif" font-size="13" fill="#333">or critical fields missing</text>
+<text x="372" y="276" font-family="Inter, sans-serif" font-size="13" fill="#333">means stage 2 is eligible</text>
+<text x="372" y="300" font-family="DM Mono, monospace" font-size="12" fill="#1F7A5A">score is pattern strength</text>
+<line x1="548" y1="210" x2="598" y2="210" stroke="#1F7A5A" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="598" y="96" width="330" height="228" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="2"/>
+<text x="618" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#1F7A5A">STAGE 2</text>
+<text x="618" y="150" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A">Grounded LLM rewrite</text>
+<text x="618" y="180" font-family="Inter, sans-serif" font-size="13" fill="#333">Unclassified remainder only</text>
+<text x="618" y="204" font-family="Inter, sans-serif" font-size="13" fill="#333">Pass 1: section rewrite</text>
+<text x="618" y="228" font-family="Inter, sans-serif" font-size="13" fill="#333">Pass 2: tender summary</text>
+<text x="618" y="252" font-family="Inter, sans-serif" font-size="13" fill="#333">Pass 3: SEO metadata</text>
+<text x="618" y="276" font-family="Inter, sans-serif" font-size="13" fill="#333">Evidence outside supplied chunks dropped</text>
+<text x="618" y="300" font-family="DM Mono, monospace" font-size="12" fill="#1F7A5A">saved only if substantive</text>
+<rect x="32" y="344" width="896" height="34" rx="8" fill="#0B3D2E"/>
+<text x="48" y="366" font-family="DM Mono, monospace" font-size="12" letter-spacing="1" fill="#F7F5EF">REDIS QUEUES: extract / index / analyse / rewrite</text>
+<text x="560" y="366" font-family="DM Mono, monospace" font-size="12" letter-spacing="1" fill="#C9A227">POSTGRESQL + PRISMA</text>
+</svg>
+<figcaption>Two stages, four steps. The model is only reached after deterministic extraction and classification, and its output is checked before persistence.</figcaption>
+</figure>
+
+<h2>Problem one: AI hallucinations</h2>
+<p>We assume the model will hallucinate and design so it has little room to.</p>
+<ul>
+<li><strong>The model is never the first reader.</strong> Facts come from the source text through regex and keyword matching. In the rewrite path the model works on sections that were already extracted. In the newer evidence path it can structure facts, but every fact must cite a chunk and page that was supplied to it. Evidence that names a chunk the model never received is dropped before anything is saved.</li>
+<li><strong>Three-layer classification.</strong> Layer one matches section headers with 15 regex pattern groups, eight legacy and seven extended. Layer two is a weighted keyword-score fallback for non-standard headers. Layer three sends only the still-unclassified remainder to a language model, and that output is treated as lower confidence.</li>
+<li><strong>A substantive quality gate.</strong> The three passes produce sections, tender updates and SEO metadata. The gate then runs on the assembled result. A rewrite is saved only when it produced real section content and passed a formatting check. If the model returns nothing while the extraction already has data, the rewrite is rejected so raw extraction is never relabelled as AI analysis. Low confidence is recorded as a warning, not hidden.</li>
+<li><strong>Provenance and raw preservation.</strong> Analysis facts carry page and chunk references, and the original document is always downloadable. Raw extraction is stored next to the AI output, so enrichment can be re-run without losing the source. The records keep their confidence score rather than having it overwritten by a later pass.</li>
+<li><strong>Honest scoring.</strong> Confidence scores from 0.0 to 1.0 reflect how strongly the document matched known patterns. The public methodology describes scores above 0.7 as strong pattern matches. They do not certify factual accuracy, and we say so publicly. The analysis is decision support. The issuing organisation's documents remain the authority.</li>
+</ul>
+<pre><code>// src/lib/services/tender-analysis-orchestrator.service.ts
+const suppliedChunkIds = new Set(selectedChunkIds);
+const analysis = stripUnsuppliedEvidence(response.result, suppliedChunkIds, documentId);
+
+// src/lib/services/tender-analysis-rewrite.service.ts
+const shouldSave = assessment.ok &amp;&amp; (hasSubstance || existingCount === 0);</code></pre>
+<p>The first excerpt is the evidence fence. The second is the save condition. Neither depends on the model's own opinion of its confidence.</p>
+
+<h2>Problem two: large documents</h2>
+<p>Tenders can run to 200 pages, and the current pipeline reads the whole document up to that limit. Earlier versions of the extractor read only the first 30 pages or the first 50KB. That is no longer the production behaviour: the layout extractor builds a page-aware document for the full file, and the primary analysis model is configured with a 1 million token limit. A tender that fits inside the 200-page limit is not truncated before analysis.</p>
+<p>Reading the whole document is not the same as handing the model an unstructured dump. The layout carries page and heading provenance, and it is chunked deterministically so citations point at the page and section they came from. The same content and chunker version always produce the same chunk IDs, so re-indexing is idempotent and citations stay valid. The 1 million token limit is the model context; provider-specific output ceilings are applied separately by the client.</p>
+<p>The 200-page cap is hard, and it is honest. A document beyond 200 pages is truncated, and the response reports that truncation rather than pretending the whole document was read. The same applies when an extraction budget is exhausted on a malformed or unusually large file.</p>
+
+<h2>Problem three: multiple formats</h2>
+<p>Tenders arrive as PDF, DOCX, DOC, XLSX, XLS, PPTX, ODT, RTF, CSV, TXT and ZIP. The format detector combines magic-byte inspection, file extension and MIME type, in that order, because government portals regularly mislabel files. ZIP-based formats need one extra check: DOCX, XLSX and PPTX share the same ZIP magic bytes, so the extension disambiguates them.</p>
+<p>Each format has its own converter: python-docx, openpyxl, python-pptx, striprtf, odfpy and the standard library for text and CSV. Everything normalises to plain text before analysis. Normalisation includes Unicode NFKC, removal of soft hyphens, zero-width characters and byte-order marks, hyphenation repair across line breaks, footer and page-number stripping, and whitespace normalisation. Pattern matching then sees consistent text whatever the source.</p>
+<p>Scanned PDFs are the known weak spot. The extractor flags pages that have images but no text layer, returns <code>requires_ocr</code> on the page, and does not attempt OCR in the deterministic stage. There is no vision-model fallback today. That is a real limitation, not a hidden one.</p>
+
+<h2>Problem four: zipped files</h2>
+<p>ZIP files are where tender bundles actually live. One bid pack can contain a tender notice, the SBD returnable forms, a bill of quantities, drawings and a pricing schedule. We handle archives in two places, and they do different jobs.</p>
+<h3>The classic extractor</h3>
+<p>The open-source extractor opens the archive, walks entries in archive order, skips directories and known non-documents (images, XML and JSON manifests, RAR, 7z, TAR, gzip, executables, fonts and Outlook messages), and routes each remaining entry through the same format registry used for single files. A PDF entry goes to PyMuPDF, a DOCX to python-docx, a CSV to the text parser. If an entry is itself a ZIP, the classic path recurses into it.</p>
+<p>Results are merged with a confidence rule. Singular fields such as tender number, closing date and issuer come from the highest-confidence member. List fields such as requirements and returnable documents are deduplicated and concatenated. Description and full text are joined with a separator. Confidence is averaged across members, pages are unioned, and the bundle is marked as scanned if any member had scanned pages.</p>
+<h3>The layout extractor</h3>
+<p>The layout path used by the analysis endpoint is stricter. It applies explicit safety limits before it reads a member: at most 200 members, 100 MB per member, 250 MB expanded in total, and a compression ratio cap of 100. It rejects absolute paths, backslashes, drive letters and any name that normalises to a parent traversal. It skips encrypted members, unsupported formats and nested archives, and records each skipped member with a status and warning instead of failing the whole bundle. Per-entry detection decides whether a member is a ZIP, a PDF or another supported document, and page offsets keep the archive file name and member name attached to every page. When the time, page or character budget runs out, the remaining members are marked <code>skipped_budget</code> rather than silently disappearing.</p>
+<h3>One analysis, with provenance</h3>
+<p>Both paths end in one analysis. The layout path concatenates members into a single page stream with provenance, so the orchestrator sees one document while evidence chunks still carry the member and page they came from. The classic path merges the extracted fields directly.</p>
+<p>The honest limitation is ranking. We do not yet rank members by role when a bundle holds many documents. The classic merge trusts the highest-confidence member, and the layout path preserves archive order. A verbose SBD form or a long annexure can therefore dominate the text that reaches the model even when the tender notice is the more important document. Images and drawings are skipped as non-documents, so they contribute no evidence. We treat this as a known gap, not a solved problem.</p>
+
+<h2>What we have not solved</h2>
+<p>Non-English documents, heavily scanned bundles and unusual layouts still reduce quality. The system flags them through lower confidence, <code>requires_ocr</code> markers and skipped-member warnings rather than hiding them. We would rather publish a low score than a confident wrong answer. Archive ranking by document role is the next obvious gap, and it is not something we claim to have fixed.</p>
+
+<h2>Open source and further reading</h2>
+<p>The first stage is open source under an MIT licence as Tender Extract. The repository includes the deterministic extractors, the archive merger and the API contract: <a href="https://github.com/Tenders-SA/tender-extract" rel="noopener">Tender Extract on GitHub</a>.</p>
+<p>The full public methodology is at <a href="https://www.tenders-sa.org/methodology/ai-tender-document-analysis" rel="noopener">How AI document analysis works</a>, and the story behind the extractor is in <a href="https://www.tenders-sa.org/blog/open-source-tender-pdf-extractor" rel="noopener">why we open sourced our tender PDF extractor</a>. You can see the pipeline's output on live tenders at <a href="https://www.tenders-sa.org" rel="noopener">Tenders-SA.org</a>, or build on it through the <a href="https://www.tenders-sa.org/developers/tutorials/document-analysis" rel="noopener">document analysis API tutorial</a>.</p>
+<p>Tenders-SA.org is a Custom Logic SA product. If you are building document intelligence for a workflow where wrong facts are expensive, see our <a href="/services/artificial-intelligence/">AI development capability</a>, the <a href="/products/tenders-sa/">Tenders-SA product overview</a>, or the related article on <a href="/insights/artificial-intelligence/document-workflows-human-review/">document workflows with human review</a>.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Pty Ltd</strong>
+<p class="help" style="margin:4px 0 0">The engineering team behind Tenders-SA.org. This article was reviewed before publication and describes production behaviour, including the limits we have not solved. <a href="/company/about/">About Custom Logic</a>.</p>
+</div>
+</div>
+<div class="related">
+<p class="eyebrow">Related</p>
+<p><a class="link-arrow" href="/insights/tenders-sa-engineering/">Tenders-SA engineering insights →</a></p>
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/insights/artificial-intelligence/document-workflows-human-review/">Designing document workflows with human review →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African software product engineering company building, owning and operating platforms, data systems and automation.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+<a href="/products/uniledger/">UniLedger</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="https://github.com/Custom-Logic/custom-logic" rel="noopener">GitHub ↗</a>
+<a href="https://github.com/freelancing-solutions" rel="noopener">Founder on GitHub ↗</a>
+<a href="https://www.linkedin.com/company/custom-logic-sa-pty-ltd" rel="noopener">LinkedIn ↗</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+<span>South Africa</span>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
