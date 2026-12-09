@@ -16,7 +16,8 @@
 <header class="site-header">
 <div class="wrap nav">
 <a class="brand" href="/"><span class="brand-mark">CL</span>Custom Logic</a>
-<nav class="nav-links" aria-label="Primary navigation">
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
 <a href="/products/">Products</a>
 <a href="/services/">Solutions</a>
 <a href="/work/">Case Studies</a>
@@ -32,7 +33,7 @@
 <p class="eyebrow">404 / Page not found</p>
 <h1>That page is not here.</h1>
 <p class="lead">The URL may have changed or the page may have been removed. These links will take you to the main parts of the site.</p>
-<div class="actions" style="margin-top:22px">
+<div class="actions u-mt-5">
 <a class="button" href="/products/">Software products</a>
 <a class="button secondary" href="/insights/">Insights</a>
 <a class="button secondary" href="/contact/">Contact Custom Logic</a>
@@ -41,11 +42,44 @@
 </section>
 </main>
 <footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African software product engineering company building, owning and operating platforms, data systems and automation.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+<a href="/products/uniledger/">UniLedger</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="https://github.com/Custom-Logic/custom-logic" rel="noopener">GitHub ↗</a>
+<a href="https://github.com/freelancing-solutions" rel="noopener">Founder on GitHub ↗</a>
+<a href="https://www.linkedin.com/company/custom-logic-sa-pty-ltd" rel="noopener">LinkedIn ↗</a>
+</div>
+</div>
 <div class="wrap footer-bottom">
 <span>© 2026 Custom Logic SA Pty Ltd</span>
 <span>Registration no. 2024/853353/07</span>
 <span>South Africa</span>
 </div>
 </footer>
+<script src="/site.js" defer></script>
 </body>
 </html>
