@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UniLedger bank statement PDF parsing architecture</title>
+<meta name="description" content="How Custom Logic built UniLedger: bank-specific PDF parsers, duplicate detection, rules-based review and tenant isolation for South African bookkeeping.">
+<link rel="canonical" href="https://customlogic.tech/insights/software-engineering/uniledger-bank-statement-parsing-architecture/">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3D2E">
+<meta property="og:title" content="UniLedger bank statement PDF parsing architecture">
+<meta property="og:description" content="How Custom Logic built UniLedger: bank-specific PDF parsers, duplicate detection, rules-based review and tenant isolation for South African bookkeeping.">
+<meta property="og:url" content="https://customlogic.tech/insights/software-engineering/uniledger-bank-statement-parsing-architecture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Custom Logic">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:image" content="https://customlogic.tech/assets/og/pages/insights-software-engineering-uniledger-bank-statement-parsing-architecture.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How we built UniLedger: turning South African bank statement PDFs into VAT-ready books | Custom Logic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UniLedger bank statement PDF parsing architecture">
+<meta name="twitter:description" content="How Custom Logic built UniLedger: bank-specific PDF parsers, duplicate detection, rules-based review and tenant isolation for South African bookkeeping.">
+<meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-software-engineering-uniledger-bank-statement-parsing-architecture.png">
+<meta name="twitter:image:alt" content="How we built UniLedger: turning South African bank statement PDFs into VAT-ready books | Custom Logic">
+<meta property="article:published_time" content="2026-12-09T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-09T00:00:00+02:00">
+<meta property="article:author" content="Custom Logic SA Pty Ltd">
+<meta property="article:section" content="Software engineering">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/software-engineering/uniledger-bank-statement-parsing-architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Software engineering","item":"https://customlogic.tech/insights/software-engineering/"},{"@type":"ListItem","position":4,"name":"UniLedger bank statement parsing architecture","item":"https://customlogic.tech/insights/software-engineering/uniledger-bank-statement-parsing-architecture/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/software-engineering/uniledger-bank-statement-parsing-architecture/#article","headline":"How we built UniLedger: turning South African bank statement PDFs into VAT-ready books","description":"How Custom Logic built UniLedger: bank-specific PDF parsers, duplicate detection, rules-based review and tenant isolation for South African bookkeeping.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-software-engineering-uniledger-bank-statement-parsing-architecture.png","width":1200,"height":630},"datePublished":"2026-12-09T00:00:00+02:00","dateModified":"2026-12-09T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/software-engineering/uniledger-bank-statement-parsing-architecture/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Software engineering"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a aria-current="page" href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="section">
+<div class="wrap prose">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><a href="/insights/software-engineering/">Software engineering</a><span>/</span><span aria-current="page">UniLedger bank statement parsing architecture</span></p>
+<div class="article-header">
+<span class="tag">Software engineering</span>
+<h1 style="margin-top:16px">How we built UniLedger: turning South African bank statement PDFs into VAT-ready books</h1>
+<p class="lead">UniLedger imports a bank statement, verifies every stage, and asks a human to decide only where a decision is genuinely needed. This is the architecture behind its bank statement PDF parsing, duplicate detection and VAT review.</p>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic SA Pty Ltd</a></span><span>Published 9 December 2026</span><span>8 min read</span></div>
+</div>
+
+<p>Every South African small business knows the month-end problem. The bank sends a PDF statement, the accountant wants VAT-ready books, and someone spends days in a spreadsheet in between. Rows get lost in copy-paste. The same statement gets imported twice. Input and output VAT get mixed up when the review is rushed.</p>
+<p>UniLedger is a Custom Logic SA product built to close that gap. Import a statement, review only the exceptions, and produce a trial balance and VAT schedule your accountant can work from. This article covers the architecture and the four problems that shaped it, with the facts checked against the code.</p>
+
+<h2>The naive approach, and why it fails</h2>
+<p>The obvious solution is one generic PDF-to-CSV converter. It breaks in three places. Every bank lays out columns, dates and fee rows differently. Re-uploading a statement silently doubles your transactions. And when a parser fails, it fails quietly, so you find out at month-end.</p>
+<p>UniLedger is built around a different principle: extract per bank, verify every stage, and keep a human in the loop only where a decision is genuinely needed.</p>
+
+<h2>Architecture</h2>
+<p>The product has a Python API built with FastAPI and versioned under <code>/api/v1</code>, a React and Vite dashboard running on a Cloudflare Worker, and background jobs for imports. Data lives in PostgreSQL 16 through SQLAlchemy, with Alembic migrations. PDF text is extracted with <code>pypdf</code>, and amounts are parsed with Babel's locale-aware decimal handling.</p>
+<p>There is no separate message broker. Import jobs are rows in a <code>processing_jobs</code> table. A database-backed worker claims them with <code>FOR UPDATE SKIP LOCKED</code>, holds a lease, renews it while it works, and applies retries with backoff. If a worker dies mid-import, the lease expires and another worker can reclaim the job.</p>
+<p>The Cloudflare Worker is also the authentication layer. It holds access and refresh tokens in HttpOnly, Secure cookies, adds CSRF protection to mutations, and proxies API calls to the Python backend, so the browser never receives a token.</p>
+
+<figure class="article-figure">
+<svg viewBox="0 0 960 440" role="img" aria-labelledby="ul-arch-title ul-arch-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="ul-arch-title">UniLedger statement import architecture</title>
+<desc id="ul-arch-desc">The browser talks to a Cloudflare Worker that serves the dashboard, handles HttpOnly auth cookies and CSRF, and proxies API calls to FastAPI. FastAPI stores jobs, transactions and audit events in PostgreSQL. A background worker claims import jobs from PostgreSQL and runs the per-bank parsers with pypdf.</desc>
+<defs>
+<marker id="ul-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="438" rx="14" fill="#F7F5EF" stroke="#E3E0D6"/>
+<text x="32" y="42" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0A0A0A">Statement import architecture</text>
+<text x="32" y="66" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5B665F">TOKENS STAY IN HTTPONLY COOKIES</text>
+
+<rect x="32" y="110" width="200" height="110" rx="10" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="2"/>
+<text x="132" y="148" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A" text-anchor="middle">Browser</text>
+<text x="132" y="174" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">React dashboard</text>
+<text x="132" y="196" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">no tokens in JS</text>
+
+<rect x="290" y="110" width="270" height="110" rx="10" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="2"/>
+<text x="425" y="148" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A" text-anchor="middle">Cloudflare Worker</text>
+<text x="425" y="174" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">static assets, auth BFF</text>
+<text x="425" y="196" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">/api proxy, CSRF checks</text>
+
+<rect x="650" y="110" width="260" height="110" rx="10" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2"/>
+<text x="780" y="148" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A" text-anchor="middle">PostgreSQL 16</text>
+<text x="780" y="174" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">jobs, transactions, audit</text>
+<text x="780" y="196" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">multi-tenant records</text>
+
+<rect x="290" y="280" width="270" height="110" rx="10" fill="#FFFFFF" stroke="#145A32" stroke-width="2"/>
+<text x="425" y="318" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A" text-anchor="middle">FastAPI /api/v1</text>
+<text x="425" y="344" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">tenant checks, imports</text>
+<text x="425" y="366" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">reports, VAT schedule</text>
+
+<rect x="650" y="280" width="260" height="110" rx="10" fill="#FFFFFF" stroke="#7C4A03" stroke-width="2"/>
+<text x="780" y="318" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#0A0A0A" text-anchor="middle">Background worker</text>
+<text x="780" y="344" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">leased jobs, pypdf</text>
+<text x="780" y="366" font-family="Inter, sans-serif" font-size="13" fill="#333" text-anchor="middle">per-bank parsers</text>
+
+<line x1="232" y1="165" x2="284" y2="165" stroke="#1F7A5A" stroke-width="2" marker-end="url(#ul-arrow)"/>
+<text x="258" y="152" font-family="DM Mono, monospace" font-size="11" fill="#1F7A5A" text-anchor="middle">HTTPS</text>
+
+<line x1="425" y1="220" x2="425" y2="274" stroke="#1F7A5A" stroke-width="2" marker-end="url(#ul-arrow)"/>
+<text x="470" y="252" font-family="DM Mono, monospace" font-size="11" fill="#1F7A5A" text-anchor="middle">/api proxy</text>
+
+<line x1="560" y1="335" x2="644" y2="335" stroke="#1F7A5A" stroke-width="2" marker-end="url(#ul-arrow)"/>
+<text x="602" y="322" font-family="DM Mono, monospace" font-size="11" fill="#1F7A5A" text-anchor="middle">SQL</text>
+
+<line x1="780" y1="220" x2="780" y2="274" stroke="#1F7A5A" stroke-width="2" marker-end="url(#ul-arrow)"/>
+<line x1="780" y1="274" x2="780" y2="220" stroke="#1F7A5A" stroke-width="2" marker-end="url(#ul-arrow)"/>
+<text x="855" y="252" font-family="DM Mono, monospace" font-size="11" fill="#1F7A5A" text-anchor="middle">claim / write</text>
+</svg>
+<figcaption>The Worker never hands tokens to the browser. Import work runs off the request path in a leased database worker.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Step</th><th>What happens</th></tr>
+</thead>
+<tbody>
+<tr><td>Upload</td><td>One PDF or a batch of up to 25, filed into a chosen client workspace</td></tr>
+<tr><td>Detect and parse</td><td>Bank detected from the statement text, or chosen manually; rows extracted; exact duplicates skipped</td></tr>
+<tr><td>Review</td><td>Rules and confidence scoring categorise most rows; humans handle the exceptions</td></tr>
+<tr><td>Report</td><td>Trial balance, general ledger, VAT schedule and management reports</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Problem one: every bank formats statements differently</h2>
+<p>UniLedger has separate parsers for Standard Bank, FNB, ABSA, Nedbank and Capitec. Detection is a text signature check: each parser scans the extracted text for that bank's domain, such as <code>www.standardbank.co.za</code> or <code>fnb.co.za</code>. When detection is wrong, the import form lets the user pick the bank and bypass detection.</p>
+<pre><code>def get_parser(text, bank_identifier=None):
+    if bank_identifier in BANK_PARSERS:
+        return BANK_PARSERS[bank_identifier]()
+    for parser in [StandardBankParser(), FNBParser(), ABSAParser(),
+                   NedBankParser(), CapitecParser()]:
+        if parser.can_parse(text):
+            return parser
+    return None
+
+BANK_PARSERS = {
+    "standard_bank": StandardBankParser, "fnb": FNBParser,
+    "absa": ABSAParser, "nedbank": NedBankParser, "capitec": CapitecParser,
+}</code></pre>
+<p>The parsers do not share one regex. Standard Bank buffers lines into transaction blocks so a description split across two or three lines still resolves, then takes the last two amounts on the line as the transaction amount and the running balance. FNB uses a single-line pattern and treats a <code>Cr</code> suffix as a credit and the absence of it as a debit. When the statement includes a separate bank charge, the parser splits that charge into its own negative fee transaction so dashboard sums stay correct. ABSA, Nedbank and Capitec handle their own debit, credit, amount and balance layouts, including dash placeholders for empty columns.</p>
+<p>Each parser has tests, including FNB-specific regex tests and a suite that runs every parser against sample statements. When parsing fails, the import records a parser error and a safe message instead of a silent gap, and the stored file can be retried without uploading again.</p>
+<p>The honest limit: UniLedger needs text-based PDFs. A scan or screenshot has no extractable text, so it cannot be parsed. CSV and Excel mapping are on the roadmap.</p>
+
+<h2>Problem two: duplicates and data integrity</h2>
+<p>Re-uploads are the fastest way to wreck a ledger. Duplicate transaction detection starts before insertion: each row is checked against the same workspace on date, description, amount and balance. Matches are skipped.</p>
+<pre><code>exists = (
+    db.query(Transaction)
+    .filter(
+        Transaction.date == rt["date"],
+        Transaction.description == rt["description"],
+        Transaction.amount == rt["amount"],
+        Transaction.balance == rt["balance"],
+        Transaction.company_id == job.company_id,
+    )
+    .first()
+)
+if exists:
+    duplicates += 1
+    continue</code></pre>
+<p>That catches the common case of uploading the same statement twice. There is a second, softer check as well: within a configurable window (three days by default), a row with the same amount and a normalised description that matches or contains an existing description is flagged as a duplicate candidate for review rather than silently inserted.</p>
+<p>The import summary reports how many rows were found, imported, skipped as duplicates, categorised and left needing review, so the outcome is visible instead of assumed. Integrity is verified at every stage. In the original offline pipeline, a verification script checked counts across extraction, categorisation and the trial balance. Its first full run accounted for all 10,671 transactions extracted from 11 statements, a 100% match. That is a record of one pipeline run, not a product benchmark.</p>
+<p>Every import keeps its source file, bank, counts and status, and each transaction keeps its source filename, so a row can be traced back to the statement it came from. Import jobs are idempotent and leased, which means a crashed worker cannot leave a half-written import behind.</p>
+
+<h2>Problem three: categorisation and VAT you can trust</h2>
+<p>Rules categorise by description, with regex, contains or exact matching, plus amount, direction and priority conditions. Confidence decides what reaches a human. A rule match scores 0.98 and auto-approves. A learned correction from previous reviews scores 0.85, and an account-name keyword match scores 0.90; both land in the review-recommended band. Anything unmatched scores 0.0 and goes to manual review. The default thresholds are 0.95 to auto-approve and 0.70 to require review, and both are configurable per workspace.</p>
+<p>Reviewers filter to the exceptions that need a decision, act in bulk, and can turn a repeating description into a new rule. Each correction is stored as feedback, so the next import is cleaner. The original tooling worked the same way: review uncategorised patterns, assign a category, extract keywords, then re-run the pipeline.</p>
+<p>VAT is built for South African rules rather than generic tax settings. The rate is fixed at 15%, and transaction amounts are treated as VAT-inclusive.</p>
+<pre><code>SA_VAT_RATE = 0.15
+if txn.vat_type in ("input", "output"):
+    txn.vat_rate = SA_VAT_RATE
+    txn.amount_incl_vat = abs(txn.amount)
+    txn.amount_excl_vat = txn.amount_incl_vat / (1 + SA_VAT_RATE)
+    txn.vat_amount = txn.amount_incl_vat - txn.amount_excl_vat</code></pre>
+<p>Accounts marked VAT-applicable suggest output VAT on income and input VAT on expenses. The VAT schedule reports output and input VAT with the figures used for VAT201 preparation, including fields 404 and 405, and a net payable or refundable amount. UniLedger prepares the figures; it does not submit returns to SARS.</p>
+
+<h2>Problem four: protecting financial data</h2>
+<p>Bank statements are about as sensitive as business data gets, so multi-tenant financial data security is enforced in the server, not in the interface. Every request resolves the company or practice the signed-in user belongs to and rejects anything else with a 403. A role and capability matrix then decides whether that user can read, import, approve or manage billing. Locked periods block imports that would land inside them.</p>
+<p>Changes to workspaces, teams, billing, imports, periods and ownership are recorded as audit events with the actor, action, target, details, IP and timestamp. Imports specifically record creation, batch creation and retries.</p>
+<p>Uploads are written under a per-company directory with generated UUID filenames, after checking the leading bytes are a PDF. The client filename is stored as metadata and never used as a filesystem path. Imports run as queued background jobs with retries, so a large statement never blocks the page.</p>
+<p>The Worker keeps tokens out of JavaScript and out of the response body, and requires a matching CSRF header and cookie on unsafe methods.</p>
+<pre><code>const cookies = [
+  serializeCookie(names.access, tokens.access_token, {
+    maxAge: tokens.expires_in, httpOnly: true, secure,
+  }),
+  serializeCookie(names.refresh, tokens.refresh_token, {
+    maxAge: tokens.refresh_expires_in, httpOnly: true, secure,
+  }),
+];
+// Unsafe methods need a matching CSRF header and cookie.
+if (!header || !cookie || !timingSafeEqual(header, cookie)) {
+  return apiError(403, "forbidden", "Invalid CSRF token", requestId);
+}</code></pre>
+<p>Subscription payments run through Paystack, with subscription state updated from signed webhooks, so UniLedger never stores card details. Firms get a DPA and a subprocessor list, and the security page states plainly that there is no ISO 27001 or SOC 2 certification today.</p>
+
+<h2>What we haven't solved</h2>
+<p>Scanned or image-only statements still cannot be imported. CSV and Excel import mapping is not shipped; those formats exist as exports, not as inputs. Live Sage and Xero OAuth and entity sync are not code-complete, though export-first Sage and Xero CSV is available. SSO settings exist but provider enforcement is pending.</p>
+<p>Period approvals and locks, the client portal and the firm summary are shipped, not roadmap items. Parser coverage still depends on each bank's layout, and banks change formats without notice, which is why parser tests and retryable imports matter.</p>
+
+<h2>Further reading</h2>
+<p>Visit <a href="https://uniledger.co.za" rel="noopener">UniLedger</a> to try the product, read how <a href="https://uniledger.co.za/product/statement-import/" rel="noopener">statement import</a> handles detection, duplicates and batches, or review the <a href="https://uniledger.co.za/security/" rel="noopener">security and POPIA posture</a>. The code lives in the <a href="https://github.com/Custom-Logic/uniledger" rel="noopener">Custom-Logic/uniledger repository</a>.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Pty Ltd</strong>
+<p class="help" style="margin:4px 0 0">The team that builds and operates UniLedger. This article was reviewed before publication and describes production behaviour, including the limits we have not solved. <a href="/company/about/">About Custom Logic</a>.</p>
+</div>
+</div>
+<div class="related">
+<p class="eyebrow">Related</p>
+<p><a class="link-arrow" href="/products/uniledger/">UniLedger bookkeeping software →</a></p>
+<p><a class="link-arrow" href="/insights/software-engineering/">Software engineering insights →</a></p>
+<p><a class="link-arrow" href="/insights/software-engineering/scalable-saas-south-africa/">Building scalable SaaS platforms in South Africa →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African software product engineering company building, owning and operating platforms, data systems and automation.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+<a href="/products/uniledger/">UniLedger</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="https://github.com/Custom-Logic/custom-logic" rel="noopener">GitHub ↗</a>
+<a href="https://github.com/freelancing-solutions" rel="noopener">Founder on GitHub ↗</a>
+<a href="https://www.linkedin.com/company/custom-logic-sa-pty-ltd" rel="noopener">LinkedIn ↗</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+<span>South Africa</span>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

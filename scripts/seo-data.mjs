@@ -35,6 +35,7 @@ export const LABELS = {
   '/insights/procurement-technology/preparing-returnable-documents/': 'Preparing returnable documents',
   '/insights/software-engineering/reliability-lessons-live-platform/': 'Reliability lessons',
   '/insights/software-engineering/scalable-saas-south-africa/': 'Scalable SaaS in South Africa',
+  '/insights/software-engineering/uniledger-bank-statement-parsing-architecture/': 'UniLedger bank statement parsing architecture',
   '/privacy/': 'Privacy',
   '/products/': 'Products',
   '/products/ai-tenders-sa/': 'AI Tenders SA',
@@ -317,6 +318,7 @@ export const PAGES = {
     description: 'Production software engineering lessons from building and operating live South African platforms: architecture, reliability and delivery.',
     h1: 'Engineering lessons from live South African platforms.',
     items: list([
+      ['How we built UniLedger: bank statement parsing architecture', '/insights/software-engineering/uniledger-bank-statement-parsing-architecture/'],
       ['Building scalable SaaS platforms in South Africa', '/insights/software-engineering/scalable-saas-south-africa/'],
       ['Reliability lessons from a live data platform', '/insights/software-engineering/reliability-lessons-live-platform/'],
     ]),
@@ -340,6 +342,16 @@ export const PAGES = {
     published: '2026-11-28',
     modified: '2026-12-01',
     author: { name: 'Custom Logic Editorial', url: '/company/about/' },
+  },
+  '/insights/software-engineering/uniledger-bank-statement-parsing-architecture/': {
+    type: 'article',
+    title: 'UniLedger bank statement PDF parsing architecture',
+    description: 'How Custom Logic built UniLedger: bank-specific PDF parsers, duplicate detection, rules-based review and tenant isolation for South African bookkeeping.',
+    h1: 'How we built UniLedger: turning South African bank statement PDFs into VAT-ready books',
+    section: 'Software engineering',
+    published: '2026-12-09',
+    modified: '2026-12-09',
+    author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
   },
   '/insights/tenders-sa-engineering/': {
     type: 'hub',
