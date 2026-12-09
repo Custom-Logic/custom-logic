@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How we built JV Suite: JV partner matching | Custom Logic</title>
+<meta name="description" content="How Custom Logic built JV Suite in Tenders-SA.org: complementarity partner matching, CIDB Table E combined grading and B-BBEE JV calculation.">
+<link rel="canonical" href="https://customlogic.tech/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0B3D2E">
+<meta property="og:title" content="How we built JV Suite: JV partner matching | Custom Logic">
+<meta property="og:description" content="How Custom Logic built JV Suite in Tenders-SA.org: complementarity partner matching, CIDB Table E combined grading and B-BBEE JV calculation.">
+<meta property="og:url" content="https://customlogic.tech/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Custom Logic">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:image" content="https://customlogic.tech/assets/og/pages/insights-tenders-sa-engineering-jv-suite-partner-matching-architecture.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How we built JV Suite: partner matching for South African tender joint ventures | Custom Logic">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How we built JV Suite: JV partner matching | Custom Logic">
+<meta name="twitter:description" content="How Custom Logic built JV Suite in Tenders-SA.org: complementarity partner matching, CIDB Table E combined grading and B-BBEE JV calculation.">
+<meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-tenders-sa-engineering-jv-suite-partner-matching-architecture.png">
+<meta name="twitter:image:alt" content="How we built JV Suite: partner matching for South African tender joint ventures | Custom Logic">
+<meta property="article:published_time" content="2026-12-09T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-09T00:00:00+02:00">
+<meta property="article:author" content="Custom Logic SA Pty Ltd">
+<meta property="article:section" content="Tenders-SA engineering">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Tenders-SA engineering","item":"https://customlogic.tech/insights/tenders-sa-engineering/"},{"@type":"ListItem","position":4,"name":"JV Suite partner matching architecture","item":"https://customlogic.tech/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/#article","headline":"How we built JV Suite: partner matching for South African tender joint ventures","description":"How Custom Logic built JV Suite in Tenders-SA.org: complementarity partner matching, CIDB Table E combined grading and B-BBEE JV calculation.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-tenders-sa-engineering-jv-suite-partner-matching-architecture.png","width":1200,"height":630},"datePublished":"2026-12-09T00:00:00+02:00","dateModified":"2026-12-09T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Tenders-SA engineering"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="/"><span class="brand-mark">CL</span>Custom Logic</a>
+<button class="menu-button" type="button" data-menu-button aria-controls="primary-navigation" aria-expanded="false">Menu</button>
+<nav id="primary-navigation" class="nav-links" data-menu data-open="false" aria-label="Primary navigation">
+<a href="/products/">Products</a>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a aria-current="page" href="/insights/">Insights</a>
+<a href="/company/">Company</a>
+<a class="button" href="/contact/?intent=build-product">Build with us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="section">
+<div class="wrap prose">
+<p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><a href="/insights/tenders-sa-engineering/">Tenders-SA engineering</a><span>/</span><span aria-current="page">JV Suite partner matching architecture</span></p>
+<div class="article-header">
+<span class="tag">Tenders-SA engineering</span>
+<h1 style="margin-top:16px">How we built JV Suite: partner matching for South African tender joint ventures</h1>
+<p class="lead">JV Suite matches companies on complementarity, not similarity, then simulates the combined JV with the CIDB and B-BBEE engines. This is the pipeline and the rules the code actually implements.</p>
+<div class="article-meta"><span>By <a href="/company/about/">Custom Logic SA Pty Ltd</a></span><span>Published 9 December 2026</span><span>9 min read</span></div>
+</div>
+
+<p>Many South African tenders are out of reach for a single small contractor. The CIDB grade is too low, the B-BBEE level is too weak, or the company has no presence in the delivery province. A joint venture can close all three gaps, but only if the partners fit together. Finding that fit is still mostly personal networks and spreadsheets.</p>
+<p>At Custom Logic SA we built JV Suite inside <a href="https://www.tenders-sa.org/tools/jv-suite" rel="noopener">Tenders-SA.org</a> to make the search systematic. It finds companies whose profiles complement yours, shows what the combined JV looks like on paper, and explains which gaps a candidate closes. Tenders-SA.org is a Custom Logic SA product. This article covers the logic behind the tool and the engineering problems it had to solve.</p>
+
+<h2>The naive approach, and why it fails</h2>
+<p>The obvious design is a partner directory with filters. Search by province, filter by CIDB grade, send a message. It fails because a good JV partner is not the company with the best profile. It is the company whose profile fills your gap for a specific tender. A Grade 7 civil contractor is a strong partner for one bid and irrelevant to another that needs a different class of works. A ranking built on similarity recommends more of what you already have.</p>
+<p>So we designed JV Suite around a different question: given this company and this tender, who closes the compliance gap, and what does the combined entity actually look like?</p>
+
+<h2>Architecture</h2>
+<p>JV Suite is a PRO tool in Tenders-SA.org built on the platform's company profiles, its tender data and its award records. The matching pipeline is pure and side-effect free. It reads, scores and returns. It does not write matching rows during a search.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Part</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td>Partner matching</td><td>Builds a candidate pool, applies the tender filters, and ranks companies by how much a JV with them closes your gap.</td></tr>
+<tr><td>Combined profile</td><td>Runs the CIDB and B-BBEE engines on the seeker and candidate to simulate the combined JV.</td></tr>
+<tr><td>Verdict</td><td>Returns a band, a 0 to 100 fit score, reasons, cautions and a data-confidence figure.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The candidate pool has two sources. The first is companies that opted in to JV discovery and have an approved claim slug, so they can receive a proposal through the platform. The second is public Company Intelligence companies derived from award records. Registered slugs are removed from the public pool to prevent duplicates, and the seeker is excluded by name.</p>
+
+<figure class="article-figure">
+<svg viewBox="0 0 960 420" role="img" aria-labelledby="jv-pipeline-title jv-pipeline-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="jv-pipeline-title">JV Suite partner matching pipeline</title>
+<desc id="jv-pipeline-desc">The seeker profile and tender context are combined with a candidate pool of opted-in and award-derived companies. Each pair is simulated through the CIDB and B-BBEE engines, scored across weighted factors, and returned as a ranked band with reasons, cautions and a confidence score.</desc>
+<defs>
+<marker id="jv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A5A"/></marker>
+</defs>
+<rect x="1" y="1" width="958" height="418" rx="14" fill="#F7F5EF" stroke="#E3E0D6"/>
+<text x="32" y="42" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0A0A0A">JV Suite matching pipeline</text>
+<text x="32" y="66" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.5" fill="#5B665F">SIMULATE THE COMBINED ENTITY, THEN RANK</text>
+<rect x="32" y="96" width="204" height="240" rx="10" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="2"/>
+<text x="50" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#0B3D2E">INPUT</text>
+<text x="50" y="150" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#0A0A0A">Seeker and tender</text>
+<text x="50" y="180" font-family="Inter, sans-serif" font-size="12.5" fill="#333">CIDB grade and classes</text>
+<text x="50" y="204" font-family="Inter, sans-serif" font-size="12.5" fill="#333">B-BBEE level</text>
+<text x="50" y="228" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Provinces and categories</text>
+<text x="50" y="252" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Tender grade, level, set-aside</text>
+<text x="50" y="276" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Tender value and province</text>
+<text x="50" y="308" font-family="DM Mono, monospace" font-size="11.5" fill="#1F7A5A">unsaved, on demand</text>
+<line x1="236" y1="216" x2="276" y2="216" stroke="#1F7A5A" stroke-width="2" marker-end="url(#jv-arrow)"/>
+<rect x="276" y="96" width="204" height="240" rx="10" fill="#FFFFFF" stroke="#C9A227" stroke-width="2"/>
+<text x="294" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#8A6D16">CANDIDATES</text>
+<text x="294" y="150" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#0A0A0A">Two pools</text>
+<text x="294" y="180" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Opted-in registered</text>
+<text x="294" y="204" font-family="Inter, sans-serif" font-size="12.5" fill="#333">companies with claims</text>
+<text x="294" y="228" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Award-derived public</text>
+<text x="294" y="252" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Company Intelligence</text>
+<text x="294" y="276" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Dedupe, exclude seeker</text>
+<text x="294" y="308" font-family="DM Mono, monospace" font-size="11.5" fill="#1F7A5A">filters applied first</text>
+<line x1="480" y1="216" x2="520" y2="216" stroke="#1F7A5A" stroke-width="2" marker-end="url(#jv-arrow)"/>
+<rect x="520" y="96" width="196" height="240" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="2"/>
+<text x="538" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#1F7A5A">SIMULATE</text>
+<text x="538" y="150" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#0A0A0A">Combined JV</text>
+<text x="538" y="180" font-family="Inter, sans-serif" font-size="12.5" fill="#333">CIDB Table E</text>
+<text x="538" y="204" font-family="Inter, sans-serif" font-size="12.5" fill="#333">B-BBEE work-share score</text>
+<text x="538" y="228" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Tax compliance</text>
+<text x="538" y="252" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Fronting risk</text>
+<text x="538" y="276" font-family="Inter, sans-serif" font-size="12.5" fill="#333">No inferred grade</text>
+<text x="538" y="308" font-family="DM Mono, monospace" font-size="11.5" fill="#1F7A5A">reuses existing engines</text>
+<line x1="716" y1="216" x2="756" y2="216" stroke="#1F7A5A" stroke-width="2" marker-end="url(#jv-arrow)"/>
+<rect x="756" y="96" width="172" height="240" rx="10" fill="#FFFFFF" stroke="#0B3D2E" stroke-width="2"/>
+<text x="774" y="126" font-family="DM Mono, monospace" font-size="12" letter-spacing="1.2" fill="#0B3D2E">RANK</text>
+<text x="774" y="150" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#0A0A0A">Score and band</text>
+<text x="774" y="180" font-family="Inter, sans-serif" font-size="12.5" fill="#333">11 weighted factors</text>
+<text x="774" y="204" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Score 0 to 100</text>
+<text x="774" y="228" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Qualifies</text>
+<text x="774" y="252" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Strengthens</text>
+<text x="774" y="276" font-family="Inter, sans-serif" font-size="12.5" fill="#333">Complements</text>
+<text x="774" y="308" font-family="DM Mono, monospace" font-size="11.5" fill="#1F7A5A">fronting cap at 40</text>
+<rect x="32" y="356" width="896" height="38" rx="8" fill="#0B3D2E"/>
+<text x="48" y="380" font-family="DM Mono, monospace" font-size="12" letter-spacing="1" fill="#F7F5EF">OUTPUT: REASONS + CAUTIONS + DATA CONFIDENCE</text>
+<text x="620" y="380" font-family="DM Mono, monospace" font-size="12" letter-spacing="1" fill="#C9A227">DECISION SUPPORT, NOT ELIGIBILITY</text>
+</svg>
+<figcaption>Filters remove ineligible pools first. Each pair is then simulated through the existing CIDB and B-BBEE engines before it is scored and banded.</figcaption>
+</figure>
+
+<h2>Problem one: matching on complementarity, not similarity</h2>
+<p>Matching starts with hard constraints. The pool is limited by province, category, enterprise type and value where the caller supplies them, and a tender's own province and category override the manual filters. Only after that does the scoring run.</p>
+<p>The score is a weighted sum of eleven factors. Combined-outcome factors dominate: combined CIDB uplift (0.22), consolidated B-BBEE uplift (0.20), designated-group fit (0.12), scope complementarity (0.12) and track record (0.12). Geography is 0.08, financial capacity 0.06, fronting safety 0.05, contactability 0.03, and the two reciprocity signals add 0.05 and 0.03.</p>
+<p>Each factor comes from the simulated verdict, not from the candidate's raw profile. Scope complementarity is one minus the Jaccard overlap of the two companies' sector categories. Track record is log-scaled award count and value plus recency. Financial capacity compares turnover or award value to the tender value. A high fronting result caps the score at 40 and keeps the candidate out of the qualifies band.</p>
+<pre><code>// src/lib/services/jv/partner-match.service.ts
+let raw = 0;
+for (const key of Object.keys(weights)) {
+  raw += weights[key] * factors[key];
+}
+let score = Math.round(clamp01(raw) * 100);
+
+if (verdict.frontingRisk === 'HIGH') {
+  score = Math.min(score, FRONTING_HIGH_SCORE_CAP);
+}</code></pre>
+<p>Tender requirements reach the match through a resolver that parses the required CIDB grade from the tender text, reads the B-BBEE level from structured requirements or text, detects set-aside language, and carries province, value and category. When a tender context exists, the verdict only reports that the pair qualifies if the combined grade, the consolidated B-BBEE level, the designated-group test and tax compliance all pass.</p>
+<p>Ranking is by score, then data confidence, then award count. The result is not just a number. Every candidate carries reasons and cautions. A reason can say that the combination lifts the JV to Grade 5, adds a province the seeker does not cover, or that the seeker brings the stronger B-BBEE level the candidate lacks. A caution appears when a grade mix needs CIDB assessment, when a CIDB record is older than 30 days, when B-BBEE is unverified, or when a partner is tax non-compliant. Confidence is the fraction of scoring inputs that are actually known, so a company with thin public data cannot look certain.</p>
+
+<h2>Problem two: calculating the combined JV profile</h2>
+<p>Correctness matters most here, because a wrong combined grade means a non-compliant bid. The combined profile has two independent parts, and the code treats them differently.</p>
+<h3>CIDB combined grading</h3>
+<p>The code does not average grades and does not cap the JV at the lead partner's grade. It implements the deemed joint-venture combinations in Table E of the CIDB Grade 2 to 9 Application Form. Only an exact combination returns a grade. Every other mix returns <code>ASSESSMENT_REQUIRED</code> with no inferred grade, because CIDB must assess the JV on financial capability and the tender conditions.</p>
+<p>Two Grade 4 partners are a published combination and return Grade 5. One Grade 4 plus two Grade 3 partners also return Grade 5. A Grade 2 and a Grade 4 are not on the list, so the function refuses to invent a result. The same applies to three Grade 4 partners. Participation percentages do not enter this calculation. The CIDB rule is set-based, not a weighted average.</p>
+<pre><code>// src/lib/jv-logic/cidb-grading.ts
+const DEEMED_COMBINATIONS = [
+  { grades: [4, 4], result: 5, label: '2 Grade 4 contractors' },
+  { grades: [4, 3, 3], result: 5, label: '1 Grade 4 and 2 Grade 3 contractors' },
+  // ...
+];
+
+export function calculateJvGrade(partnerGrades) {
+  const inputKey = combinationKey(partnerGrades);
+  const deemed = DEEMED_COMBINATIONS.find(
+    (combination) => combinationKey(combination.grades) === inputKey,
+  );
+
+  if (deemed) {
+    return { grade: deemed.result, isUpgraded: true, status: 'DEEMED' };
+  }
+
+  return { grade: null, isUpgraded: false, status: 'ASSESSMENT_REQUIRED' };
+}</code></pre>
+<h3>B-BBEE joint venture calculation</h3>
+<p>Combined B-BBEE is a separate engine. For an unincorporated JV it computes a consolidated score by weighting each partner's deemed points by that partner's work share, then maps the total to a contributor level. The reference in the code is Statement 000, paragraph 6.5 of the Amended Codes of Good Practice. Work shares must total 100% within a one percent tolerance, or the engine throws rather than producing a number.</p>
+<p>An unknown level is not zero. If any partner's level is unverified, the consolidated level is not calculated and the interface says so. The calculator uses the participation split you enter. The partner finder simulates a 50/50 work split for each candidate, because it is comparing companies, not drafting an agreed split. The same engine then assesses fronting risk from the gap between work share and profit share. A gap above 25% is high risk, above 10% is medium, and a high-risk combination is capped and kept out of the qualifies band.</p>
+<pre><code>// src/lib/jv-logic/bbbee-engine.ts
+partners.forEach((p) => {
+  const effectivePoints = p.points !== undefined && p.points !== null
+    ? p.points
+    : p.level !== null
+      ? BBBEE_LEVEL_THRESHOLDS[p.level] || 0
+      : 0;
+
+  totalScore += effectivePoints * (p.shareOfWork / 100);
+  totalWorkShare += p.shareOfWork;
+});
+
+const consolidatedLevel = mapScoreToLevel(totalScore);</code></pre>
+<p>The calculator shows its working and always points back to the tender document and the issuing organisation as the authority. It links to the CIDB register guidance and the B-BBEE Commission, and states that the platform does not verify data entered into the calculator.</p>
+
+<h2>Problem three: trusting partner data</h2>
+<p>A partner's profile is only useful if it is true. A wrongly chosen partner can sink a bid or damage your reputation, so the matching engine is deliberately conservative about what it treats as known.</p>
+<p>Company evidence is assembled in a fixed order. The owner's profile wins for CIDB and B-BBEE, then a current CIDB observation, then the latest award's B-BBEE level. Unknown stays undefined and is never defaulted to Level 8. A CIDB record older than 30 days produces a caution. A not-found or unavailable CIDB check produces a caution instead of a grade. If both CIDB and B-BBEE are missing, the verdict warns that public data is limited.</p>
+<p>Partner assessment also draws on company reports built from official award records and the platform's analysis of linked tender documents. Those reports cover the company's recorded contracting footprint, buyers, sectors and geography, plus compliance and forensic signals and CIPC registration data. Award history is evidence of work actually won. It is not a credit report: contract value describes awarded work, not company turnover, and the report does not pretend otherwise. The finder shows a data-confidence percentage next to every candidate so the user can see how complete the evidence is.</p>
+
+<h2>Problem four: JV or subcontract?</h2>
+<p>Not every tender needs a JV. Sometimes a company can bid alone and subcontract part of the work, which is simpler and keeps control. Subcontracting does not combine CIDB grades, so it is not a substitute when the prime bidder itself must hold the required grade.</p>
+<p>This is where the current product is narrower than the marketing around it. JV Suite does not run a side-by-side solo-versus-subcontract scenario. It models the combined JV: grade, consolidated B-BBEE, fronting risk and cash flow. The subcontract decision stays with the bid team, guided by the tender conditions. The codebase contains a legacy EME and QSE work-share planning helper, but it is not a compliance decision and it is not a scenario comparison. We treat that as a real limitation rather than presenting a comparison the product does not perform.</p>
+
+<h2>What we have not solved</h2>
+<p>Matching only covers companies on the platform: opted-in registered profiles and companies with award records. It is not the whole market. Profile completeness and award coverage limit accuracy, which is why unknown values stay unknown and confidence is shown explicitly. The CIDB combinations and the B-BBEE Codes can change, and the tool follows the rules implemented in code, not a guarantee of current regulation. The fronting figure is a risk indicator, not a legal determination. The agreement builder produces a configurable working draft, not legal advice. And a tool can show that a partnership works on paper, but it cannot judge trust, working relationships or whether an agreement is well drafted.</p>
+
+<h2>Further reading</h2>
+<p>See how the platform fits together in the <a href="https://www.tenders-sa.org/blog/the-complete-tenders-sa-platform-guide" rel="noopener">complete Tenders-SA platform guide</a>, learn the basics in <a href="https://www.tenders-sa.org/blog/how-to-form-joint-venture" rel="noopener">how to form a winning joint venture</a>, or read about <a href="https://www.tenders-sa.org/blog/identifying-high-value-partners-through-company-reports" rel="noopener">choosing partners with company reports</a>. To compare structures, see <a href="https://www.tenders-sa.org/blog/joint-venture-vs-subcontracting" rel="noopener">joint venture versus subcontracting</a>. You can try the finder and calculator in <a href="https://www.tenders-sa.org/tools/jv-suite" rel="noopener">JV Suite on Tenders-SA.org</a>.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Pty Ltd</strong>
+<p class="help" style="margin:4px 0 0">The engineering team behind Tenders-SA.org. This article describes production behaviour, including the limits we have not solved. <a href="/company/about/">About Custom Logic</a>.</p>
+</div>
+</div>
+<div class="related">
+<p class="eyebrow">Related</p>
+<p><a class="link-arrow" href="/insights/tenders-sa-engineering/">Tenders-SA engineering insights →</a></p>
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap footer-grid">
+<div class="footer-brand">
+<span class="footer-title">Custom Logic</span>
+<p>A South African software product engineering company building, owning and operating platforms, data systems and automation.</p>
+</div>
+<div>
+<span class="footer-title">Company</span>
+<a href="/company/about/">About</a>
+<a href="/company/approach/">Approach</a>
+<a href="/company/technology/">Technology</a>
+<a href="/contact/">Contact</a>
+</div>
+<div>
+<span class="footer-title">Products</span>
+<a href="/products/tenders-sa/">Tenders-SA</a>
+<a href="/products/ai-tenders-sa/">AI Tenders SA</a>
+<a href="/products/psira-security/">PSiRA Security</a>
+<a href="/products/uniledger/">UniLedger</a>
+</div>
+<div>
+<span class="footer-title">Explore</span>
+<a href="/services/">Solutions</a>
+<a href="/work/">Case Studies</a>
+<a href="/insights/">Insights</a>
+<a href="/resources/">Resources</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="https://github.com/Custom-Logic/custom-logic" rel="noopener">GitHub ↗</a>
+<a href="https://github.com/freelancing-solutions" rel="noopener">Founder on GitHub ↗</a>
+<a href="https://www.linkedin.com/company/custom-logic-sa-pty-ltd" rel="noopener">LinkedIn ↗</a>
+</div>
+</div>
+<div class="wrap footer-bottom">
+<span>© 2026 Custom Logic SA Pty Ltd</span>
+<span>Registration no. 2024/853353/07</span>
+<span>South Africa</span>
+</div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

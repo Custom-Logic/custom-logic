@@ -24,6 +24,7 @@ export const LABELS = {
   '/insights/software-engineering/': 'Software engineering',
   '/insights/tenders-sa-engineering/': 'Tenders-SA engineering',
   '/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/': 'AI tender document analysis architecture',
+  '/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/': 'JV Suite partner matching architecture',
   '/insights/artificial-intelligence/ai-government-procurement-sa/': 'AI in government procurement',
   '/insights/artificial-intelligence/document-workflows-human-review/': 'Document workflows with human review',
   '/insights/business-automation/automating-compliance-checks/': 'Automating compliance checks',
@@ -360,6 +361,7 @@ export const PAGES = {
     h1: 'Published Tenders-SA platform deep dives.',
     items: list([
       ['AI tender document analysis architecture', '/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/'],
+      ['JV Suite partner matching architecture', '/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/'],
       ['Procurement data pipeline', '/work/procurement-data-pipeline/'],
       ['Reliability lessons from a live platform', '/insights/software-engineering/reliability-lessons-live-platform/'],
       ['Document workflows with human review', '/insights/artificial-intelligence/document-workflows-human-review/'],
@@ -373,6 +375,16 @@ export const PAGES = {
     section: 'Tenders-SA engineering',
     published: '2026-12-08',
     modified: '2026-12-08',
+    author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
+  },
+  '/insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/': {
+    type: 'article',
+    title: 'How we built JV Suite: JV partner matching | Custom Logic',
+    description: 'How Custom Logic built JV Suite in Tenders-SA.org: complementarity partner matching, CIDB Table E combined grading and B-BBEE JV calculation.',
+    h1: 'How we built JV Suite: partner matching for South African tender joint ventures',
+    section: 'Tenders-SA engineering',
+    published: '2026-12-09',
+    modified: '2026-12-09',
     author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
   },
   '/privacy/': {
