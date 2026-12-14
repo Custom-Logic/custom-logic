@@ -78,6 +78,49 @@
 </div>
 </section>
 <section class="section section-muted">
+<div class="wrap prose">
+<h2>How the controls work in practice</h2>
+<p>Security statements are only useful if they describe behaviour. These are the operating practices we apply across the platforms we own and the client systems we build, together with the product evidence that shows where they are implemented.</p>
+<h3>Access and least privilege</h3>
+<p>Access to production systems and customer information is limited to what a role needs. Permissions are enforced on the server rather than hidden in the interface, and administrative or owner-level actions are treated as sensitive. Access is removed when it is no longer needed, and credentials, keys and internal configuration are kept out of public material and source examples.</p>
+<p>In UniLedger, every request resolves the workspace the signed-in user belongs to and checks a five-role, eighteen-capability permission model covering reading, importing, editing, approving, billing and audit. Role changes, imports, transaction edits, rule changes, approvals, unlocks, exports, billing actions, API keys and portal actions are written to an audit trail with the actor, action, target, IP address and timestamp. PSiRA Security applies authentication and permissions to sensitive personnel and compliance records, and Tenders-SA separates user and company accounts, readiness data, application workspaces and subscription entitlements.</p>
+<h3>Data minimisation and lifecycle</h3>
+<p>We collect and retain only the information required to operate a product or respond to an enquiry. Product records should serve a defined workflow; personal information is not gathered simply because it might be useful later. We do not publish customer data, identities or private records in case studies, screenshots or public writing.</p>
+<p>Data handling follows the product lifecycle. Live products need clear ownership of records, controlled import and processing paths, recovery evidence and defined retention expectations. Where source documents or imported files are retained to support verification and reprocessing - as with bank statements in UniLedger - they are part of the product's controlled data path rather than loose copies. Client engagements agree data access, use and handover boundaries before work starts, and sensitive client material is not reused for marketing without permission. Our <a href="/privacy/">privacy notice</a> covers information submitted through this website.</p>
+<h3>Secure defaults</h3>
+<p>Authentication, permissions and safe external-link handling are defaults, not optional extras. We avoid exposing tokens to browser JavaScript, protect state-changing requests and design session and portal access so it can expire or be revoked. These practices appear in the UniLedger architecture: access and refresh tokens are held in HttpOnly, Secure cookies, CSRF protection is applied to unsafe requests, permissions are checked server-side, and client portal access uses tokenised links that are hashed at rest, expiring and revocable.</p>
+<p>Defaults also apply to client builds. We separate environments and secrets, apply least-privilege access to integrations, validate input at boundaries and make failure states explicit. We do not claim that a configuration or framework makes a system automatically secure; the defaults are a starting point that is tested against the actual workflow.</p>
+<h3>Monitoring, recovery and operational care</h3>
+<p>Production systems are monitored and designed for recovery, with operational issues treated as product issues. Scheduled processing, background jobs, notifications and imports need visible state so that failures can be detected and retried rather than silently corrupting data. UniLedger's import jobs use leases, retries and a verification summary showing transactions found, imported, skipped as duplicates and left needing review. Tenders-SA combines scheduled procurement processing, data-quality checks and recovery routines as part of the live service.</p>
+<p>Recovery is considered during design: stored source evidence, idempotent or retryable processing, clear failure messages and documented operational steps reduce the impact of a failed run. We do not publish uptime as a measured percentage, and we do not claim that failures cannot happen. We aim to make them visible, recoverable and fixable.</p>
+<h3>Privacy by design and POPIA-supporting practices</h3>
+<p>South African organisations handle personal information under the Protection of Personal Information Act (POPIA). We design products to support those obligations through data minimisation, access control, server-side permissions, audit trails, controlled retention and clear boundaries for sensitive records. Where a product or engagement needs a data processing agreement or a subprocessor list, those are handled through the applicable product relationship and contract.</p>
+<p>We are careful not to overstate what technology alone can do. POPIA compliance depends on the organisation's lawful basis, notices, retention decisions, operator agreements and responsiveness to data-subject requests. We support those practices in the systems we build and operate, and we handle requests or questions about personal information through the contact routes in our <a href="/privacy/">privacy notice</a>. We do not claim that using a product makes an organisation automatically compliant, and we do not hold ourselves out as a law firm.</p>
+<h3>Responsible disclosure</h3>
+<p>We welcome good-faith reports of security concerns. A useful report tells us which product or page is affected, what the issue appears to be, how to reproduce it and the potential impact. We will investigate and will ask for clarification where needed. We ask reporters to avoid accessing, modifying, deleting or disclosing data that is not theirs, to avoid destructive testing, and to give us a reasonable opportunity to investigate before public disclosure.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap prose">
+<h2>How these controls show up in the products</h2>
+<p>Our public case studies and product pages provide the evidence we can share without exposing sensitive infrastructure or customer information. The examples below are drawn from those published materials.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Product</th><th>Security and trust practices in context</th><th>Evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>Tenders-SA</td><td>User and company accounts, permissions, subscription entitlements, scheduled procurement processing, source data quality and recovery as part of the live platform. Internal topology and specific infrastructure remain private.</td><td><a href="/work/tenders-sa/">Tenders-SA case study</a></td></tr>
+<tr><td>AI Tenders SA</td><td>Document analysis and assistance are grounded in source material and keep human review in the workflow. Generated output is not presented as autonomous decision-making.</td><td><a href="/products/ai-tenders-sa/">AI Tenders SA overview</a> · <a href="/work/ai-tenders-sa/">Case study</a></td></tr>
+<tr><td>PSiRA Security</td><td>Sensitive personnel and compliance records are handled with authentication, permissions, document handling and traceability suited to verification and audit preparation, without overstating statutory guarantees.</td><td><a href="/work/psira-security/">PSiRA Security case study</a></td></tr>
+<tr><td>UniLedger</td><td>Server-enforced permissions, a five-role capability model, audit trails, HttpOnly Secure cookie tokens, CSRF protection, hashed expiring portal tokens, leased import jobs with verification summaries, and POPIA-supporting agreements and subprocessor handling.</td><td><a href="/work/uniledger/">UniLedger case study</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>For how these practices connect to architecture, data handling and operations, read our <a href="/company/technology/">technology overview</a> and <a href="/engineering/">engineering overview</a>.</p>
+</div>
+</section>
+<section class="section section-muted">
 <div class="wrap story">
 <div>
 <p class="eyebrow">What we do not claim</p>
@@ -85,6 +128,7 @@
 </div>
 <div class="story-copy">
 <p>Custom Logic SA does not currently publish ISO, SOC 2 or similar certifications, and we do not claim them. We also do not publish security architecture details that could increase risk.</p>
+<p>More specifically: we do not claim ISO 27001, SOC 2, PCI DSS or equivalent certification; we do not publish an uptime percentage as a measured claim; we do not claim that our practices eliminate all risk; and we do not claim that a product guarantees a customer's POPIA or regulatory compliance.</p>
 <p>If a procurement or partnership process requires specific assurances, ask us directly. We will tell you what we can and cannot verify.</p>
 </div>
 </div>
@@ -97,8 +141,22 @@
 </div>
 <div class="story-copy">
 <p>If you believe you have found a security issue, email <a class="link-arrow" href="mailto:info@customlogic.tech?subject=Security%20concern">info@customlogic.tech</a> with a clear description and, where possible, reproduction steps. Please do not access, modify or disclose data that is not yours.</p>
+<p>Helpful details include the affected product or URL, a description of the behaviour you observed, the steps to reproduce it, the potential impact and how we can contact you. Please avoid destructive testing, denial-of-service attempts, social engineering and accessing other people's information while investigating.</p>
+<p>We treat good-faith research as a contribution to the safety of our products. We will investigate the report, ask for clarification where needed and keep you informed as we are able. We ask that you give us a reasonable opportunity to understand and address the issue before public disclosure.</p>
 <p><a class="link-arrow" href="/company/technology/">Read about our technology →</a></p>
 </div>
+</div>
+</section>
+<section class="section section-muted">
+<div class="wrap prose">
+<h2>Security information for an evaluation</h2>
+<p>Procurement, enterprise and partnership processes often ask for assurance that goes beyond a public web page. We would rather have a direct conversation than let a checklist imply something we cannot support.</p>
+<ul>
+<li><strong>What we can discuss:</strong> the controls described on this page, product-specific data-handling summaries, where a data processing agreement or subprocessor list applies, operational and recovery practices, and the public evidence in case studies and engineering material.</li>
+<li><strong>What we will not fabricate:</strong> certifications we do not hold, audit reports that do not exist, customer references without permission, security architecture that increases risk, or incident and metric claims that cannot be substantiated.</li>
+<li><strong>How to ask:</strong> send your requirements through the <a href="/contact/">contact page</a> or email <a href="mailto:info@customlogic.tech">info@customlogic.tech</a>. Tell us which product or engagement is involved and what your process needs, and we will respond honestly about what we can verify.</li>
+</ul>
+<p>For how security and privacy expectations are described for this website, see <a href="/privacy/">Privacy</a> and <a href="/terms/">Terms</a>.</p>
 </div>
 </section>
 <section class="section section-dark">

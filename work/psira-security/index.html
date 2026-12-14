@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/work-psira-security.png">
 <meta name="twitter:image:alt" content="PSiRA Security brings compliance and workforce records into a clearer system | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Pty Ltd">
 <meta property="article:section" content="Case study">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/work/psira-security/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://customlogic.tech/work/"},{"@type":"ListItem","position":3,"name":"PSiRA Security","item":"https://customlogic.tech/work/psira-security/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/psira-security/#article","headline":"PSiRA Security brings compliance and workforce records into a clearer system.","description":"How PSiRA Security brings personnel records, verification and tender readiness into a clearer compliance system for security companies.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-psira-security.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/psira-security/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/psira-security/#article","headline":"PSiRA Security brings compliance and workforce records into a clearer system.","description":"How PSiRA Security brings personnel records, verification and tender readiness into a clearer compliance system for security companies.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-psira-security.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/psira-security/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -84,25 +84,61 @@
 <section class="section section-flush">
 <div class="wrap prose">
 <h2>1. The problem</h2>
-<p>Security companies operate under demanding statutory and workforce requirements. Personnel records, verification and compliance evidence are often spread across spreadsheets and documents, which makes day-to-day management and tender readiness harder than necessary.</p>
+<p>Security companies operate under demanding statutory and workforce requirements in a regulated industry. Personnel records, registration and grading evidence, training certificates, verification results, insurance and company documents are often spread across spreadsheets, email, scanned files and individual memories. That fragmentation makes day-to-day deployment decisions harder, slows audit and inspection preparation, and creates avoidable risk when a tender asks a security company to prove its compliance.</p>
+<p>The problem affects several roles at once. Owners and operations managers need to know who can be deployed and where the gaps are. Compliance staff need a traceable record of what was checked, when, by whom and with what result. Workforce administrators manage joining, leaving, renewals and expiring documents. Bid teams need compliance evidence in a form they can reuse for security-sector opportunities without rebuilding the record each time. Security officers themselves need clarity on registration status, renewal and grade progression.</p>
+<p>PSiRA Security was built to bring that information into a clearer digital workflow for South African security companies and officers. It is an independent platform built and operated by Custom Logic SA. It is not affiliated with, endorsed by or an official portal of the Private Security Industry Regulatory Authority, and it does not replace official PSiRA guidance, legislation or professional advice. Requirements and fees can change, so users are directed to confirm current details with the regulator and the issuing buyer.</p>
+
 <h2>2. The engineering challenge</h2>
-<p>Compliance work involves sensitive personnel information where accuracy and traceability matter. The system had to organise records coherently, support verification work and produce evidence that is useful during audits and tender preparation, without overstating statutory guarantees or exposing private data.</p>
+<p>Compliance work involves sensitive personal information where accuracy and traceability matter. The system had to organise records coherently around people and organisations, support verification work with a clear audit trail, track validity and expiry, and produce evidence useful during audits and tender preparation, without overstating statutory guarantees or exposing private data.</p>
+<p>Several constraints made this more than a records database. First, records change continuously as people join, leave, complete training, change roles or let registration lapse, so a static document store is not enough: status and expiry have to be visible and maintained. Second, verification is a lifecycle, not a single checkbox. The system needed to record what was checked, when, by whom and what the result was, while allowing the verification provider to change without rewriting the interface. Third, the regulatory context is real but the platform has no official PSiRA data API, so the verification boundary had to be explicit and honest rather than implying an official feed.</p>
+<p>Fourth, the data is personal. Access must be role-based, collection limited to the purpose, retention deliberate and exports controlled. South African data-protection obligations under POPIA apply to how this information is stored and used. The product's intent is to support compliance officers and responsible managers, not to make regulatory decisions for them or sell personal information as a public directory without consent.</p>
+
 <h2>3. Architecture and approach</h2>
-<p>PSiRA Security applies Custom Logic SA's product and data-engineering approach to a regulated industry:</p>
-<ul>
-<li><strong>Structured compliance records</strong> for security-industry information.</li>
-<li><strong>Workforce verification</strong> and accessible personnel information.</li>
-<li><strong>Evidence ready for tender preparation</strong> and internal review.</li>
-<li><strong>Access control and careful handling</strong> of sensitive data.</li>
-</ul>
+<p>PSiRA Security applies Custom Logic SA's product and data-engineering approach to a regulated industry. The design centres on a canonical compliance record, a pluggable verification lifecycle, a document vault and a role-based application surface. The lifecycle can be summarised as a sequence:</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Lifecycle stage</th><th>Inputs</th><th>System behaviour</th><th>Evidence output</th></tr>
+</thead>
+<tbody>
+<tr><td>Profile and organisation</td><td>Company details, directors, employees, roles and identifiers</td><td>Creates organisation and person records with consistent identifiers and relationships</td><td>Canonical workforce and company register</td></tr>
+<tr><td>Import or capture</td><td>Manual entries, bulk CSV roster uploads and supporting documents</td><td>Normalises roster rows, matches them to people and stores uploads in the document vault</td><td>Structured roster items and attached documents</td></tr>
+<tr><td>Verification</td><td>Registration, grading, training, expiry and provider checks</td><td>Runs verification through a provider interface, initially a manual verification provider, and records each run</td><td>Verification results with status, date, checker and source</td></tr>
+<tr><td>Compliance and expiry</td><td>Versioned rate and requirement tables plus recorded evidence</td><td>Applies compliance items and versioned wage/levy data keyed by effective date, area and grade; schedules expiry sweeps</td><td>Gaps, upcoming expiries and compliance status</td></tr>
+<tr><td>Evidence assembly</td><td>Verified records, documents and tender requirements</td><td>Assembles audit or tender evidence from the verified record rather than a separate spreadsheet</td><td>Reusable evidence pack and exports</td></tr>
+<tr><td>Review and access</td><td>Role permissions, review actions and audit events</td><td>Enforces least-privilege access and records meaningful actions in an audit log</td><td>Traceable history for internal review and inspection preparation</td></tr>
+</tbody>
+</table>
+</div>
+<p>The data model reflects the domain rather than a generic checklist. Organisations, users, persons, directors and employees hold identity and relationship data; documents live in a vault; verification runs and results capture the check lifecycle; compliance items, training providers, tender opportunities and eligibility assessments connect compliance evidence to work opportunities; subscriptions and usage govern access; notifications and an audit log record activity. The platform also bridges to Tenders-SA: live security tender opportunities surface where compliance and workforce evidence matters, while Tenders-SA does not grant PSiRA registration and PSiRA Security does not by itself make a company eligible to bid.</p>
+<p>Two design boundaries are deliberate. Verification is accessed through a VerificationProvider interface with a manual provider first, so an API or partner provider can replace it later without changing the user experience; until then the platform does not claim an official regulator integration. Rate and levy tables are versioned by effective date, area and grade instead of being hard-coded, because regulatory amounts change and stale numbers are worse than no calculator.</p>
+
 <h2>4. Technologies used</h2>
-<p>The platform uses web delivery, structured data storage, authentication and permissions, and document handling appropriate to compliance workflows. Sensitive infrastructure and customer details are not published.</p>
+<p>The platform is a server-rendered web application with authenticated dashboards for companies, officers and administrators. A relational datastore holds the compliance domain model; object storage keeps uploaded rosters, documents and audit exports; caching and rate limiting protect shared services; asynchronous queues and scheduled jobs carry bulk verification, alerts and expiry sweeps; and rendered PDFs produce audit logs where required.</p>
+<p>Authentication supports strong sign-in methods suited to staff handling sensitive records, with session protections and role-based permissions. Subscription payments are handled in South African rand through a payment provider with idempotent webhook handling. The architecture follows the workload: relational integrity for compliance records, object storage for documents, asynchronous processing so a large upload does not block the request path, scheduled sweeps for expiry visibility, and careful access control for personnel data.</p>
+<p>The verification seam, versioned rate tables and explicit domain model are the parts that make the system maintainable in a regulated setting. They also make the platform's limits easier to state: it does not claim ISO, SOC 2 or other certifications, does not publish an uptime percentage, and does not treat a saved record as proof that a regulator has approved anything. Security configuration, customer identities, personnel data, provider credentials, internal runbooks and commercial terms remain private.</p>
+
 <h2>5. Implementation</h2>
-<p>We built the product around the recurring compliance tasks security companies actually perform: maintaining workforce information, verifying records and assembling evidence. The work emphasised accuracy and traceability over feature breadth, with a clear link to tender readiness.</p>
+<p>We built the product around the recurring compliance tasks security companies actually perform: maintaining workforce information, verifying records, tracking expiries and assembling evidence for review and tenders. Delivery was staged from the foundation through accounts and onboarding, the compliance engine, billing and workforce features, and hardening. The team explicitly separates the implemented foundation from remaining roadmap items in its internal planning; this case study describes current architecture and operating principles rather than presenting planned features as complete.</p>
+<p>Implementation emphasised accuracy and traceability over feature breadth. Records are linked so evidence belongs to a person and an organisation, not to an unconnected folder. Verification work is recorded as runs with results, so a reviewer can see the history of a check rather than only its latest state. Expiry and compliance status are derived from dated evidence and versioned tables, which turns a static list into an operational tool: a manager can see who is deployable, a compliance officer can see what needs attention before it lapses, and a bid team can assemble a pack from the verified record.</p>
+<p>The link to tender readiness is practical rather than promotional. Security companies frequently need to demonstrate compliance as part of tender responses, and a structured compliance system makes that evidence easier to assemble, shortening preparation and reducing avoidable omissions. Sensitive data is handled with role-based permissions, controlled exports, minimal collection and deliberate retention. Human review remains central: the platform supports the compliance officer responsible for the decision; it does not replace statutory obligations, the regulator's official channels or professional advice. What remains private includes personnel records, verification results, customer lists, security configuration and internal operating procedures.</p>
+
 <h2>6. Results and outcomes</h2>
-<p>PSiRA Security is a live platform operated by Custom Logic SA. We have not published usage metrics for this product; the case study documents the problem, the engineering approach and the operating lessons.</p>
+<p>PSiRA Security is a live platform operated by Custom Logic SA. We have not published usage metrics for this product, and this case study does not invent customer counts, verification volumes, time savings or incident statistics. Results are described in terms of shipped capability and engineering evidence.</p>
+<p>The platform brings compliance and workforce information into a coherent record, supports verification work with a traceable lifecycle, tracks expiry and compliance status, connects evidence to tender readiness and handles sensitive personal information with explicit access and privacy boundaries. It also demonstrates a reusable engineering pattern for regulated industries: canonical records, pluggable verification, versioned regulatory tables and audit-oriented design. The regulatory context is public, and our published guides reference the Private Security Industry Regulation Act and POPIA, but the product remains independent and informational.</p>
+
 <h2>7. Lessons learned</h2>
-<p>In regulated industries, correctness and auditability matter more than novelty. A system earns trust by making records easier to verify and evidence easier to assemble. Compliance technology should support the people responsible for compliance, not obscure their judgement.</p>
+<p>In regulated industries, correctness and auditability matter more than novelty. A system earns trust by making records easier to verify and evidence easier to assemble, not by adding a flashy feature. That lesson keeps the product focused on identity, status, history and evidence rather than expanding into unrelated HR or payroll territory.</p>
+<p>Compliance technology should support the people responsible for compliance, not obscure their judgement. The system enforces record integrity and makes gaps visible, but a human decides whether evidence is adequate and what must be done. Keeping that boundary explicit is both honest and operationally safer.</p>
+<p>If we were building again, we would treat the audit trail, expiry model and versioned requirement tables as first-class schema from the first migration, because retrofitting traceability is harder than designing for it. We would also keep the independence language and verification-seam boundary visible at every decision point. For organisations adopting a similar system, the practical advice is to start with one verified record per person, make expiry visible before it becomes urgent, link evidence to the record and control who can change it.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Team</strong>
+<p class="help">The team that designs, builds and operates PSiRA Security. This case study describes the engineering approach and keeps the platform's regulatory limits explicit. <a href="/company/about/">About Custom Logic SA</a>.</p>
+</div>
+</div>
 </div>
 </section>
 <section class="section section-muted">
@@ -128,7 +164,6 @@
 <a class="button" href="/contact/?intent=build-product">Start a software project</a>
 </div>
 </section>
-<!-- data-dates="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

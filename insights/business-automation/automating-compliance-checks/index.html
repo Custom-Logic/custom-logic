@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-business-automation-automating-compliance-checks.png">
 <meta name="twitter:image:alt" content="Automating compliance checks in complex operations | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Editorial">
 <meta property="article:section" content="Business automation">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/business-automation/automating-compliance-checks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Business automation","item":"https://customlogic.tech/insights/business-automation/"},{"@type":"ListItem","position":4,"name":"Automating compliance checks","item":"https://customlogic.tech/insights/business-automation/automating-compliance-checks/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/business-automation/automating-compliance-checks/#article","headline":"Automating compliance checks in complex operations","description":"When to automate compliance checks, how to keep evidence and human review central, and where automation creates new operational risk.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-business-automation-automating-compliance-checks.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/business-automation/automating-compliance-checks/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Business automation"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/business-automation/automating-compliance-checks/#article","headline":"Automating compliance checks in complex operations","description":"When to automate compliance checks, how to keep evidence and human review central, and where automation creates new operational risk.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-business-automation-automating-compliance-checks.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/business-automation/automating-compliance-checks/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Business automation"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -69,6 +69,23 @@
 <h2>What should be automated</h2>
 <p>Good candidates are repetitive, rule-based checks with clear inputs and outputs: expiry dates, required fields, document presence, status consistency and simple eligibility rules. These are tasks where automation reduces error and frees people for judgement.</p>
 <p>Poor candidates are ambiguous decisions, exceptions that require context, or anything where an incorrect automatic result would be hard to detect and costly to reverse.</p>
+<p>A fit matrix helps a team agree on that boundary before work starts. Score each candidate check on how repeatable the rule is, whether the required data exists and is reliable, and how serious the consequence would be if the automated result were wrong. A check with a clear rule and excellent data can be automated with a light human overview. A check that depends on missing or conflicting records should prepare evidence and raise an exception instead of deciding.</p>
+<div class="table-wrap">
+<table>
+<caption>Automation fit matrix for compliance checks</caption>
+<thead>
+<tr><th scope="col">Check type</th><th scope="col">Repeatability and data readiness</th><th scope="col">Consequence if wrong</th><th scope="col">Fit and control</th></tr>
+</thead>
+<tbody>
+<tr><td>Expiry date monitoring</td><td>High repeatability; needs normalised dates and expiry rules</td><td>Medium: a missed renewal can block deployment or a bid</td><td>Strong fit. Flag upcoming expiries, notify the owner and require evidence of renewal</td></tr>
+<tr><td>Required document presence</td><td>High repeatability; needs a defined record schema and attachments</td><td>Medium to high depending on the document</td><td>Strong fit. Gather and check automatically; route missing or unreadable items to a person</td></tr>
+<tr><td>Status consistency</td><td>Medium repeatability; needs agreed status definitions and a source of truth</td><td>High: deploying or bidding with an invalid status</td><td>Strong fit with an exception queue. Show the conflicting records and require review</td></tr>
+<tr><td>Eligibility rule screening</td><td>Medium repeatability; rules change and inputs may be unverified</td><td>High: wrong exclusion or false confidence</td><td>Conditional. Present as decision support with evidence; never make the sole decision</td></tr>
+<tr><td>Exception or concession approval</td><td>Low repeatability; depends on context, history and discretion</td><td>High and hard to reverse</td><td>Poor fit. Prepare the evidence pack and assign a named decision-maker</td></tr>
+<tr><td>Unstructured incident judgement</td><td>Low repeatability; context is incomplete or subjective</td><td>High</td><td>Poor fit. Use summarisation to assist reading, not to decide outcomes</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Design for evidence</h2>
 <p>A compliance check is only as good as the record it leaves. Each automated result should be traceable to the data and rule that produced it. When a person reviews or overrides the result, that action should be recorded too.</p>
 <ul>
@@ -78,19 +95,52 @@
 <li>Record overrides and their reasons.</li>
 <li>Report on exceptions rather than only pass/fail counts.</li>
 </ul>
+<p>An evidence trail should be designed for the question an auditor or client will ask six months later: why was this person or company considered compliant on that date? Answering that requires more than a green tick. It requires the rule version that was applied, the input record or document that was checked, the date and source of that evidence, the outcome, and any exception or override with the reviewer's name and reason.</p>
+<p>Keep the evidence close to the result rather than in a separate folder that drifts out of date. Where a document expires or a record changes, the history should show what was true at the time of the check without rewriting the past. A clear separation between evidence collection and judgement also makes the system easier to explain: the automation shows what it found, and a person shows what was decided.</p>
 <h2>Data quality is the real constraint</h2>
 <p>Automation amplifies the quality of the data it works with. Incomplete personnel records, inconsistent company details or stale certificates produce unreliable results, no matter how good the rules are. Normalising data and making its gaps visible is often the most valuable part of the project.</p>
+<p>Compliance data has predictable weaknesses. The same person may appear under two spellings or with a missing identifier. A certificate may be stored as a scan that cannot be read, or filed against the wrong employee. A company name may differ between a registration document, a tax record and a tender submission. Site assignments may live in a roster that was never linked to the central register. Each of these looks like a small administrative issue until an automated check turns it into a false pass or a false alarm.</p>
+<p>Treat data quality as a standing operational concern. Agree what a complete record looks like, check for duplicates and missing links during capture, and give someone responsibility for resolving gaps. If the data cannot support a check, saying so is better than producing a result that looks precise but rests on a blank field.</p>
+<h2>Exception handling</h2>
+<p>Exceptions are where compliance work actually happens. A check that only reports pass or fail leaves people to reconstruct the story from emails and spreadsheets. A useful workflow gives every exception a state, an owner and a next action.</p>
+<p>Common exception types include missing evidence, expired evidence, conflicting records, evidence that cannot be verified and a rule that does not comfortably fit the situation. The system should classify the exception, show the evidence it has, and route it to the role allowed to resolve it. The reviewer should be able to approve with a reason, request a corrected record, mark the item as not applicable where the rules allow, or escalate. Each action should update the record and remain visible in the history.</p>
+<p>Alert fatigue is a real failure mode. If every missing field produces the same urgent notification, people stop reading them. Separate blocking exceptions from advisory ones, batch routine reminders, and reserve escalation for items that affect eligibility, safety or a deadline. Review exception trends as well as individual items, because a recurring exception often points to a broken form, an unclear rule or a training gap rather than a careless person.</p>
 <h2>Where this shows up in our products</h2>
-<p>PSiRA Security applies structured compliance and workforce records to a regulated industry, where accuracy and traceability matter. Tenders-SA applies readiness assessment and document intelligence to procurement, where suppliers need to judge whether they can respond well.</p>
+<p>PSiRA Security applies structured compliance and workforce records to a regulated industry, where accuracy and traceability matter. The <a href="/products/psira-security/">PSiRA Security product overview</a> and the <a href="/work/psira-security/">PSiRA Security case study</a> describe that work. Tenders-SA applies readiness assessment and document intelligence to procurement, where suppliers need to judge whether they can respond well; see the <a href="/products/tenders-sa/">Tenders-SA overview</a>.</p>
+<p>In both cases the same pattern applies: make records coherent, surface missing or expiring evidence, and keep consequential decisions with a responsible person. For the workforce side of the PSiRA workflow, read <a href="/insights/digital-innovation/security-workforce-compliance/">security workforce compliance: a practical guide</a> and the <a href="/insights/digital-innovation/psira-compliance-checklist/">PSiRA compliance checklist</a>.</p>
 <h2>Start narrow</h2>
 <p>Pick one high-friction check, make it reliable and visible, and measure whether it reduces rework. Expand only when the evidence supports it. Automation should make the process easier to trust, not harder to explain.</p>
+<p>A good first check is one that is currently slow, recurring and easy to verify. Expiry monitoring or missing-document checks often qualify because the rule is clear and the evidence already exists. Avoid starting with the most complex judgment in the department; start where a small reliable win can build trust in the workflow.</p>
 <h2>A staged path to compliance automation</h2>
 <p>Map the control before automating it. Write down the evidence that proves the control happened, who is allowed to approve an exception and what an auditor will want to see. If that cannot be described clearly, automation will only make an unclear process faster.</p>
 <p>Separate evidence collection from the decision. A system can gather certificates, check expiry dates, compare records and prepare an exception list. A person should still decide whether an exception is acceptable. The audit trail should show both the evidence and the judgement.</p>
 <p>Run the automated check in parallel with the current process for a period. Compare the results, investigate every disagreement and only then remove the manual step. This catches rules that look correct on paper but fail on real records.</p>
 <p>Sample regularly after launch. Automation tends to hide edge cases, and a monthly review of exceptions, overrides and missing evidence keeps the control honest.</p>
+<div class="table-wrap">
+<table>
+<caption>Staged rollout with decision gates</caption>
+<thead>
+<tr><th scope="col">Stage</th><th scope="col">Goal</th><th scope="col">Gate before moving on</th></tr>
+</thead>
+<tbody>
+<tr><td>Map the control</td><td>Describe the rule, the evidence and the accountable role</td><td>The process can be explained without reference to a spreadsheet or one person's memory</td></tr>
+<tr><td>Baseline the manual process</td><td>Record current volumes, exceptions, turnaround and failure points</td><td>The team agrees what a good outcome looks like and how it will be measured</td></tr>
+<tr><td>Parallel run</td><td>Run the automated check beside the manual check without relying on it</td><td>Disagreements have been investigated and rule or data fixes applied</td></tr>
+<tr><td>Controlled operation</td><td>Use automation for collection and triage while people approve exceptions</td><td>Owners are named, escalation works and overrides are being recorded</td></tr>
+<tr><td>Operate and sample</td><td>Review trends, sample records and audit the evidence trail</td><td>Recurring issues have an owner and a corrective action</td></tr>
+</tbody>
+</table>
+</div>
+<p>Track a small set of measures that reveal whether the process is improving: the number of exceptions by type, the proportion of automated results overridden, the time taken to assemble evidence, the age of unresolved expiries and the rate of corrections found in sample reviews. These are diagnostic signals, not targets to game. A falling override rate alongside rising confidence may be good; an override rate that falls while exceptions are quietly closed without evidence is not.</p>
+<p>Finally, automate the boring parts of evidence collection first. Chasing a certificate, checking whether a file is attached and reminding an owner that a date is approaching are low-risk tasks with immediate value. Leave the interpretation of whether an exception is acceptable, and the decision to deploy or bid, in human hands.</p>
 <h2>Sources and further reading</h2>
-<ul><li><a href="https://www.gov.za/documents/protection-personal-information-act" rel="noopener">Protection of Personal Information Act (POPIA), South African Government</a></li><li><a href="https://www.gov.za/documents/private-security-industry-regulation-act" rel="noopener">Private Security Industry Regulation Act, South African Government</a></li><li><a href="https://www.gov.za/documents/companies-act" rel="noopener">Companies Act, South African Government</a></li></ul>
+<ul>
+<li><a href="https://www.gov.za/documents/protection-personal-information-act" rel="noopener">Protection of Personal Information Act (POPIA), South African Government</a></li>
+<li><a href="https://www.gov.za/documents/private-security-industry-regulation-act" rel="noopener">Private Security Industry Regulation Act, South African Government</a></li>
+<li><a href="https://www.gov.za/documents/companies-act" rel="noopener">Companies Act, South African Government</a></li>
+<li><a href="https://www.psira.co.za/" rel="noopener">Private Security Industry Regulatory Authority (PSiRA)</a></li>
+<li><a href="https://inforegulator.org.za/" rel="noopener">Information Regulator of South Africa</a></li>
+</ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
@@ -106,7 +156,6 @@
 </div>
 </div>
 </section>
-<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

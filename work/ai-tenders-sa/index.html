@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/work-ai-tenders-sa.png">
 <meta name="twitter:image:alt" content="AI Tenders SA applies AI where it genuinely helps tender work | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Pty Ltd">
 <meta property="article:section" content="Case study">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/work/ai-tenders-sa/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://customlogic.tech/work/"},{"@type":"ListItem","position":3,"name":"AI Tenders SA","item":"https://customlogic.tech/work/ai-tenders-sa/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/ai-tenders-sa/#article","headline":"AI Tenders SA applies AI where it genuinely helps tender work.","description":"How AI Tenders SA applies practical AI to tender documents, readiness and returnable preparation while keeping human judgement central.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-ai-tenders-sa.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/ai-tenders-sa/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/ai-tenders-sa/#article","headline":"AI Tenders SA applies AI where it genuinely helps tender work.","description":"How AI Tenders SA applies practical AI to tender documents, readiness and returnable preparation while keeping human judgement central.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-ai-tenders-sa.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/ai-tenders-sa/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -84,25 +84,60 @@
 <section class="section section-flush">
 <div class="wrap prose">
 <h2>1. The problem</h2>
-<p>Tender documents are long and exacting. Suppliers need to understand requirements quickly, judge whether they are ready to respond and produce a well-structured submission with limited time and specialist support. Generic AI tools can produce plausible text without the grounding or context the work requires.</p>
+<p>Tender documents are long and exacting. South African suppliers often have days rather than weeks to understand a scope, identify returnable documents, check whether their compliance basics are current, decide whether the opportunity is worth pursuing and assemble a structured submission. Small teams rarely have a dedicated bid department, and generic AI tools can produce plausible text that is not grounded in the actual tender notice, schedules or buyer instructions.</p>
+<p>There are two separate problems underneath that pressure. The first is comprehension: reading a tender carefully and pulling out requirements, dates, forms and evaluation rules. The second is readiness: knowing whether the company actually has the registrations, tax status, B-BBEE evidence, insurance cover or grading the opportunity expects. A supplier that skips the second problem wastes time preparing a polished bid that fails at an administrative gate.</p>
+<p>AI Tenders SA was built as a practical guidance layer for those two problems. It gives South African suppliers free tools and plainly written guidance for readiness, returnable document preparation, points scenarios and bid/no-bid decisions, then hands them to the companion Tenders-SA platform when they need live opportunity discovery and deeper document workflows. It is not a government authority, issuing organisation or procurement regulator, and it does not submit bids.</p>
+
 <h2>2. The engineering challenge</h2>
-<p>The challenge was not to add a chatbot to procurement. It was to apply AI in a way that improves comprehension and readiness while keeping people in control of decisions and submissions. That required grounded analysis, clear outputs and guardrails against presenting generated content as authoritative.</p>
+<p>The challenge was not to add a chatbot to procurement. It was to apply AI and automation in a way that improves comprehension and readiness while keeping people in control of decisions and submissions. That required grounded outputs, explicit rules, clear boundaries and guardrails against presenting generated or calculated content as authoritative.</p>
+<p>Several constraints shaped the design. Procurement rules change: preference-points thresholds and legislation can move, so the product must show when a formula was last reviewed and tell users that the tender documents control. Readiness is not a single score: CIPC, CSD, SARS tax compliance, B-BBEE, COIDA and CIDB matter differently by entity type, sector and value band. Returnable documents differ between a municipal RFQ, a national department RFP, a construction bid and a state-owned entity tender. And supplier data is sensitive, so a free guidance tool should not need an account or quietly retain the answers a user types.</p>
+<p>A further constraint was honesty about capability. The platform must not claim win rates, accuracy percentages or autonomous bid writing, and it must not present calculated guidance as a legal opinion or eligibility determination. Where the heavier work of reading tender documents and matching opportunities requires a document pipeline, that work belongs in the shared Tenders-SA engineering stack, with deterministic extraction, provenance and human review rather than a single opaque model call.</p>
+
 <h2>3. Architecture and approach</h2>
-<p>AI Tenders SA focuses on the parts of the workflow where assistance adds real value:</p>
-<ul>
-<li><strong>Document understanding</strong> to help suppliers work through tender material.</li>
-<li><strong>Requirement and readiness guidance</strong> that supports judgement rather than replacing it.</li>
-<li><strong>Practical procurement guidance</strong> for South African suppliers.</li>
-<li><strong>Human review</strong> as a deliberate part of the process, not an afterthought.</li>
-</ul>
+<p>AI Tenders SA separates the public guidance layer from the deeper procurement platform. The guidance layer is a set of focused browser tools and reviewed content; the companion platform carries live opportunities, accounts and document analysis. The division keeps the free tools fast and private while letting the deeper workflow use the data and infrastructure it needs.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Tool or layer</th><th>What the user provides</th><th>Deterministic rule or process</th><th>Output and boundary</th></tr>
+</thead>
+<tbody>
+<tr><td>Readiness checker</td><td>Entity type, sector, target value tier and evidence for CIPC, CSD, SARS tax, B-BBEE, COIDA and, for construction, CIDB</td><td>Each applicable compliance area carries a weight; the score is the weighted share marked complete, and likely SBD forms are recommended from the tender profile</td><td>Prioritised gap list and next steps; a prompt for document review, not a legal opinion or prediction of the outcome</td></tr>
+<tr><td>Returnable documents checklist</td><td>Tender type: municipal RFQ, national RFP, construction CIDB bid or SOE tender</td><td>Core bid documents, statutory documents and tender-type-specific items are combined into grouped checklist sections</td><td>Copyable or printable checklist; a starting point, with the buyer's returnable schedules always authoritative</td></tr>
+<tr><td>Preference points calculator</td><td>Bid price, lowest acceptable bid, tender value and claimed preference points</td><td>Applies the 80/20 or 90/10 formula in broad terms, clamps price points to the regime maximum and caps claimed preference points</td><td>Scenario scores; formula and threshold dated 27 November 2026, with a clear warning that the tender notice controls and regulations may change</td></tr>
+<tr><td>Bid or no-bid scorecard</td><td>Eight weighted questions covering fit, compliance, capacity, financial security, competition, margin, buyer relationship and preparation time</td><td>Compliance and time carry double weight; a blocking compliance gap forces a no-go; otherwise 70 percent or more is go and 45 percent or more is conditional</td><td>Structured go, conditional or no-go prompt with weakest areas and next actions; a decision aid, not a prediction</td></tr>
+<tr><td>Document analysis handoff</td><td>Tender material and live opportunity context on Tenders-SA</td><td>Deterministic PDF and office-format extraction, section classification, confidence gates and grounded language-model enrichment with page and chunk provenance</td><td>Grounded requirements and summaries with human review; the issuing organisation's documents remain the authority</td></tr>
+</tbody>
+</table>
+</div>
+<p>The flow is intentionally linear from the user's side: run the readiness check, build the returnable checklist, test the pricing scenario if relevant, score whether the bid is worth pursuing, then move to Tenders-SA for live opportunities and deeper document work. Each tool ends with a specific next step rather than a generic homepage link, and none of the guidance layer mirrors or republishes tender listings.</p>
+<p>The document-analysis approach referenced by the companion platform is also deliberate. Deterministic code reads the document first; a three-layer classifier matches section patterns and sends only unclassified text to a language model; evidence must cite a chunk and page that was actually supplied; raw extraction is preserved next to any enriched output; and low-confidence results are surfaced as warnings. Known limits such as the 200-page processing cap, scanned pages requiring OCR, and archive member ranking are stated rather than hidden.</p>
+
 <h2>4. Technologies used</h2>
-<p>The platform uses web delivery, document processing and AI-assisted analysis, with an emphasis on grounded outputs and human oversight. AI Tenders SA is a focused companion to Tenders-SA for live opportunity discovery and deeper procurement workflows.</p>
+<p>AI Tenders SA is built with Astro, TypeScript and Tailwind CSS. Content pages ship near-zero JavaScript, while the four interactive tools are React islands loaded only on their own pages. The static site is deployed to Cloudflare Workers with static assets, which gives fast delivery and a small operational surface for a free public guidance product.</p>
+<p>The tool logic lives in small, typed modules that can be tested independently: readiness weighting and SBD recommendations, checklist generation by tender type, preference-points formulas and bid/no-bid scoring. All tool calculations run in the browser. There is no sign-up required, no server call for the answers a user enters, and nothing stored by the tool. Reviewed guides and the methodology page carry visible review dates and source references, and build checks validate internal links and structured data.</p>
+<p>The deeper document workflow sits in the shared Tenders-SA pipeline: deterministic extraction first, OCR flags for scanned pages, staged background processing for records and confidence scores, object storage for documents, and model access behind confidence and evidence gates. The rationale is to keep the free guidance layer cheap, fast, private and auditable, while putting heavier processing where it is needed and where provenance can be enforced. Specific model configuration, provider routing, internal infrastructure, security controls and commercial details remain private.</p>
+
 <h2>5. Implementation</h2>
-<p>We built the product around real supplier tasks: understanding a document, assessing fit and preparing a response. Iteration focused on making the assistance more useful and more trustworthy, rather than expanding the feature list for its own sake.</p>
+<p>We built the product around real supplier tasks: understanding a document, checking readiness, assessing fit and preparing a response. The work started with the rule modules because they define the product's behaviour and can be tested without a browser. Each module states its inputs, weighting, thresholds and caps explicitly, which makes the interface copy easier to keep honest.</p>
+<p>The readiness checker accepts entity type, sector and value tier, then filters compliance items so CIDB only appears for construction. The checklist generator combines core SBD forms such as SBD 1, SBD 4 and SBD 9 with statutory evidence and type-specific additions, for example CIDB registration and a health and safety plan for construction bids. The preference calculator applies the published price-point formula, clamps scores to the regime maximum and caps claimed preference points, while showing the threshold date. The scorecard weights eight questions, applies a hard stop for blocking compliance gaps and returns the weakest areas with specific next actions.</p>
+<p>Iteration focused on making the assistance more useful and more trustworthy rather than expanding the feature list. We added boundary copy beside the tools, a methodology page explaining what each tool can and cannot tell a supplier, dated regulatory assumptions, and handoffs to specific Tenders-SA readiness, compliance and opportunity pages. Scope is deliberately limited: AI Tenders SA does not host tender listings, does not auto-redirect visitors to another domain, does not require an account for its tools, does not store answers, does not publish pricing on the guidance site and does not claim autonomous bidding or win predictions. What remains private includes provider and model configuration, internal infrastructure, operational runbooks, customer data and commercial arrangements.</p>
+
 <h2>6. Results and outcomes</h2>
-<p>AI Tenders SA is a live platform operated by Custom Logic SA. We have not published usage or conversion metrics for this product; the case study focuses on the problem, the engineering approach and what operating the platform has taught us.</p>
+<p>AI Tenders SA is a live platform operated by Custom Logic SA. We have not published usage, traffic or conversion metrics for this product, and we do not invent them. The case study therefore documents the problem, the engineering approach and operating lessons rather than traction figures.</p>
+<p>What can be verified is the shipped behaviour: four free browser-based tools that work without sign-up and without sending inputs to a server, reviewed guidance with explicit limitations, dated assumptions for the preference-points regime, structured handoffs to the companion platform, and a deterministic document-analysis path shared with Tenders-SA where deeper tender work requires it. The outcome is better-informed bid decisions and a lower risk of avoidable administrative failures, while keeping the supplier accountable for the final submission.</p>
+
 <h2>7. Lessons learned</h2>
-<p>AI is most valuable in procurement when it improves understanding and reduces avoidable effort. Suppliers still need to make the judgement calls. Designing for human review is an engineering decision, not a disclaimer.</p>
+<p>AI is most valuable in procurement when it improves understanding and reduces avoidable effort. In practice, much of that value comes from unglamorous deterministic work: a checklist that does not forget the tax PIN, a readiness score that surfaces the barrier before the closing date, a points calculator that shows its formula, and a scorecard that forces an honest conversation about margin and capacity. Model assistance is strongest when it is grounded in those structures rather than pretending to replace them.</p>
+<p>Suppliers still need to make the judgement calls. Designing for human review is an engineering decision, not a disclaimer: the interface should show what the system knows, what it assumed and what the buyer's document overrides. Boundary language is part of the product specification, not a legal afterthought.</p>
+<p>If we were extending the platform today, we would maintain regulatory figures and thresholds in one versioned source with effective dates from the outset, and link each tool result directly to the reviewed source and date. We would also keep the tool set narrow. Every added question or form increases the chance of stale guidance; a smaller, tested set that users can verify is more valuable than a broad surface that looks authoritative without being accountable.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Team</strong>
+<p class="help">The team that designs, builds and operates AI Tenders SA. This case study describes shipped behaviour and keeps the boundaries of the guidance explicit. <a href="/company/about/">About Custom Logic SA</a>.</p>
+</div>
+</div>
 </div>
 </section>
 <section class="section section-muted">
@@ -128,7 +163,6 @@
 <a class="button" href="/contact/?intent=build-product">Discuss an AI project</a>
 </div>
 </section>
-<!-- data-dates="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

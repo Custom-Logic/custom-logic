@@ -68,6 +68,7 @@ export const LABELS = {
   '/work/procurement-data-pipeline/': 'Procurement data pipeline',
   '/work/psira-security/': 'PSiRA Security',
   '/work/tenders-sa/': 'Tenders-SA',
+  '/work/uniledger/': 'UniLedger',
 };
 
 const products = [
@@ -89,6 +90,7 @@ const cases = [
   ['AI Tenders SA', '/work/ai-tenders-sa/'],
   ['PSiRA Security', '/work/psira-security/'],
   ['Procurement data pipeline', '/work/procurement-data-pipeline/'],
+  ['UniLedger bookkeeping platform', '/work/uniledger/'],
 ];
 const categories = [
   ['Artificial intelligence', '/insights/artificial-intelligence/'],
@@ -200,7 +202,7 @@ export const PAGES = {
     h1: 'AI in South African government procurement',
     section: 'Artificial intelligence',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/artificial-intelligence/document-workflows-human-review/': {
@@ -210,7 +212,7 @@ export const PAGES = {
     h1: 'Designing document workflows with human review',
     section: 'Artificial intelligence',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/business-automation/': {
@@ -227,7 +229,7 @@ export const PAGES = {
     h1: 'Automating compliance checks in complex operations',
     section: 'Business automation',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/data-intelligence/': {
@@ -247,7 +249,7 @@ export const PAGES = {
     h1: 'Data quality checks for procurement pipelines',
     section: 'Data intelligence',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/data-intelligence/public-procurement-data-intelligence/': {
@@ -257,7 +259,7 @@ export const PAGES = {
     h1: 'Public procurement data intelligence',
     section: 'Data intelligence',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/digital-innovation/': {
@@ -277,7 +279,7 @@ export const PAGES = {
     h1: 'Security workforce compliance: a practical guide',
     section: 'Digital innovation',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/procurement-technology/': {
@@ -299,7 +301,7 @@ export const PAGES = {
     h1: 'Evaluating a procurement intelligence platform: questions to ask',
     section: 'Procurement technology',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/procurement-technology/how-procurement-intelligence-works/': {
@@ -309,7 +311,7 @@ export const PAGES = {
     h1: 'How procurement intelligence works',
     section: 'Procurement technology',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/procurement-technology/preparing-returnable-documents/': {
@@ -319,7 +321,7 @@ export const PAGES = {
     h1: 'Preparing returnable documents: a practical guide',
     section: 'Procurement technology',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/software-engineering/': {
@@ -343,7 +345,7 @@ export const PAGES = {
     h1: 'Reliability lessons from operating a live data platform',
     section: 'Software engineering',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/software-engineering/scalable-saas-south-africa/': {
@@ -353,7 +355,7 @@ export const PAGES = {
     h1: 'Building scalable SaaS platforms in South Africa',
     section: 'Software engineering',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Editorial', url: '/company/about/' },
   },
   '/insights/software-engineering/uniledger-bank-statement-parsing-architecture/': {
@@ -452,7 +454,7 @@ export const PAGES = {
   '/privacy/': {
     type: 'legal',
     title: 'Privacy Policy and Data Handling | Custom Logic SA',
-    description: 'How Custom Logic SA handles personal information on customlogic.tech, including enquiries, analytics and POPIA-related privacy choices.',
+    description: 'How Custom Logic SA handles personal information on customlogic.tech, including enquiries, cookies, retention, security and POPIA privacy choices.',
     h1: 'Privacy policy',
   },
   '/products/': {
@@ -535,7 +537,7 @@ export const PAGES = {
     h1: 'The Role of AI in South African Business Operations',
     section: 'Research',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Research & Intelligence', url: '/resources/research/', type: 'Organization' },
   },
   '/resources/research/citation/': {
@@ -551,7 +553,7 @@ export const PAGES = {
     h1: 'The State of Digital Public Procurement in South Africa',
     section: 'Research',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Research & Intelligence', url: '/resources/research/', type: 'Organization' },
   },
   '/resources/research/security-compliance-infrastructure-sa/': {
@@ -561,7 +563,7 @@ export const PAGES = {
     h1: 'Digital Compliance Infrastructure for the South African Security Industry',
     section: 'Research',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Research & Intelligence', url: '/resources/research/', type: 'Organization' },
   },
   '/services/': {
@@ -615,7 +617,7 @@ export const PAGES = {
   },
   '/terms/': {
     type: 'legal',
-    title: 'Terms of Use for Customlogic.tech | Custom Logic SA',
+    title: 'Terms of Use for customlogic.tech | Custom Logic SA',
     description: 'The terms that apply when you use the Custom Logic SA website, its content and the links it provides to products and third-party services.',
     h1: 'Terms of use',
   },
@@ -633,7 +635,7 @@ export const PAGES = {
     h1: 'AI Tenders SA applies AI where it genuinely helps tender work.',
     section: 'Case study',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
   },
   '/work/procurement-data-pipeline/': {
@@ -643,7 +645,7 @@ export const PAGES = {
     h1: 'From OCDS records to useful procurement intelligence.',
     section: 'Case study',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
   },
   '/work/psira-security/': {
@@ -653,7 +655,7 @@ export const PAGES = {
     h1: 'PSiRA Security brings compliance and workforce records into a clearer system.',
     section: 'Case study',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
   },
   '/work/tenders-sa/': {
@@ -663,8 +665,18 @@ export const PAGES = {
     h1: 'Tenders-SA turns procurement information into a connected workflow.',
     section: 'Case study',
     published: '2026-11-28',
-    modified: '2026-12-01',
+    modified: '2026-12-14',
     author: { name: 'Custom Logic SA Pty Ltd', url: '/company/about/', type: 'Organization' },
+  },
+  '/work/uniledger/': {
+    type: 'case',
+    title: 'UniLedger Case Study | Bookkeeping Software South Africa',
+    description: 'How Custom Logic SA built and operates UniLedger, bank-statement-to-VAT bookkeeping software for South African small businesses and accountants.',
+    h1: 'UniLedger turns South African bank statements into VAT-ready books.',
+    section: 'Case study',
+    published: '2026-12-12',
+    modified: '2026-12-12',
+    author: { name: 'Custom Logic SA Team', url: '/company/about/', type: 'Organization' },
   },
 };
 

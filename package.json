@@ -8,12 +8,14 @@
     "assets": "node scripts/generate-assets.mjs",
     "seo": "node scripts/seo-build.mjs",
     "build": "node scripts/generate-assets.mjs && node scripts/seo-build.mjs",
+    "content:audit": "node scripts/content-audit.mjs",
+    "content:audit:strict": "node scripts/content-audit.mjs --strict",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test && npm run content:audit:strict"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

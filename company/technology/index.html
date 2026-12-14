@@ -86,15 +86,41 @@
 <div class="story-copy">
 <p>Our platforms combine edge/serverless delivery, relational data, scheduled processing and document analysis. Tenders-SA, for example, ingests authoritative OCPO/OCDS procurement data and turns it into searchable, structured information for suppliers.</p>
 <p>Accounts, permissions, subscriptions, notifications and recovery are designed as part of the product. We avoid exposing internal topology, credentials or customer information in public material.</p>
+<p>Our default architecture separates concerns that fail in different ways: data ingestion and normalisation, application and account logic, document processing, AI-assisted analysis, subscription and entitlement management, notifications and operational reporting. That separation makes a system easier to test, operate and improve, and it prevents a failure in one pipeline from becoming an outage everywhere.</p>
+<p>Work that can take minutes or fail midway generally runs outside the request path. On UniLedger, for example, statement imports are recorded as background jobs that a worker claims, holds under a lease and retries with backoff if a worker stops. The job records a verification summary - transactions found, imported, skipped as duplicates and left for review - so recovery and trust are visible to the user. See the <a href="/work/uniledger/">UniLedger case study</a> for the published detail.</p>
+<div class="actions">
+<a class="button" href="/work/uniledger/">UniLedger case study</a>
+<a class="button ghost" href="/work/tenders-sa/">Tenders-SA case study</a>
+</div>
 </div>
 </div>
 </section>
 <section class="section">
+<div class="wrap prose">
+<h2>How we choose technology</h2>
+<p>Technology choices start with operating conditions, not trends. Before selecting a framework or service, we look at who will use the system, how sensitive the data is, what volume and growth are realistic, which existing systems must connect, how unreliable connectivity may affect users, and who will operate the software after launch.</p>
+<p>We favour a small set of well-understood components that a team can deploy, observe and debug under pressure. Fewer moving parts usually means fewer failure modes, lower operational cost and a shorter path to fixing problems at the moment they matter. Novelty has to earn its place by reducing real complexity, not by making a project feel modern.</p>
+<p>The problem shapes the data layer. Structured business records, entitlements and audit events fit relational storage with clear ownership and constraints. Large browsable collections need deliberate search, filtering and normalisation. Long-running work such as ingestion, document extraction or notifications belongs in background processing with retries and visible state. Edge or serverless delivery is useful where it removes operational overhead without hiding failure behaviour.</p>
+<p>We also count the cost of ownership: hosting and data transfer, monitoring, maintenance, migrations, support and the effort required to hand the system to another team. In client work we respect a sensible existing stack where it is fit for purpose, document the reasons for significant choices and avoid unnecessary lock-in. When a simpler product or a deterministic rule will do the job more reliably than custom software or an AI model, we say so.</p>
+<h2>Data, search, documents and AI practice</h2>
+<h3>Ingestion, provenance and data quality</h3>
+<p>Information-heavy systems are only as useful as the data behind them. We ingest from authoritative sources where they exist, keep provenance clear, normalise records into consistent structures and validate them before they drive a workflow. Duplicate handling, reprocessing, freshness and data-quality checks are planned as product features rather than cleanup tasks. Tenders-SA's OCPO/OCDS ingestion and separate government intelligence pipeline are the clearest examples; our <a href="/insights/procurement-technology/how-procurement-intelligence-works/">procurement intelligence explainer</a> describes the layers.</p>
+<h3>Search and structured retrieval</h3>
+<p>Search is designed around the decisions users need to make, not just text matching. Tenders-SA supports filtering by category, province, organisation and company fit because suppliers need to narrow a large national picture into relevant opportunities. Reliable query performance, predictable sorting and clear empty or failure states matter as much as relevance.</p>
+<h3>Document processing</h3>
+<p>Document-heavy workflows combine deterministic extraction, format detection, structured storage and visible exceptions. Where a document follows predictable patterns, deterministic parsing is easier to test and explain than a language model. Tender Extract, for example, is a FastAPI service that extracts structured tender data from South African government PDF documents using deterministic pattern matching. UniLedger parses bank statements with bank-specific parsers and records parser outcomes and review counts. We favour explicit failure messages and retryable processing over silent guesses.</p>
+<h3>AI assistance with grounding and human review</h3>
+<p>We use AI where it helps people interpret or navigate complex information, not to present generated output as autonomous judgement. AI-assisted features are grounded in relevant source documents, keep the evidence close to the answer and route uncertainty to human review. Deterministic rules remain preferable where the task is predictable and a wrong guess is costly. The <a href="/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/">AI tender document analysis architecture</a> and <a href="/insights/artificial-intelligence/document-workflows-human-review/">document workflows and human review</a> articles explain this in more detail.</p>
+<h3>APIs, SDKs and integration</h3>
+<p>Platforms expose documented, authenticated interfaces so information can move into the systems people already use. Our work includes REST APIs, versioned endpoints such as UniLedger's <code>/api/v1</code>, official TypeScript/JavaScript and Python SDKs for the Tenders-SA Developer API, a command-line interface, webhooks, embeddable widgets and a WordPress integration. Interface boundaries and permissions are designed together so integrations do not become a bypass around product controls.</p>
+</div>
+</section>
+<section class="section section-muted">
 <div class="wrap">
 <div class="section-heading">
 <p class="eyebrow">Current tools</p>
 <h2>A practical production stack.</h2>
-<p class="help">The specific tools evolve with the work. The following reflects technology used across our published products.</p>
+<p class="help">The specific tools evolve with the work. The following reflects technology confirmed in our README, published products and engineering material.</p>
 </div>
 <div class="panel">
 <ul class="stack-list">
@@ -107,9 +133,55 @@
 <li><strong>Monitoring and recovery</strong> for live operational systems.</li>
 </ul>
 </div>
+<div class="prose u-mt-5">
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Area</th><th>Confirmed technology</th><th>Where it appears</th></tr>
+</thead>
+<tbody>
+<tr><td>Languages</td><td>TypeScript, Python, PHP, HTML/CSS</td><td>Platforms, services, official SDKs and repositories</td></tr>
+<tr><td>Frameworks and delivery</td><td>Astro, React/Next.js, FastAPI, Cloudflare Workers, WordPress</td><td>UniLedger dashboard and API, Tender Extract, API gateway, site and WordPress integration work</td></tr>
+<tr><td>Data and storage</td><td>Relational storage including PostgreSQL and Cloudflare D1; search and filtering; data pipelines</td><td>Live product data, background processing and intelligence pipelines</td></tr>
+<tr><td>Document processing</td><td>PDF extraction, deterministic pattern matching, locale-aware parsing</td><td>Tender Extract, UniLedger statement imports and document workflows</td></tr>
+<tr><td>AI practice</td><td>LLM integration, grounded assistance, human review</td><td>Tenders-SA document analysis and AI Tenders SA workflows</td></tr>
+<tr><td>Integration</td><td>REST APIs, versioned endpoints, webhooks, SDKs, CLI</td><td>Tenders-SA Developer API, UniLedger API and adjacent system connections</td></tr>
+<tr><td>Operations</td><td>Background jobs, scheduled processing, payments/subscriptions, monitoring and recovery</td><td>Owned live platforms and client production systems</td></tr>
+</tbody>
+</table>
+</div>
+<p>The stack is a working toolkit, not a claim that every tool is used in every product. Each system uses the smallest sensible subset, and decisions are recorded with the product or repository they belong to. You can inspect concrete implementations through the <a href="/engineering/">engineering overview</a>, the <a href="/work/tenders-sa/">Tenders-SA case study</a>, the <a href="/work/uniledger/">UniLedger case study</a> and the published <a href="/insights/tenders-sa-engineering/">Tenders-SA engineering articles</a>.</p>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap story">
+<div>
+<p class="eyebrow">Disclosure boundaries</p>
+<h2>What we publish and what stays private.</h2>
+</div>
+<div class="story-copy">
+<p>Publishing architecture helps buyers and peers understand how we think, but it should never make a live system less safe. We describe patterns, trade-offs and product behaviour while keeping internal topology, infrastructure configuration, credentials, keys, precise security controls, customer identities and personal information private.</p>
+<p>Some product pages and case studies therefore say explicitly that specific infrastructure details remain private. That is a boundary, not an omission we are hiding. The same rule applies in client work: access is limited to what the engagement needs, confidential information is not reused as marketing material without permission, and client systems are not exposed through our public writing.</p>
+<p>Our <a href="/company/security/">security and trust page</a> explains the practical controls and the assurances we do not claim. If a procurement or partnership process requires specific information, ask directly and we will tell you what we can verify.</p>
+</div>
 </div>
 </section>
 <section class="section section-muted">
+<div class="wrap prose">
+<h2>Production operations</h2>
+<p>We treat operation as part of the engineering, not as an afterthought once development finishes. The owned platforms are live systems with real users, scheduled processing, subscriptions, notifications, data-quality concerns and recovery requirements. That operating experience feeds directly into how we design client systems.</p>
+<ul>
+<li><strong>Deployment and delivery:</strong> static and edge delivery, serverless services and managed runtimes are selected to reduce operational overhead while keeping failure modes visible.</li>
+<li><strong>Scheduled and background work:</strong> ingestion, document processing, alerts and imports run as traceable jobs with retries, leases or equivalent recovery, so a failed batch can be understood and rerun.</li>
+<li><strong>Monitoring and verification:</strong> processing outcomes, failure states and data-quality checks are surfaced in the product or operational logs. We do not publish an uptime percentage as a measured claim.</li>
+<li><strong>Recovery and change control:</strong> stored source files, failure evidence, reproducible jobs and controlled releases make recovery and improvement safer. Material changes are tested against real scenarios before rollout.</li>
+<li><strong>Evidence-led improvement:</strong> support feedback, production behaviour and data exceptions shape the improvement backlog. Reliability lessons from live platforms are documented rather than hidden.</li>
+</ul>
+<p>Cloud engineering engagements cover deployment, monitoring, recovery, cost awareness and operational handover; our <a href="/services/cloud-engineering/">cloud engineering capability</a> sets out that offer. For a concrete account of production lessons, read <a href="/insights/software-engineering/reliability-lessons-live-platform/">reliability lessons from a live platform</a>.</p>
+</div>
+</section>
+<section class="section">
 <div class="wrap story">
 <div>
 <p class="eyebrow">Engineering evidence</p>
@@ -119,6 +191,9 @@
 <p>Our engineering approach is documented through the products we operate and the case studies we publish.</p>
 <p><a class="link-arrow" href="/engineering/">Read our engineering overview →</a></p>
 <p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/work/uniledger/">UniLedger case study →</a></p>
+<p><a class="link-arrow" href="/products/">Explore the owned products →</a></p>
+<p><a class="link-arrow" href="/company/security/">Security and trust →</a></p>
 </div>
 </div>
 </section>

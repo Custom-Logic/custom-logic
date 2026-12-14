@@ -1,7 +1,7 @@
 # Custom Logic keyword map
 
-Scope: 55 indexable pages on https://customlogic.tech.
-Prepared: 1 December 2026.
+Scope: 64 indexable pages on https://customlogic.tech.
+Prepared: 1 December 2026. Updated: 14 December 2026.
 
 ## Method and evidence limits
 
@@ -50,6 +50,7 @@ Action: after deployment, validate every Low and Medium row in Search Console Qu
 | /work/ai-tenders-sa/ | Evaluation | AI Tenders SA case study | AI tender tools case study | Medium | On-site evidence |
 | /work/psira-security/ | Evaluation | PSiRA Security case study | compliance software case study | Medium | On-site evidence |
 | /work/procurement-data-pipeline/ | Technical evaluation | procurement data pipeline | OCDS pipeline, public procurement data | Medium | On-site evidence |
+| /work/uniledger/ | Evaluation | bookkeeping software South Africa | bank statement import software, VAT software South Africa, bookkeeping software for accountants | Medium | On-site evidence |
 | /insights/ | Informational hub | software and AI insights South Africa | product engineering insights, procurement technology | Medium | On-site evidence |
 | /insights/artificial-intelligence/ | Informational hub | AI insights South Africa | AI procurement, document AI | Medium | On-site evidence |
 | /insights/artificial-intelligence/ai-government-procurement-sa/ | Informational | AI in South African government procurement | AI public procurement, AI tender analysis | High | On-site evidence |
@@ -58,6 +59,7 @@ Action: after deployment, validate every Low and Medium row in Search Console Qu
 | /insights/procurement-technology/how-procurement-intelligence-works/ | Informational | how procurement intelligence works | procurement intelligence platform | High | On-site evidence |
 | /insights/procurement-technology/preparing-returnable-documents/ | Informational | preparing tender returnable documents | tender returnables, tender checklist | High | On-site evidence |
 | /insights/procurement-technology/evaluating-procurement-intelligence-platform/ | Commercial investigation | evaluating procurement intelligence platforms | procurement platform checklist | High | On-site evidence |
+| /insights/procurement-technology/tender-alerts-watchlist-south-africa/ | Informational and product | tender alerts South Africa | tender watchlist, tender notifications | Medium | On-site evidence |
 | /insights/business-automation/ | Informational hub | business automation insights | workflow automation, compliance automation | Medium | On-site evidence |
 | /insights/business-automation/automating-compliance-checks/ | Informational | automating compliance checks | compliance automation, evidence trail | Medium | On-site evidence |
 | /insights/data-intelligence/ | Informational hub | procurement data intelligence | public data, data quality | Medium | On-site evidence |
@@ -65,10 +67,17 @@ Action: after deployment, validate every Low and Medium row in Search Console Qu
 | /insights/data-intelligence/data-quality-checks-procurement/ | Informational | data quality checks for procurement | procurement data quality, data pipeline checks | Medium | On-site evidence |
 | /insights/digital-innovation/ | Informational hub | digital innovation South Africa | regulated industries, compliance software | Low | On-site evidence |
 | /insights/digital-innovation/security-workforce-compliance/ | Informational | security workforce compliance | PSiRA workforce, security company compliance | Medium | On-site evidence |
+| /insights/digital-innovation/psira-compliance-checklist/ | Informational and product | PSiRA compliance checklist | PSiRA company records, personnel verification, audit evidence | Medium | On-site evidence |
 | /insights/software-engineering/ | Informational hub | software engineering insights South Africa | SaaS architecture, reliability | Medium | On-site evidence |
 | /insights/software-engineering/scalable-saas-south-africa/ | Informational | building scalable SaaS in South Africa | SaaS architecture, scaling software | Medium | On-site evidence |
 | /insights/software-engineering/reliability-lessons-live-platform/ | Informational | reliability lessons live platform | data pipeline reliability, production operations | Medium | On-site evidence |
+| /insights/software-engineering/uniledger-bank-statement-parsing-architecture/ | Technical deep dive | bank statement PDF parsing architecture | bank statement import, PDF parsing, VAT-ready books | High | On-site evidence |
+| /insights/software-engineering/custom-software-cost-south-africa/ | Commercial investigation | custom software development cost South Africa | software project cost, total cost of ownership | High | On-site evidence |
+| /insights/software-engineering/software-development-company-south-africa/ | Commercial investigation | software development company South Africa | choosing a software partner, software company evaluation | High | On-site evidence |
+| /insights/software-engineering/vat-bookkeeping-workflow-south-africa/ | Informational and product | VAT and bookkeeping workflow South Africa | bank statement import, VAT schedules, accountant collaboration | Medium | On-site evidence |
 | /insights/tenders-sa-engineering/ | Evaluation | Tenders-SA engineering | procurement data pipeline, document workflows | Low | On-site evidence |
+| /insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/ | Technical deep dive | AI tender document analysis architecture | deterministic extraction, grounded AI, hallucination limits | High | On-site evidence |
+| /insights/tenders-sa-engineering/jv-suite-partner-matching-architecture/ | Technical deep dive | JV Suite partner matching architecture | CIDB grading, B-BBEE JV calculation, tender partner matching | High | On-site evidence |
 | /resources/ | Resource hub | software and AI resources | guides, research | Low | On-site evidence |
 | /resources/guides/ | Guide hub | practical software and AI guides | tender guides, automation guides | Medium | On-site evidence |
 | /resources/research/ | Research hub | South African technology research | procurement research, AI research | Low | On-site evidence |
@@ -174,6 +183,8 @@ Confidence: Medium.
 ## Prioritised content plan for approval
 
 Do not publish these in bulk. Each item needs an approved author name, a real publish date and a review pass before it goes live.
+
+Note as of 14 December 2026: priorities 1, 2, 3, 4, 7 and 9 from the table below are now published as articles under `/insights/`; the remaining items stay candidates for approval.
 
 | Priority | Proposed title | Target query | Intent | Internal links | Confidence |
 | --- | --- | --- | --- | --- | --- |

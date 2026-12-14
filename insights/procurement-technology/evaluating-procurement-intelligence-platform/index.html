@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-procurement-technology-evaluating-procurement-intelligence-platform.png">
 <meta name="twitter:image:alt" content="Evaluating a procurement intelligence platform: questions to ask | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Editorial">
 <meta property="article:section" content="Procurement technology">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/procurement-technology/evaluating-procurement-intelligence-platform/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Procurement technology","item":"https://customlogic.tech/insights/procurement-technology/"},{"@type":"ListItem","position":4,"name":"Evaluating a platform","item":"https://customlogic.tech/insights/procurement-technology/evaluating-procurement-intelligence-platform/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/procurement-technology/evaluating-procurement-intelligence-platform/#article","headline":"Evaluating a procurement intelligence platform: questions to ask","description":"Questions to ask about data sources, search, readiness and AI grounding when evaluating a procurement intelligence platform in South Africa.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-procurement-technology-evaluating-procurement-intelligence-platform.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/procurement-technology/evaluating-procurement-intelligence-platform/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Procurement technology"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/procurement-technology/evaluating-procurement-intelligence-platform/#article","headline":"Evaluating a procurement intelligence platform: questions to ask","description":"Questions to ask about data sources, search, readiness and AI grounding when evaluating a procurement intelligence platform in South Africa.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-procurement-technology-evaluating-procurement-intelligence-platform.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/procurement-technology/evaluating-procurement-intelligence-platform/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Procurement technology"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,37 +67,107 @@
 <div class="article-meta"><span>By <a href="/company/about/">Custom Logic SA Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
 <h2>Start with the data</h2>
-<p>Ask where the data comes from, how often it updates and what happens when a source changes. A platform that cannot explain its sources and freshness cannot be trusted with decisions.</p>
+<p>Ask where the data comes from, how often it updates and what happens when a source changes. A platform that cannot explain its sources and freshness cannot be trusted with decisions. Good answers name the authoritative sources, describe how records and documents are retrieved, and acknowledge what happens when a notice is amended, an attachment is missing or a source publishes an unexpected format.</p>
 <ul>
 <li>Which authoritative sources are used, and under what terms?</li>
 <li>How frequently is data refreshed, and is freshness visible?</li>
 <li>How are categories, organisations and provinces normalised?</li>
 <li>What is done about duplicates and missing values?</li>
+<li>Is the original source link and identifier preserved so a user can verify the record?</li>
+<li>How are amendments, cancellations and addenda reflected?</li>
 </ul>
+<p>In South Africa, a serious procurement platform should be able to explain its relationship to OCPO/OCDS data and other official publications. That does not mean it must use only one source, but it should be clear about provenance, cadence and coverage boundaries. Ask for a live walkthrough of a record's history, not a static slide about data quality.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Provenance question</th><th>Strong answer sounds like</th><th>Weak answer sounds like</th></tr>
+</thead>
+<tbody>
+<tr><td>Where does a record originate?</td><td>Named authoritative source, preserved source reference and update timestamps</td><td>"We aggregate everything" with no source detail or traceability</td></tr>
+<tr><td>How fresh is the data?</td><td>Visible last-success time, expected cadence and alerting for missed runs</td><td>Claims of real-time data without showing update history</td></tr>
+<tr><td>How are errors handled?</td><td>Rejected records logged, unmapped values reported and missing documents shown honestly</td><td>An interface that always looks complete regardless of source gaps</td></tr>
+<tr><td>What happens on a source change?</td><td>Validation failures are visible and bad data is not silently published</td><td>No explanation of how schema or attachment changes are detected</td></tr>
+<tr><td>Can I verify the original?</td><td>One click to the source notice and document, with extracted items tied to pages or sections</td><td>Summaries with no citation or links that frequently fail</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Test the search, not the demo</h2>
 <p>A curated demo can hide weak search. Ask to search for a real requirement in your own sector, filter by province and organisation, and check whether results are relevant and complete. Look for false negatives as carefully as false positives.</p>
+<p>Bring a short test script to every demonstration. The aim is to compare platforms on the same tasks rather than on the quality of their sales narrative. Record the time taken, the number of clearly relevant results, the number of irrelevant results and any surprising misses. If the vendor cannot show why a result matched or which filters applied, that is an important finding.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Test</th><th>What to do</th><th>What to observe</th></tr>
+</thead>
+<tbody>
+<tr><td>Known opportunity lookup</td><td>Search for a tender your team already knows well by title, buyer or reference</td><td>Does it appear quickly, with correct dates, attachments and status?</td></tr>
+<tr><td>Sector vocabulary test</td><td>Use terms your industry actually bids under, including synonyms and service descriptions</td><td>Are relevant opportunities found beyond exact title matches?</td></tr>
+<tr><td>Filter precision test</td><td>Combine category, province, buyer type and closing-date filters</td><td>Do results respect every filter, and is the active filter state obvious?</td></tr>
+<tr><td>Messy document test</td><td>Open a long, scanned or poorly formatted tender from your sector</td><td>Are extraction gaps, OCR flags or processing caps disclosed?</td></tr>
+<tr><td>Amendment test</td><td>Find a notice with a clarification or changed closing date</td><td>Is the change visible, dated and linked to the source?</td></tr>
+<tr><td>Readiness test</td><td>Compare one tender's requirements with a sample company profile</td><td>Does it produce a specific gap list with evidence, or generic advice?</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Separate readiness from discovery</h2>
-<p>Finding an opportunity is only part of the work. Ask whether the platform helps assess readiness against requirements and supports preparation, or whether it stops at a list of tenders.</p>
+<p>Finding an opportunity is only part of the work. Ask whether the platform helps assess readiness against requirements and supports preparation, or whether it stops at a list of tenders. Discovery helps a team see what exists; readiness helps them decide whether bidding is realistic and what must be fixed first.</p>
+<p>A useful readiness workflow links the requirements in the tender to company evidence and produces an actionable gap list. It should make clear which items are extracted from the document and which are interpreted or calculated. It should also respect the boundary between guidance and authority: a platform can tell you that a tax compliance document appears to be missing or expiring, but it cannot certify eligibility or guarantee an award. If a vendor claims that its system makes a supplier compliant or predicts a win, ask for the evidence and the accountability model behind that claim.</p>
 <h2>Interrogate the AI claims</h2>
 <p>Ask what the AI does, what it is grounded in and where a person reviews the output. A credible answer distinguishes extraction from interpretation and avoids claiming autonomous compliance.</p>
 <ul>
 <li>Is generated or summarised content tied to the source document?</li>
 <li>Is uncertainty surfaced rather than hidden?</li>
 <li>Who remains accountable for a submission?</li>
+<li>Which steps use deterministic rules or parsers, and which use a language model?</li>
+<li>What happens when a document is scanned, too long or malformed?</li>
+<li>Can raw extraction be viewed alongside any generated summary?</li>
 </ul>
+<p>Strong answers are specific and modest. They describe where a model is used, what evidence it receives, how low-confidence output is flagged and why the original document remains available. Weak answers rely on the word "AI" without explaining the task, cite no provenance, or blur the line between an extracted deadline and a generated recommendation. The same caution applies to any score or recommendation in the interface: a number without inputs and reasoning is difficult to trust or challenge.</p>
 <h2>Check operations and support</h2>
-<p>Ask about uptime, recovery, notifications and support. A procurement platform is used under deadlines; reliability matters as much as features.</p>
+<p>Ask about uptime, recovery, notifications and support. A procurement platform is used under deadlines; reliability matters as much as features. Ask what happens when ingestion fails, how users are told about stale data, how notifications are retried and how quickly support responds during a closing week. A vendor does not need to publish sensitive infrastructure details, but it should be able to explain its recovery process, maintenance windows and escalation path.</p>
+<p>Check operations from the user's side too. Are notification preferences clear? Can a team see who received an alert? Is there a way to report a wrong record or a broken attachment and get a tracked response? Are account permissions suitable for multiple users, and can a departing team member be removed cleanly?</p>
+<h2>Commercial, security and exit checks</h2>
+<p>Commercial terms should match the workflow you are buying. Confirm what each plan includes, how seats or company profiles are counted, what happens when a trial or subscription ends and whether any feature is metered unexpectedly. Avoid relying on a verbal promise about future features; ask what is shipped today and what is explicitly on a roadmap without a committed date.</p>
+<p>Review security and data handling in proportion to the information you will put into the platform. Understand what company documents and user notes are stored, who can access them, how account roles work and what the vendor's privacy terms say. You do not need to demand a lengthy security questionnaire for a lightweight discovery tool, but you should know where tender files, readiness answers and bid preparation notes live.</p>
+<p>Check the exit path. Can you export your data, your notes and your shortlists? A platform that holds your workflow hostage is a risk, regardless of its features. Ask how integrations and account permissions work for a team, not just a single user. If the platform connects to email, calendars, CRMs or APIs, confirm what is actually available, what is documented and what requires custom work.</p>
 <h2>Score consistently</h2>
-<p>Use a simple scorecard across data quality, search relevance, readiness support, AI grounding, operations, security and price. Weight the criteria for your own operation, and require evidence rather than assurances.</p>
-<h2>How Tenders-SA is positioned</h2>
-<p>Tenders-SA combines authoritative OCPO/OCDS data, structured search, procurement intelligence, readiness and application workflows. We publish its verified traction and its limitations rather than presenting it as a solution to every procurement problem.</p>
+<p>Use a simple scorecard across data quality, search relevance, readiness support, AI grounding, operations, security and price. Weight the criteria for your own operation, and require evidence rather than assurances. The weights below are a starting template, not a universal answer: a small supplier scanning opportunities weekly will weight discovery and price differently from a bid team managing several complex submissions.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Criterion</th><th>Suggested weight</th><th>Evidence to demand</th><th>Red flag</th></tr>
+</thead>
+<tbody>
+<tr><td>Data provenance and freshness</td><td>20%</td><td>Source list, update timestamps, handling of amendments and missing documents</td><td>Cannot name sources or show update history</td></tr>
+<tr><td>Search relevance and coverage</td><td>20%</td><td>Live test with your sector's real queries and filters</td><td>Only curated examples work; no explanation of matches</td></tr>
+<tr><td>Readiness and workflow support</td><td>15%</td><td>Requirement-to-gap demonstration tied to company evidence and source pages</td><td>Checklists disconnected from tender requirements</td></tr>
+<tr><td>AI grounding and human review</td><td>15%</td><td>Source citations, visible confidence or warnings, separation of extraction and interpretation</td><td>Autonomous compliance or win claims without evidence</td></tr>
+<tr><td>Reliability and support</td><td>10%</td><td>Recovery explanation, notification tracking and support process</td><td>No route for corrections or deadline support</td></tr>
+<tr><td>Security, permissions and exit</td><td>10%</td><td>Access roles, data handling summary and export of user work</td><td>No export path or unclear ownership of stored documents</td></tr>
+<tr><td>Commercial fit</td><td>10%</td><td>Clear inclusions, renewal terms and total cost for your team size</td><td>Hidden metering or features promised only verbally</td></tr>
+</tbody>
+</table>
+</div>
+<p>Score each criterion against evidence, not presentation. A useful discipline is to record the specific observation that justified a score, such as "known tender found in under two searches with correct attachments" rather than a vague impression. That record also helps compare vendor answers and explain the decision to colleagues.</p>
 <h2>A practical scoring approach for procurement platforms</h2>
 <p>Score the things that affect daily work. Source coverage and update cadence come first, because a platform that misses opportunities or shows stale records cannot be rescued by a good interface. Search relevance comes next: can a bid team find the right opportunities by category, province, buyer and fit without reading everything?</p>
-<p>Test readiness and AI features against real tenders. Give the platform five opportunities your team already knows well and compare what it surfaces with your own analysis. Look for grounded citations, clear uncertainty and a sensible separation between extracted requirements and generated advice.</p>
-<p>Check the exit path. Can you export your data, your notes and your shortlists? A platform that holds your workflow hostage is a risk, regardless of its features. Ask how integrations and account permissions work for a team, not just a single user.</p>
-<p>Finally, ask who supports the product and how quickly they respond when a tender deadline is close. Procurement work is time-sensitive, and support quality is part of the product.</p>
+<p>Test readiness and AI features against real tenders. Give the platform five opportunities your team already knows well and compare what it surfaces with your own analysis. Look for grounded citations, clear uncertainty and a sensible separation between extracted requirements and generated advice. Finally, ask who supports the product and how quickly they respond when a tender deadline is close. Procurement work is time-sensitive, and support quality is part of the product.</p>
+<h2>Red flags to take seriously</h2>
+<ul>
+<li>Claims of complete coverage or real-time updates without explaining source cadence or gaps.</li>
+<li>Generated summaries or scores that cannot be traced to a source page or rule.</li>
+<li>No distinction between an extracted requirement and an AI interpretation.</li>
+<li>Search that cannot explain why a result matched or why a filter excluded it.</li>
+<li>No visible freshness status, correction route or attachment-error reporting.</li>
+<li>Readiness features that issue a pass or fail without showing the evidence and the buyer's authority.</li>
+<li>No team permissions, export path or clear answer on where company documents are stored.</li>
+<li>Pressure to sign before you have tested your own tenders in the platform.</li>
+</ul>
+<h2>How Tenders-SA is positioned</h2>
+<p>Tenders-SA combines authoritative OCPO/OCDS data, structured search, procurement intelligence, readiness and application workflows. We publish its verified traction and its limitations rather than presenting it as a solution to every procurement problem. Tenders-SA is a live platform with more than 2,000 registered users as of September 2026; that is the only usage metric we publish, and it stays date-stamped. We do not publish win rates, accuracy percentages or competitor comparisons.</p>
+<p>You can examine the product through the <a href="/products/tenders-sa/">Tenders-SA product overview</a> and the <a href="/work/tenders-sa/">Tenders-SA case study</a>, or read <a href="/insights/procurement-technology/how-procurement-intelligence-works/">how procurement intelligence works</a> and <a href="/insights/procurement-technology/preparing-returnable-documents/">preparing returnable documents</a> to understand the workflow being evaluated. The free guidance tools from <a href="/products/ai-tenders-sa/">AI Tenders SA</a> are also useful for testing readiness expectations before committing to a platform.</p>
 <h2>Sources and further reading</h2>
-<ul><li><a href="https://ocpo.treasury.gov.za/" rel="noopener">Office of the Chief Procurement Officer, National Treasury</a></li><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li><li><a href="https://www.gov.za/documents/acts/preferential-procurement-policy-framework-act-5-2000-03-feb-2000" rel="noopener">Preferential Procurement Policy Framework Act, South African Government</a></li></ul>
+<ul><li><a href="https://ocpo.treasury.gov.za/" rel="noopener">Office of the Chief Procurement Officer, National Treasury</a></li><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li><li><a href="https://www.gov.za/documents/acts/preferential-procurement-policy-framework-act-5-2000-03-feb-2000" rel="noopener">Preferential Procurement Policy Framework Act, South African Government</a></li><li><a href="https://www.treasury.gov.za/" rel="noopener">National Treasury, South Africa</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
@@ -110,10 +180,12 @@
 <p><a class="link-arrow" href="/insights/procurement-technology/how-procurement-intelligence-works/">How procurement intelligence works →</a></p>
 <p><a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p>
 <p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/products/ai-tenders-sa/">AI Tenders SA product overview →</a></p>
+<p><a class="link-arrow" href="/insights/procurement-technology/preparing-returnable-documents/">Preparing returnable documents →</a></p>
+<p><a class="link-arrow" href="/insights/procurement-technology/tender-alerts-watchlist-south-africa/">Tender alerts and watchlists →</a></p>
 </div>
 </div>
 </section>
-<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

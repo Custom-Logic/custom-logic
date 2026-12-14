@@ -98,7 +98,40 @@ function breadcrumbLd(pathname) {
   };
 }
 
-function jsonLdFor(pathname, data, ogImage) {
+function decodeEntities(value) {
+  return value
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&rarr;|&nearr;/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+}
+
+function plainText(html) {
+  return decodeEntities(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function faqItemsFromHtml(html) {
+  const main = (html.match(/<main[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || '';
+  const items = [];
+  for (const section of main.match(/<section[\s\S]*?<\/section>/gi) || []) {
+    if (!/<p class="eyebrow">[^<]*FAQ[^<]*<\/p>/i.test(section)) continue;
+    for (const card of section.matchAll(/<article[^>]*>([\s\S]*?)<\/article>/gi)) {
+      const q = card[1].match(/<h3[^>]*>([\s\S]*?)<\/h3>/i);
+      const a = card[1].match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+      if (!q || !a) continue;
+      const question = plainText(q[1]);
+      const answer = plainText(a[1]);
+      if (question && answer) items.push({ question, answer });
+    }
+  }
+  return items;
+}
+
+function jsonLdFor(pathname, data, ogImage, faqItems = []) {
   const pageUrl = SITE + pathname;
   const blocks = [ORG, WEBSITE, breadcrumbLd(pathname)];
   const image = { '@type': 'ImageObject', url: SITE + ogImage, width: 1200, height: 630 };
@@ -194,11 +227,24 @@ function jsonLdFor(pathname, data, ogImage) {
   }
 
   if (data.offer) blocks.push(OFFER(pageUrl));
-  if (data.type === 'hosting') blocks.push(FAQ);
+  if (data.type === 'hosting') {
+    blocks.push(FAQ);
+  } else if (faqItems.length) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': pageUrl + '#faq',
+      mainEntity: faqItems.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    });
+  }
   return blocks;
 }
 
-function buildHead(pathname, data) {
+function buildHead(pathname, data, faqItems = []) {
   const pageUrl = SITE + pathname;
   const ogImage = ogImageFor(pathname);
   const isArticle = ['article', 'case', 'report'].includes(data.type);
@@ -242,7 +288,7 @@ function buildHead(pathname, data) {
     );
   }
   if (WITH_JSONLD) {
-    for (const block of jsonLdFor(pathname, data, ogImage)) {
+    for (const block of jsonLdFor(pathname, data, ogImage, faqItems)) {
       lines.push(`<script type="application/ld+json">${JSON.stringify(block)}</script>`);
     }
   }
@@ -273,7 +319,8 @@ for (const [pathname, data] of Object.entries(PAGES)) {
 
   const oldHead = (html.match(/<head>([\s\S]*?)<\/head>/i) || [])[1] || '';
   const oldLd = (oldHead.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).join('\n');
-  let head = buildHead(pathname, data);
+  const faqItems = faqItemsFromHtml(html);
+  let head = buildHead(pathname, data, faqItems);
   if (!WITH_JSONLD && oldLd) head = head.replace('</head>', `${oldLd}\n</head>`);
 
   html = html.replace(/<head>[\s\S]*?<\/head>/i, head);

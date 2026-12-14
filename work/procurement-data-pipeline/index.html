@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/work-procurement-data-pipeline.png">
 <meta name="twitter:image:alt" content="From OCDS records to useful procurement intelligence | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Pty Ltd">
 <meta property="article:section" content="Case study">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/work/procurement-data-pipeline/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://customlogic.tech/work/"},{"@type":"ListItem","position":3,"name":"Procurement data pipeline","item":"https://customlogic.tech/work/procurement-data-pipeline/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/procurement-data-pipeline/#article","headline":"From OCDS records to useful procurement intelligence.","description":"A technical deep dive into the procurement data pipeline behind Tenders-SA, from OCDS records to structured, searchable intelligence.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-procurement-data-pipeline.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/procurement-data-pipeline/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/procurement-data-pipeline/#article","headline":"From OCDS records to useful procurement intelligence.","description":"A technical deep dive into the procurement data pipeline behind Tenders-SA, from OCDS records to structured, searchable intelligence.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-procurement-data-pipeline.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/procurement-data-pipeline/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -84,28 +84,70 @@
 <section class="section section-flush">
 <div class="wrap prose">
 <h2>1. The problem</h2>
-<p>Published procurement data is not automatically usable. Records arrive with inconsistent categories, variable document availability and fields that do not line up across sources. A supplier needs search, not a raw feed; the gap between the two is engineering.</p>
+<p>Published procurement data is not automatically usable. Records arrive with inconsistent categories, variable document availability and fields that do not line up across sources. A supplier needs search, not a raw feed; the gap between the two is engineering. Treating a raw dataset as ground truth is the fastest way to produce confident but wrong conclusions, especially when a missing document or mis-categorised record looks identical to a complete one in a simple list.</p>
+<p>The affected users are suppliers looking for relevant opportunities, bid teams checking requirements and closing dates, and procurement teams trying to understand buyer and market context. They need records that are current, comparable and traceable back to the source, with gaps made visible rather than papered over. The pipeline exists to turn OCPO/OCDS releases and government tender documents into that structured, searchable layer.</p>
+
 <h2>2. The engineering challenge</h2>
 <p>The pipeline had to ingest frequently, validate what arrived, normalise records into a consistent shape and keep search results current. It also had to preserve enough source context to let users check the underlying information, while handling missing documents and partial records honestly.</p>
+<p>Real procurement data makes that difficult in specific ways. Opportunities can appear under slightly different titles, reference numbers or organisation names, creating duplicates and near-duplicates that need entity resolution rather than a naive uniqueness check. Documents arrive as PDF, DOCX, DOC, XLSX, XLS, PPTX, ODT, RTF, CSV, TXT and ZIP bundles, and government portals regularly mislabel files. Tender documents can run to hundreds of pages; scanned PDFs may have no text layer; bid packs can contain notices, returnable forms, bills of quantities, drawings and pricing schedules in one archive. Each of those affects what can be extracted and how confident the result should be.</p>
+<p>Language-model assistance introduced further constraints: hallucination risk, cost at scale, latency and poor reproducibility when the same document can produce different answers on different runs. The design had to make the model optional for most documents, bound its evidence to supplied source chunks and keep the original extraction intact. Operational constraints mattered too: stages needed to fail independently, retry without duplicating work, expose freshness and allow backfills and reprocessing when parsers, schemas or prompts change.</p>
+
 <h2>3. Architecture and approach</h2>
-<p>We separated the pipeline into clear stages:</p>
+<p>We separated the pipeline into stages so that ingestion, enrichment, document processing, storage and search could evolve and fail independently. Keeping these stages distinct makes failures easier to locate and reprocessing safer.</p>
 <ul>
-<li><strong>Ingestion</strong> of authoritative OCPO/OCDS procurement data on a schedule.</li>
-<li><strong>Validation</strong> of schema, required fields and document availability.</li>
-<li><strong>Normalisation</strong> of categories, organisations, provinces and identifiers.</li>
-<li><strong>Storage</strong> of structured records with source and update history.</li>
+<li><strong>Ingestion</strong> of authoritative OCPO/OCDS procurement data and eTenders records on a schedule, with duplicate detection and document queuing.</li>
+<li><strong>Validation</strong> of schema, required fields, dates, province codes, identifiers, document availability, freshness and volume anomalies.</li>
+<li><strong>Normalisation</strong> of categories, organisations, provinces, identifiers and document text into a consistent shape.</li>
+<li><strong>Extraction</strong> of structured fields and section content from PDF and office formats, with format detection, archive safety limits and OCR flags.</li>
+<li><strong>Storage</strong> of structured records with source and update history, raw extraction, confidence scores and processing logs.</li>
 <li><strong>Search</strong> across category, province, organisation and company fit.</li>
 <li><strong>Intelligence</strong> from a separate pipeline for policy, audit, enforcement and gazette signals.</li>
 </ul>
-<p>Keeping these stages distinct makes failures easier to locate and reprocessing safer.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Stage</th><th>What happens</th><th>Failure or quality response</th></tr>
+</thead>
+<tbody>
+<tr><td>Acquisition</td><td>Scheduled retrieval through a Cloudflare Worker proxy; new tender records are created and documents queued</td><td>Idempotent upsert and duplicate checks on the source identifier prevent repeated ingestion from creating duplicate rows</td></tr>
+<tr><td>OCDS enrichment</td><td>Resolve the Open Contracting ID, fetch release data, sync award and contract records, and download documents to object storage</td><td>Document metadata is recorded only after the stored upload is confirmed, so broken links do not masquerade as stored files</td></tr>
+<tr><td>Validation</td><td>Check schema and field types, required fields, dates, identifiers and document availability</td><td>Reject, quarantine or flag incomplete records and alert on unusual drops; bad data is blocked from reaching search silently</td></tr>
+<tr><td>Normalisation</td><td>Map categories, reconcile organisation names and identifiers, standardise provinces, dates and document text</td><td>Missing values are represented explicitly; Unicode, soft hyphen, zero-width and whitespace noise are removed before pattern matching</td></tr>
+<tr><td>Document extraction</td><td>Detect format from magic bytes, extension and MIME type; extract PDF, DOCX, spreadsheets, slides and archive members</td><td>Scanned pages are flagged for OCR, archive limits and skipped members are recorded, and the 200-page truncation is reported</td></tr>
+<tr><td>Classification and AI enrichment</td><td>Deterministic section matching, keyword fallback and grounded language-model rewrite only when confidence or missing fields trigger it</td><td>Unsupplied evidence is dropped, empty rewrites are rejected and low confidence is stored as a warning rather than hidden</td></tr>
+<tr><td>Storage and search</td><td>Canonical records, raw extraction, confidence, provenance and logs feed structured search and filtering</td><td>Staged background queues use leases and attempt ceilings; reprocessing and backfill can be run without losing source data</td></tr>
+<tr><td>Intelligence signals</td><td>Separate processing for policy, audit, enforcement and gazette material</td><td>Isolated cadence and provenance keep contextual signals from contaminating tender records</td></tr>
+</tbody>
+</table>
+</div>
+<p>The document flow is where most of the engineering sits. Deterministic code reads the document first: a format detector routes the file, a layout-aware extractor reads up to the 200-page cap, a layered classifier combines section pattern groups with keyword scoring, and only the still-unclassified remainder is eligible for a language model. The confidence gate reflects pattern strength, not factual truth: strong structured extraction can proceed, while low confidence or missing critical fields makes enrichment eligible. The rewrite then runs bounded passes for section content, tender updates and metadata, and a substantive quality gate decides whether the result may be saved. Raw extraction stays stored next to the enriched output, confidence is retained rather than overwritten, and analysis facts must cite a page and chunk that were supplied.</p>
+
 <h2>4. Technologies used</h2>
-<p>The system uses edge/serverless delivery, relational data storage, scheduled processing, document extraction, search and filtering, and production monitoring. Specific infrastructure and security details remain private.</p>
+<p>The pipeline combines edge/serverless acquisition, relational storage, object storage, asynchronous queues and format-specific extraction. Edge workers handle scheduled retrieval and document proxy downloads into object storage, with worker-side metadata used to serve stored documents. The main application keeps canonical records, source and update history, raw extraction, confidence scores and processing logs in relational storage, while stage queues carry extraction, indexing, analysis and rewrite work with leases and attempt ceilings.</p>
+<p>PDF extraction uses deterministic parsing and regular expressions in a Python microservice; the first extraction stage is available as the open-source Tender Extract repository. Other formats use dedicated converters and parsers before text is normalised to plain text. Language-model access sits behind a provider abstraction so model choice is replaceable, and it is reached only through the confidence gate and evidence fence. Production monitoring covers freshness, completeness and queue behaviour rather than throughput alone.</p>
+<p>The rationale is fit for the failure modes. Object storage and workers suit document retrieval and delivery; relational storage suits integrity and provenance; staged queues isolate slow or expensive work; deterministic extractors are repeatable, testable and cheap; and the model is reserved for cases where the deterministic path is uncertain. Specific infrastructure topology, credentials, provider routing and prompt configuration, security controls and operational runbooks remain private.</p>
+
 <h2>5. Implementation</h2>
 <p>We delivered the pipeline in increments: reliable ingestion and search first, then normalisation refinements, document handling and intelligence features. Each increment included checks for freshness, completeness and duplicates so that quality problems surfaced early rather than in user reports.</p>
+<p>Operation was designed alongside the pipeline. A pipeline orchestrator runs on a schedule and owns the extract, index, analyse and rewrite stages; a run lock prevents overlapping sweeps, and stage jobs are claimed with a lease that is kept current while work proceeds. Ownership is re-checked before a durable write, so a lost lease cannot silently overwrite another worker's result. Stuck rewrite states have a dedicated backfill path, and raw extraction plus provenance make reprocessing routine rather than heroic. These are operational choices as much as code choices: a pipeline that can recover predictably is more valuable than one that merely runs quickly when nothing goes wrong.</p>
+<p>The scope boundaries are explicit. The pipeline supports decision-making; it does not make eligibility or award decisions, and it does not pretend that public data is complete. A document beyond the 200-page cap is truncated and that truncation is reported. Scanned PDFs without a text layer are flagged as requiring OCR, and there is no vision-model fallback today. Images and drawings inside archives are skipped as non-documents. Archive members are not yet ranked by role, so a verbose form can dominate the text that reaches the model even when the tender notice matters more. Non-English documents, heavily scanned bundles and unusual layouts reduce quality, which is why confidence and skipped-member warnings are surfaced. What remains private includes internal infrastructure details, model routing configuration, security controls and confidential customer data.</p>
+
 <h2>6. Results and outcomes</h2>
-<p>The pipeline supports the live Tenders-SA platform, which has more than 2,000 registered users as of September 2026. We do not publish separate pipeline throughput metrics; the meaningful result is that suppliers can discover and act on procurement information in one connected workflow.</p>
+<p>The pipeline supports the live Tenders-SA platform, which has more than 2,000 registered users as of September 2026. We do not publish separate pipeline throughput metrics, document-accuracy percentages or data-coverage percentages, and we do not invent them. The meaningful result is that suppliers can discover and act on procurement information in one connected workflow, while the product stays honest about missing documents, partial records and confidence.</p>
+<p>The engineering evidence is also public in part: the deterministic extraction stage is available as an open-source repository, the document-analysis methodology is published on Tenders-SA, and the architecture is documented in first-party articles. Those artefacts show how provenance, confidence gates and human review are implemented, not just described. The pipeline also gives Custom Logic SA a reusable data-engineering pattern for other domains: acquire with idempotent upserts, validate before search, normalise explicitly, extract deterministically, enrich conditionally and preserve the source.</p>
+
 <h2>7. Lessons learned</h2>
-<p>Data quality and observability matter more than throughput. Backfills and reprocessing should be routine, not heroic. And the product should be honest about missing documents and partial data rather than hiding gaps behind a polished interface.</p>
+<p>Data quality and observability matter more than throughput. A pipeline that drops a source silently or stores stale records looks healthy until a supplier misses a deadline. Freshness, completeness, duplicate detection and anomaly checks are part of the product, not a dashboard afterthought.</p>
+<p>Backfills and reprocessing should be routine, not heroic. Storing raw extraction next to enriched output, keeping stable chunk identifiers and designing recoverable queue stages make it possible to improve parsers and models without losing history or asking users to re-upload documents. That also makes it easier to correct a mistake instead of hiding it.</p>
+<p>The product should be honest about missing documents and partial data rather than hiding gaps behind a polished interface. Confidence is a pattern-strength signal, not a certificate of truth, and the issuing organisation's documents remain the authority. If we were extending the pipeline next, we would prioritise archive ranking by document role and make coverage and freshness visible at the point of search, because those are the gaps most likely to mislead a confident user.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Team</strong>
+<p class="help">The team that built the procurement data pipeline behind Tenders-SA. This deep dive describes production behaviour, including the gaps we have not solved. <a href="/company/about/">About Custom Logic SA</a>.</p>
+</div>
+</div>
 </div>
 </section>
 <section class="section section-muted">
@@ -131,7 +173,6 @@
 <a class="button" href="/contact/?intent=build-product">Start a software project</a>
 </div>
 </section>
-<!-- data-dates="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

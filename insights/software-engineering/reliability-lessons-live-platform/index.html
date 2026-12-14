@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-software-engineering-reliability-lessons-live-platform.png">
 <meta name="twitter:image:alt" content="Reliability lessons from operating a live data platform | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Editorial">
 <meta property="article:section" content="Software engineering">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Software engineering","item":"https://customlogic.tech/insights/software-engineering/"},{"@type":"ListItem","position":4,"name":"Reliability lessons","item":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/#article","headline":"Reliability lessons from operating a live data platform","description":"Reliability lessons from operating a live procurement data platform: ingestion, data quality, recovery and operational visibility.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-software-engineering-reliability-lessons-live-platform.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Software engineering"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/#article","headline":"Reliability lessons from operating a live data platform","description":"Reliability lessons from operating a live procurement data platform: ingestion, data quality, recovery and operational visibility.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-software-engineering-reliability-lessons-live-platform.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/software-engineering/reliability-lessons-live-platform/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Software engineering"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -66,29 +66,73 @@
 <p class="lead">Most reliability problems in a data platform are not dramatic outages. They are quiet failures in ingestion, data quality and recovery that erode trust over time.</p>
 <div class="article-meta"><span>By <a href="/company/about/">Custom Logic SA Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
+<p>Most reliability problems in a data platform are not dramatic outages. They are quiet failures in ingestion, data quality and recovery that erode trust over time. The lessons below are written as operating practices drawn from running live products. They do not describe a specific named incident or disclose private operational data; they explain the failure modes we design against and the controls that make them visible.</p>
 <h2>Ingestion needs to be observable</h2>
-<p>A scheduled pipeline that fails silently is worse than one that fails loudly. Track each run, record counts and surface anomalies. If a source changes shape, the platform should notice before customers do.</p>
-<ul>
-<li>Record the outcome of every ingestion run.</li>
-<li>Alert on missing or unexpectedly small batches.</li>
-<li>Keep source timestamps and update history.</li>
-<li>Make reprocessing safe and repeatable.</li>
-</ul>
+<p>A scheduled pipeline that fails silently is worse than one that fails loudly. If a source changes shape, returns an unexpected response or stops publishing, the platform should notice before customers do. Observability for ingestion starts with a simple rule: every run leaves a durable record of what it attempted, what it received, what it accepted and what it rejected. An operator should not need to infer any of that from an empty search page.</p>
+<p>Record the outcome of every ingestion run, including the start and end time, the source, the count of records seen, inserted, updated and rejected, and the reason for any rejection. Track the timestamp of the last successful completion separately from the timestamp of the last attempt, because a run that keeps starting and failing is not fresh. Alert on missing runs, unexpectedly small batches, sharp drops in document availability and validation failures that exceed a normal threshold. Keep source timestamps and update history so a support question can be traced back to the exact origin record.</p>
+<p>It also helps to distinguish shallow health from real freshness. A web server answering a health check says nothing about whether the latest procurement publication was processed. Expose a per-pipeline status page or operator view that answers: when did this source last succeed, how long did it take, how many records were skipped and are any stages backlogged?</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Signal</th><th>What it tells you</th><th>When to treat it as an alert</th></tr>
+</thead>
+<tbody>
+<tr><td>Last successful run timestamp</td><td>Whether the dataset is actually current</td><td>Older than the expected source cadence plus a reasonable grace window</td></tr>
+<tr><td>Attempted versus accepted count</td><td>Whether a source format or validation rule is rejecting good records</td><td>Large gap between fetched and persisted, or a sudden change from the recent baseline</td></tr>
+<tr><td>Batch size</td><td>Whether a source is truncating, paginating differently or returning empty pages</td><td>Unexpectedly small batch or repeated empty success responses</td></tr>
+<tr><td>Rejected records by reason</td><td>Which schema or normalisation rule is failing</td><td>A new rejection reason appears or one reason dominates a run</td></tr>
+<tr><td>Document availability</td><td>Whether notices have usable attachments for downstream work</td><td>Spike in records marked missing or unreadable documents</td></tr>
+<tr><td>Queue depth and age</td><td>Whether downstream processing is keeping up</td><td>Oldest pending job exceeds the acceptable processing window</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Data quality is a product feature</h2>
-<p>Users judge a data platform by what they can find and trust. Normalisation, deduplication and clear handling of missing values are not back-office chores; they are the product.</p>
+<p>Users judge a data platform by what they can find and trust. Normalisation, deduplication and clear handling of missing values are not back-office chores; they are the product. A polished search interface over inconsistent categories or duplicate notices simply makes bad data easier to reach.</p>
+<p>Quality checks should be explicit, owned and visible. Each check needs a purpose, a tolerance and a defined response when it fails. Some failures should block publication of a batch; others should be recorded and reviewed without stopping the pipeline. The useful distinction is between a hard validity rule, such as a record that cannot be stored without an identifier, and an anomaly signal, such as an unusually large or small day of records that deserves a look before anyone trusts it.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Check</th><th>Question it answers</th><th>Typical response to failure</th></tr>
+</thead>
+<tbody>
+<tr><td>Schema and required fields</td><td>Can this record be represented safely?</td><td>Reject the record, record the reason and alert if the rate crosses a threshold</td></tr>
+<tr><td>Identifier and duplicate handling</td><td>Is this the same notice seen again or a new one?</td><td>Upsert on a stable key, preserve source history and flag ambiguous duplicates for review</td></tr>
+<tr><td>Category and organisation normalisation</td><td>Will filters and reports group records correctly?</td><td>Apply mapping rules, keep the raw value and report unmapped values for rule updates</td></tr>
+<tr><td>Date and deadline sanity</td><td>Are closing dates and publication dates plausible?</td><td>Quarantine records with impossible dates or ordering rather than showing them as active</td></tr>
+<tr><td>Volume anomaly</td><td>Did the source return a normal batch?</td><td>Complete the run but surface a warning and require operator acknowledgement before trusting downstream counts</td></tr>
+<tr><td>Document presence</td><td>Do records that claim attachments actually have them?</td><td>Mark the gap honestly in the interface and route missing files to a retry or review path</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Design for recovery</h2>
 <p>Production systems fail in mundane ways: a timeout, a partial write, a provider change. Recovery should be planned, tested and visible. A platform that can explain what happened and restore a known-good state earns trust.</p>
+<p>Make ingestion idempotent. A retry should update or skip a record rather than create a duplicate, and every run should leave a checkpoint that shows what was processed. When a source changes format, the pipeline should fail visibly instead of quietly writing bad data. Store enough original data -- source payloads, raw extracted text, document references -- that a corrected parser or mapping can be reprocessed without asking customers to resubmit anything.</p>
+<p>Backfills deserve the same discipline as live ingestion. A backfill should be scoped to a date range or set of records, rate-limited to protect the source, logged like any other run and safe to stop and resume. It should not overwrite user-generated state, such as notes, readiness answers or application workspaces. Separating published reference data from user work makes it possible to correct an ingestion mistake without collateral damage.</p>
+<p>Separate the queue from the request. Long-running extraction and enrichment work should not block a user-facing search. A queue with retries, a dead-letter path and visible backlog gives the team time to respond without taking the platform down. Write the runbook before the incident: who is called, what is checked first, how a rollback works and how users are told. After an incident, review the timeline and fix the system that allowed the failure, not only the immediate cause.</p>
 <h2>Notifications are part of reliability</h2>
-<p>Alerts and updates only work if they are timely and accurate. A late or noisy notification is a reliability failure even when the underlying data is correct.</p>
+<p>Alerts and updates only work if they are timely and accurate. A late or noisy notification is a reliability failure even when the underlying data is correct. Procurement users act under deadlines, so a notification about a closing date or an amendment has to be trusted enough that people do not feel they must check the source separately for every alert.</p>
+<p>Reliable notifications need delivery tracking, retries that do not spam, deduplication across sources and a way to see what was sent to which account. Transactional email can fail or be delayed; a notification that was generated is not the same as a notification that was delivered. Keep the rendered content tied to the record and version that triggered it, so a corrected closing date produces a clear update rather than a contradictory second alert. Relevance matters too: a noisy alert stream trains users to ignore the important ones, which is its own kind of failure. Filtering, digesting and deadline-based prioritisation are reliability features, not just user-experience polish.</p>
+<h2>Queues, documents and honest limits</h2>
+<p>Document-heavy workflows add failure modes that are easy to hide. On Tenders-SA, document work runs through staged background queues, with leases and an attempt ceiling so one stuck file cannot block a stage indefinitely. Deterministic extraction and classification happen before any model enrichment, and generated content must reference a chunk and page that was actually supplied. Raw extraction is retained alongside enriched output so a review decision or parser fix can be applied to the original.</p>
+<p>Just as important is stating limits in the interface and documentation rather than pretending they do not exist. Tenders-SA reports when the 200-page processing cap is reached, flags scanned pages without a text layer as requiring OCR instead of guessing their contents, and records skipped archive members rather than failing silently. Those behaviours reduce surprise during a busy bid period. They also mean support can distinguish "the document was outside the supported limit" from "the system lost the file", which is a much faster conversation to resolve.</p>
 <h2>What operating Tenders-SA taught us</h2>
-<p>Running a live procurement platform reinforced a simple lesson: improve data quality, workflow clarity and operational visibility before adding features. Those fundamentals determine whether the product is useful on a normal day, not only in a demo.</p>
-<h2>Operating the data pipeline</h2>
-<p>Make ingestion idempotent. A retry should update or skip a record rather than create a duplicate, and every run should leave a checkpoint that shows what was processed. When a source changes format, the pipeline should fail visibly instead of quietly writing bad data.</p>
-<p>Separate the queue from the request. Long-running extraction and enrichment work should not block a user-facing search. A queue with retries, a dead-letter path and visible backlog gives the team time to respond without taking the platform down.</p>
-<p>Expose freshness. Show the last successful update, the number of records processed and the number rejected. An operator should be able to answer whether the data is current without opening a database console.</p>
-<p>Write the runbook before the incident. Who is called, what is checked first, how a rollback works and how users are told. After an incident, review the timeline and fix the system that allowed the failure, not only the immediate cause.</p>
+<p>Running a live procurement platform reinforced a simple lesson: improve data quality, workflow clarity and operational visibility before adding features. Those fundamentals determine whether the product is useful on a normal day, not only in a demo. Tenders-SA ingests authoritative OCPO/OCDS procurement data and other official signals, and is a live product with more than 2,000 registered users as of September 2026. That is the only usage metric we publish, and it remains date-stamped. We do not publish incident counts, uptime percentages, pipeline throughput or recovery-time figures, so this article focuses on the controls rather than inventing numbers.</p>
+<p>The practical outcome is a clearer link between an operator question and an available signal: whether ingestion is current, which stage is lagging, what was rejected and why, and what a user was actually notified about. You can see how those choices fit the wider system in the <a href="/products/tenders-sa/">Tenders-SA product overview</a>, the <a href="/work/tenders-sa/">Tenders-SA case study</a> and the article on <a href="/insights/software-engineering/scalable-saas-south-africa/">building scalable SaaS platforms in South Africa</a>.</p>
+<h2>A reliability checklist for data platforms</h2>
+<ul>
+<li>Record every scheduled run with counts, duration, outcome and rejection reasons.</li>
+<li>Alert on missing runs, stale last-success timestamps and abnormal batch sizes.</li>
+<li>Make writes idempotent and store stable source identifiers with update history.</li>
+<li>Keep raw payloads and raw extraction so corrected rules can be reprocessed.</li>
+<li>Scope backfills tightly and ensure they never overwrite user work.</li>
+<li>Put retry ceilings, leases and a dead-letter or review path on every queue.</li>
+<li>Show freshness and processing status in the product, not only in logs.</li>
+<li>Track notification generation separately from delivery and deduplicate updates.</li>
+<li>State processing caps and unsupported inputs where users will encounter them.</li>
+<li>Write and rehearse the runbook for your three most likely failures.</li>
+</ul>
 <h2>Sources and further reading</h2>
-<ul><li><a href="https://developers.cloudflare.com/workers/" rel="noopener">Cloudflare Workers documentation</a></li><li><a href="https://developers.cloudflare.com/d1/" rel="noopener">Cloudflare D1 documentation</a></li><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li></ul>
+<ul><li><a href="https://developers.cloudflare.com/workers/" rel="noopener">Cloudflare Workers documentation</a></li><li><a href="https://developers.cloudflare.com/d1/" rel="noopener">Cloudflare D1 documentation</a></li><li><a href="https://standard.open-contracting.org/latest/en/" rel="noopener">Open Contracting Data Standard</a></li><li><a href="https://ocpo.treasury.gov.za/" rel="noopener">Office of the Chief Procurement Officer, National Treasury</a></li><li><a href="https://www.postgresql.org/docs/current/sql-select.html" rel="noopener">PostgreSQL documentation: SELECT locking clauses</a></li><li><a href="https://redis.io/docs/latest/" rel="noopener">Redis documentation</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
@@ -101,10 +145,12 @@
 <p><a class="link-arrow" href="/insights/software-engineering/scalable-saas-south-africa/">Building scalable SaaS platforms in South Africa →</a></p>
 <p><a class="link-arrow" href="/engineering/">Custom Logic SA engineering overview →</a></p>
 <p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
+<p><a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p>
+<p><a class="link-arrow" href="/services/data-platforms/">Data platforms capability →</a></p>
+<p><a class="link-arrow" href="/insights/data-intelligence/data-quality-checks-procurement/">Data quality checks in procurement data →</a></p>
 </div>
 </div>
 </section>
-<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

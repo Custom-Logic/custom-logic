@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/work-tenders-sa.png">
 <meta name="twitter:image:alt" content="Tenders-SA turns procurement information into a connected workflow | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Pty Ltd">
 <meta property="article:section" content="Case study">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/work/tenders-sa/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://customlogic.tech/work/"},{"@type":"ListItem","position":3,"name":"Tenders-SA","item":"https://customlogic.tech/work/tenders-sa/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/tenders-sa/#article","headline":"Tenders-SA turns procurement information into a connected workflow.","description":"How Custom Logic SA designed, built and operates Tenders-SA, a live procurement intelligence platform for South African suppliers.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-tenders-sa.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/tenders-sa/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/work/tenders-sa/#article","headline":"Tenders-SA turns procurement information into a connected workflow.","description":"How Custom Logic SA designed, built and operates Tenders-SA, a live procurement intelligence platform for South African suppliers.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/work-tenders-sa.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Pty Ltd","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/work/tenders-sa/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Case study"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -84,31 +84,85 @@
 <section class="section section-flush">
 <div class="wrap prose">
 <h2>1. The problem</h2>
-<p>South African suppliers had to track opportunities across fragmented sources, interpret demanding tender documents and move from discovery to a credible response with limited time and specialist support. The information existed, but the workflow did not: discovery, requirements, readiness and preparation lived in different places.</p>
-<p>Tenders-SA was built to connect that journey into one product.</p>
+<p>South African suppliers had to track opportunities across fragmented sources, interpret demanding tender documents and move from discovery to a credible response with limited time and specialist support. The information existed, but the workflow did not: discovery, requirements, readiness, company evidence and response preparation lived in different places, often in separate spreadsheets, inboxes and bookmarks.</p>
+<p>The people affected are not only large bid departments. They include small suppliers without a full-time bid specialist, established firms managing several opportunities at once, and procurement or commercial teams that need to understand requirements and buyer context before committing effort. Public-sector tender documents commonly run from dozens to hundreds of pages, use different templates across municipalities, departments and state-owned entities, and carry closing dates, compulsory briefings and returnable-schedule details that are easy to miss when reading is rushed.</p>
+<p>Tenders-SA was built to connect that journey into one product: find relevant opportunities, understand what a tender asks for, assess readiness, track developments and prepare a considered response. The platform is decision support for suppliers, not a government department, procurement regulator or official tender portal, and the issuing organisation's documents remain the authority.</p>
+
 <h2>2. The engineering challenge</h2>
-<p>The platform had to ingest frequent procurement data and turn it into structured, searchable information without losing accuracy. It also had to support document extraction, analysis, user accounts, permissions, subscriptions, notifications and the operational recovery a live product needs.</p>
-<p>AI assistance added a further constraint: any generated or summarised material had to remain grounded and subject to human review. The system could not present generation as autonomous decision-making.</p>
+<p>The platform had to ingest frequent procurement data from authoritative OCPO/OCDS sources and other public government sources, then turn it into structured, searchable information without losing the source context a supplier needs to verify. Records arrive with inconsistent categories, organisation names, province labels and identifiers. Documents are sometimes missing, partial or stored in different formats, so the system had to represent those gaps honestly rather than hiding them behind search results that look complete.</p>
+<p>Beyond discovery, Tenders-SA had to support document extraction, analysis, user and company accounts, permissions, readiness data, application workspaces, subscription entitlements, notifications and the operational recovery a live product needs. Each of those concerns has its own failure modes: stale ingestion, duplicate records, document parsing errors, broken entitlements, missed alerts or a failed scheduled run. Keeping them separable made failures easier to locate and reprocessing safer.</p>
+<p>AI assistance added a further constraint. Any generated or summarised material had to remain grounded in the source material and subject to human review. Passing whole documents through a language model was costly at scale, slow and not reproducible: the same document could produce different answers on different runs. The engineering answer was to put deterministic extraction and classification first, use language models only where they add value, and keep provenance and confidence visible rather than presenting generation as autonomous decision-making.</p>
+<p>Scope boundaries matter here. Tenders-SA does not guarantee that a supplier is eligible, compliant or likely to win a tender; it does not submit bids automatically; and it does not replace the tender documents, a buyer's clarification process or professional advice. The system is designed to make the work more understandable and better organised, with people accountable for the bid decision and submission.</p>
+
 <h2>3. Architecture and approach</h2>
-<p>We separated the concerns of the platform:</p>
+<p>We separated the concerns of the platform so that data acquisition, intelligence, user workflow and operations could evolve independently while sharing one canonical record and one authenticated application. The main layers are:</p>
 <ul>
-<li><strong>Data ingestion and normalisation</strong> from authoritative OCPO/OCDS procurement sources.</li>
-<li><strong>A separate intelligence pipeline</strong> for official policy, audit, enforcement and gazette signals.</li>
-<li><strong>Structured search and filtering</strong> by category, province, organisation and company fit.</li>
-<li><strong>Document processing</strong> for requirements and tender detail.</li>
-<li><strong>User and company accounts</strong> with permissions, readiness data and application workspaces.</li>
-<li><strong>Subscription and entitlement management</strong> for paid access.</li>
-<li><strong>Scheduled processing and notifications</strong> for timely updates and alerts.</li>
+<li><strong>Data ingestion and normalisation</strong> from authoritative OCPO/OCDS procurement sources, with scheduled retrieval, duplicate handling and normalisation of categories, organisations, provinces and identifiers.</li>
+<li><strong>A separate intelligence pipeline</strong> for official policy, audit, enforcement and gazette signals, so procurement notices and contextual signals do not contaminate each other's processing.</li>
+<li><strong>Structured search and discovery</strong> by category, province, organisation and company fit, with saved views and alerting over the same structured records.</li>
+<li><strong>Document processing</strong> for requirements and tender detail, built around deterministic extraction, page and chunk provenance, confidence scoring and a gated language-model layer.</li>
+<li><strong>User and company accounts</strong> with permissions, readiness data, company profiles and application workspaces that hold a supplier's work against a specific opportunity.</li>
+<li><strong>Subscription and entitlement management</strong> for paid access, feature boundaries and account-level control.</li>
+<li><strong>Scheduled processing, notifications and operations</strong> for timely updates, retries, recovery and visible system health.</li>
 </ul>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Layer</th><th>Responsibility</th><th>Why it is kept separate</th></tr>
+</thead>
+<tbody>
+<tr><td>Ingestion and normalisation</td><td>Retrieve procurement data, resolve identifiers, store documents and build consistent records</td><td>A bad source or parser change should not take user workflows down with it</td></tr>
+<tr><td>Intelligence signals</td><td>Process policy, audit, enforcement and gazette material on its own schedule</td><td>Different cadence, different provenance and different confidence rules from tender notices</td></tr>
+<tr><td>Document processing</td><td>Extract text and fields, classify sections, score confidence and enrich only where allowed</td><td>Long-running, expensive work belongs off the request path and must be retryable</td></tr>
+<tr><td>Search and discovery</td><td>Expose structured records through filters, matching and alerts</td><td>Search should stay fast and predictable even while enrichment is running</td></tr>
+<tr><td>Accounts and workspaces</td><td>Hold user, company, readiness and application data with permissions</td><td>User work must be protected from ingestion churn and isolated by account</td></tr>
+<tr><td>Billing and entitlements</td><td>Manage paid access and feature availability</td><td>Commercial state should be explicit and auditable, not inferred from interface state</td></tr>
+<tr><td>Operations and recovery</td><td>Schedule jobs, lease work, retry failures and surface freshness</td><td>A live platform needs routine recovery rather than heroic manual intervention</td></tr>
+</tbody>
+</table>
+</div>
+<p>The end-to-end flow is deliberate: scheduled ingestion retrieves records and documents; validation and normalisation produce structured records with source and update history; document work runs asynchronously through extraction, indexing, analysis and rewrite stages; the product then exposes discovery, readiness, tracking and application tools to signed-in users. JV Suite, the partner-matching tool inside the platform, follows the same philosophy: it combines company profiles, tender context and award-derived data through explicit CIDB and B-BBEE engines, returns reasons, cautions and a data-confidence figure, and refuses to invent a combined grade when the rules require assessment.</p>
+
 <h2>4. Technologies used</h2>
-<p>The platform combines edge/serverless delivery, relational data storage, search and filtering, document processing, AI-assisted analysis, payment integration, authenticated APIs and production monitoring. Specific infrastructure details remain private for security reasons.</p>
+<p>The platform combines a typed web application, a dedicated Python extraction service, relational storage for accounts and domain records, caching and background queues for document stages, and edge/serverless ingestion with object storage for documents. Documents are served from a stored copy so availability does not depend on the original source staying online.</p>
+<p>The document extractor uses deterministic parsing and format-specific converters before any model assistance. Language-model access sits behind an internal abstraction so provider choice remains an operational decision rather than a hard-coded dependency. Background document work runs in staged queues with leases and attempt ceilings. Payments, subscriptions and transactional email use established providers behind our own entitlement and notification logic.</p>
+<p>These choices follow the workload rather than fashion. Relational storage gives accounts, entitlements, application workspaces and audit-like relationships clear integrity rules. Queue isolation lets slow document work retry without blocking search. Edge/serverless ingestion and object storage suit frequent retrieval and document delivery. A provider abstraction keeps model choice replaceable while confidence gates and provenance stay in our own code. Specific infrastructure topology, vendor configuration, credentials, provider routing, prompt and moderation details, administrative controls and customer data remain private for security and commercial reasons.</p>
+
 <h2>5. Implementation</h2>
-<p>We built the product in useful increments: establish reliable ingestion and search first, then add procurement intelligence, document analysis, readiness and application workflows, and continuously improve data quality and reliability using production evidence.</p>
-<p>Operation is part of the implementation. Scheduled processing, recovery and support are treated as product features, not post-launch extras.</p>
+<p>We built the product in useful increments rather than waiting for a complete platform. Each increment had a verification focus, because adding surfaces before the data underneath is trustworthy creates support debt rather than value.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Increment</th><th>Delivered capability</th><th>Verification focus</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Reliable ingestion and search</td><td>Authoritative tender records, structured filters and basic discovery</td><td>Freshness, duplicate handling, source links and searchable fields</td></tr>
+<tr><td>2. Normalisation and enrichment</td><td>Cleaner categories, organisations, provinces, identifiers and award context</td><td>Completeness, schema changes and consistent entity resolution</td></tr>
+<tr><td>3. Document extraction and analysis</td><td>Requirement extraction, section classification, summaries and confidence scoring</td><td>Extraction accuracy, missing documents, scanned pages and provenance</td></tr>
+<tr><td>4. Readiness, tracking and workspaces</td><td>Company profiles, readiness checks, alerts, application workspaces and JV partner matching</td><td>Permission boundaries, data confidence and explicit tool cautions</td></tr>
+<tr><td>5. Subscriptions and operations</td><td>Paid access, entitlement checks, scheduled processing, retries and recovery</td><td>Billing state, job leases, failure visibility and operator response</td></tr>
+</tbody>
+</table>
+</div>
+<p>One concrete implementation decision shaped the document pipeline: the model is never the first reader. A format detector routes each file; deterministic extractors pull text and fields; a three-layer classifier matches known section headers, falls back to weighted keyword scoring, and only sends the unclassified remainder to a language model. A confidence gate decides whether AI enrichment is needed, and a three-pass rewrite produces section content, tender updates and metadata. A substantive quality gate then rejects empty or malformed rewrites so raw extraction is never relabelled as AI analysis. Facts must cite a chunk and page that were actually supplied to the model; unsupplied evidence is dropped before persistence, and the original document plus raw extraction remain available.</p>
+<p>Operation is part of the implementation. Scheduled processing, leases, heartbeats, retries, backfills and recovery are treated as product features, not post-launch extras. The pipeline also states its limits in the interface and methodology: a 200-page processing cap is reported when hit, scanned pages without a text layer are flagged as requiring OCR rather than quietly guessed, and archive handling records skipped members instead of failing silently. Deliberately excluded are automatic bid submission, regulatory eligibility certification, award predictions and guarantees of data completeness. Customer data, internal infrastructure and security configuration stay private.</p>
+
 <h2>6. Results and outcomes</h2>
-<p>Tenders-SA is a live product with real paying customers and more than 2,000 registered users as of September 2026. It gives suppliers a single route from opportunity discovery to a prepared response, and gives Custom Logic SA a production platform on which to test product, data and AI decisions.</p>
+<p>Tenders-SA is a live product with real paying customers and more than 2,000 registered users as of September 2026. That is the only usage metric we publish, and it stays date-stamped. We do not publish revenue, conversion, churn, award-win rates or document-accuracy percentages, and separate pipeline throughput figures are not published.</p>
+<p>The meaningful outcome is operational: suppliers get a single route from opportunity discovery to a prepared response, and Custom Logic SA gets a production platform on which product, data and AI decisions are tested against real usage and real documents. The platform has also produced reusable engineering assets, including the open-source Tender Extract stage and published technical write-ups on document analysis and JV partner matching. The value is not feature count; it is that discovery, requirements, readiness and preparation now share one connected workflow with visible limits and human accountability.</p>
+
 <h2>7. Lessons learned</h2>
-<p>Data quality, clear workflows and reliable operations matter more than feature volume. Grounded AI assistance is most useful when it helps people understand requirements, not when it tries to replace their judgement. Owning the product end to end keeps those lessons honest.</p>
+<p>Data quality, clear workflows and reliable operations matter more than feature volume. A polished interface over stale or incomplete records erodes trust faster than a missing feature. That lesson pushed data quality checks, source links, freshness visibility and recovery into the product rather than leaving them as back-office concerns.</p>
+<p>Grounded AI assistance is most useful when it helps people understand requirements, not when it tries to replace their judgement. Deterministic extraction first, evidence fences, confidence gates and a visible distinction between pattern strength and factual accuracy have made the assistance more trustworthy than a single prompt over a whole document would have been. Designing for human review is an engineering decision, not a disclaimer bolted on at the end.</p>
+<p>Owning the product end to end keeps those lessons honest. If we rebuilt the platform's document pipeline today, we would treat provenance, confidence and document-role ranking as first-class schema and workflow concerns from the first release, and we would bring queue observability and recovery routines forward even earlier. The remaining known gaps, such as archive member ranking by role and the absence of a vision fallback for scans, are documented rather than hidden.</p>
+
+<div class="author-box">
+<div class="avatar">CL</div>
+<div>
+<strong>Custom Logic SA Team</strong>
+<p class="help">The team that designs, builds and operates Tenders-SA. This case study describes production architecture and names the limits we have not solved. <a href="/company/about/">About Custom Logic SA</a>.</p>
+</div>
+</div>
 </div>
 </section>
 <section class="section section-muted">
@@ -135,7 +189,6 @@
 <a class="button" href="/contact/?intent=build-product">Build with Custom Logic SA</a>
 </div>
 </section>
-<!-- data-dates="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

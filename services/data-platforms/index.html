@@ -35,6 +35,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/services/data-platforms/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://customlogic.tech/services/"},{"@type":"ListItem","position":3,"name":"Data platforms","item":"https://customlogic.tech/services/data-platforms/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://customlogic.tech/services/data-platforms/#service","name":"Data platforms for fragmented, high-consequence information","serviceType":"Data platform development","provider":{"@id":"https://customlogic.tech/#organization"},"areaServed":{"@type":"Country","name":"South Africa"},"description":"Data platform development for fragmented, high-consequence information: ingestion, normalisation, search, reporting and intelligence.","url":"https://customlogic.tech/services/data-platforms/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://customlogic.tech/services/data-platforms/#faq","mainEntity":[{"@type":"Question","name":"Should we build or buy a data platform?","acceptedAnswer":{"@type":"Answer","text":"Buy where a mature product fits the workflow. Build where the information model, sources or decisions are specific to your operation and no product owns them well. We will say when a product already fits."}},{"@type":"Question","name":"Can you work with messy or incomplete data?","acceptedAnswer":{"@type":"Answer","text":"Yes, provided the limitations are visible. We design for source fidelity, quality checks and exception handling rather than pretending the data is cleaner than it is."}},{"@type":"Question","name":"Is this the same as business intelligence?","acceptedAnswer":{"@type":"Answer","text":"BI is one way to use a data platform. The platform also supports search, operational workflows, alerts and APIs. A dashboard alone is not the same as a reliable information layer."}},{"@type":"Question","name":"How do you handle personal or sensitive data?","acceptedAnswer":{"@type":"Answer","text":"We handle data deliberately, scope access by role and apply POPIA-aware practices. The exact controls depend on the data and the operating environment."}},{"@type":"Question","name":"How long does a data platform take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the sources, data quality and decision the platform must support. We scope one useful first workflow, deliver a working release, then expand from evidence."}},{"@type":"Question","name":"How do you keep data traceable to its source?","acceptedAnswer":{"@type":"Answer","text":"We preserve source references, record transformations and keep extracted facts separate from interpretation. That lets a user trace a record back to its origin and lets the pipeline reprocess when upstream sources change."}},{"@type":"Question","name":"Can you start from an existing database or spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. We assess the current sources and model the entities the workflow depends on before proposing new storage or tooling. A greenfield platform is not assumed."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -162,6 +163,34 @@
 <section class="section">
 <div class="wrap">
 <div class="section-heading">
+<p class="eyebrow">Buyer scenarios</p>
+<h2>Two information problems we address.</h2>
+<p>Data platform work is most useful when a specific decision is slow or unreliable because the underlying information is fragmented.</p>
+</div>
+<div class="card-grid cols-2">
+<article class="card"><span class="card-tag">SCENARIO / PUBLIC DATA</span><h3>Monitoring public tenders across many issuers</h3><p>An organisation wants to follow public opportunities without checking dozens of sources by hand. The platform ingests authoritative OCPO/OCDS data, preserves each record's provenance, normalises entities and exposes structured search and filtering so teams can move from an opportunity to its source documents.</p><p>Evidence: <a class="link-arrow" href="/work/procurement-data-pipeline/">Procurement data pipeline →</a> · <a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p></article>
+<article class="card"><span class="card-tag">SCENARIO / INTERNAL DATA</span><h3>One reliable view across systems and spreadsheets</h3><p>A compliance or finance team pulls related records from internal systems, spreadsheets and documents and rebuilds a report manually each period. We map the sources, model the entities that matter, add validation and exception checks, and deliver a searchable layer with reporting or an API for downstream use.</p><p>Evidence: <a class="link-arrow" href="/insights/data-intelligence/data-quality-checks-procurement/">Data quality checks for procurement pipelines →</a> · <a class="link-arrow" href="/resources/research/digital-public-procurement-sa/">Digital public procurement research →</a></p></article>
+</div>
+</div>
+</section>
+<section class="section section-muted">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Delivery detail</p>
+<h2>Pipeline stages, artefacts and success measures.</h2>
+</div>
+<div class="card-grid">
+<article class="card"><span class="card-tag">STAGES</span><h3>From source to usable information</h3><p>Ingestion keeps source history and references; validation and normalisation make records comparable; entity matching and storage create the model; search, reporting and APIs serve the workflow. Each stage is designed so a result can be traced back to where it came from.</p></article>
+<article class="card"><span class="card-tag">ARTEFACTS</span><h3>What the engagement leaves behind</h3><p>A source map, data model, repeatable ingestion jobs, validation and exception rules, provenance fields, a reprocessing and backfill procedure, and the search, reporting or API interfaces the workflow needs.</p></article>
+<article class="card"><span class="card-tag">ENGAGEMENT MODELS</span><h3>Focused pipeline, platform build or improvement</h3><p>Start with one high-value pipeline for a single decision, build a broader search and reporting platform around a workflow, or improve an existing data layer that has become unreliable or difficult to extend.</p></article>
+<article class="card"><span class="card-tag">SUCCESS MEASURES</span><h3>How we judge the platform</h3><p>Agreed measures include records traceable to source, visible completeness and exception counts, duplicate handling, time saved assembling reports and whether reprocessing a changed source produces consistent results.</p></article>
+</div>
+<p class="help u-mt-3">Out of scope by default: a dashboard placed over unresolved data, a company-wide warehouse programme with no first user, and AI or machine-learning features before the information layer is trustworthy. We may recommend a narrower first workflow instead.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="section-heading">
 <p class="eyebrow">FAQ</p>
 <h2>Questions worth asking.</h2>
 </div>
@@ -171,6 +200,8 @@
 <article class="card"><h3>Is this the same as business intelligence?</h3><p>BI is one way to use a data platform. The platform also supports search, operational workflows, alerts and APIs. A dashboard alone is not the same as a reliable information layer.</p></article>
 <article class="card"><h3>How do you handle personal or sensitive data?</h3><p>We handle data deliberately, scope access by role and apply POPIA-aware practices. The exact controls depend on the data and the operating environment.</p></article>
 <article class="card"><h3>How long does a data platform take?</h3><p>It depends on the sources, data quality and decision the platform must support. We scope one useful first workflow, deliver a working release, then expand from evidence.</p></article>
+<article class="card"><h3>How do you keep data traceable to its source?</h3><p>We preserve source references, record transformations and keep extracted facts separate from interpretation. That lets a user trace a record back to its origin and lets the pipeline reprocess when upstream sources change.</p></article>
+<article class="card"><h3>Can you start from an existing database or spreadsheet?</h3><p>Yes. We assess the current sources and model the entities the workflow depends on before proposing new storage or tooling. A greenfield platform is not assumed.</p></article>
 </div>
 </div>
 </section>

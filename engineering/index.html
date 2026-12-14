@@ -73,6 +73,23 @@
 </div>
 </section>
 <section class="section section-muted">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Production practice</p>
+<h2>What we actually do to keep systems trustworthy.</h2>
+<p>These practices come from operating Tenders-SA, AI Tenders SA, PSiRA Security and UniLedger, and from public repositories that can be inspected.</p>
+</div>
+<div class="card-grid cols-2">
+<article class="card"><span class="card-tag">DATA QUALITY</span><h3>Check before people depend on it</h3><p>Procurement ingestion in Tenders-SA validates incoming OCPO/OCDS records, flags gaps and keeps source references so the platform can be reprocessed when upstream data changes. Our published data-quality notes describe the same pattern at pipeline level.</p><p><a class="link-arrow" href="/insights/data-intelligence/data-quality-checks-procurement/">Read data quality checks →</a></p></article>
+<article class="card"><span class="card-tag">OBSERVABILITY &amp; RECOVERY</span><h3>See failure, then recover deliberately</h3><p>Live platforms run scheduled processing, health checks and error reporting, with recovery and backfill treated as normal operating work. Our reliability notes capture lessons from running a production data platform rather than a lab prototype.</p><p><a class="link-arrow" href="/insights/software-engineering/reliability-lessons-live-platform/">Read reliability lessons →</a></p></article>
+<article class="card"><span class="card-tag">PERMISSIONS</span><h3>Access follows responsibility</h3><p>Account, role and tenant boundaries are designed into products such as UniLedger and PSiRA Security, where business records, review approvals and personal information need separation. The bank statement parsing deep dive explains tenant isolation and review flows.</p><p><a class="link-arrow" href="/insights/software-engineering/uniledger-bank-statement-parsing-architecture/">Read the UniLedger architecture →</a></p></article>
+<article class="card"><span class="card-tag">DOCUMENT PROCESSING</span><h3>Extraction tied to the source</h3><p>South African tender documents are parsed with deterministic extraction before AI interpretation. Tender Extract, our public FastAPI repository, extracts structured tender data from government PDFs using pattern matching, keeping extraction inspectable.</p><p><a class="link-arrow" href="https://github.com/Tenders-SA/tender-extract" rel="noopener">View Tender Extract on GitHub ↗</a></p></article>
+<article class="card"><span class="card-tag">AI HUMAN REVIEW</span><h3>Assist, then let people decide</h3><p>AI Tenders SA and Tenders-SA separate extracted facts from generated interpretation and keep reviewers responsible for consequential decisions. Outputs are grounded in source material, and the architecture notes show where review sits in the workflow.</p><p><a class="link-arrow" href="/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/">Read the document analysis architecture →</a> · <a class="link-arrow" href="/insights/artificial-intelligence/document-workflows-human-review/">Human review workflow →</a></p></article>
+<article class="card"><span class="card-tag">INTEGRATION</span><h3>Connections designed to fail safely</h3><p>Our public SDKs, CLI and APIs expose Tenders-SA data to other tools, while product integrations use authenticated interfaces, exports and webhook-style handoffs. We design for retries, explicit failure states and clear ownership rather than fragile point-to-point links.</p><p><a class="link-arrow" href="https://github.com/Tenders-SA/js" rel="noopener">View the JavaScript SDK ↗</a> · <a class="link-arrow" href="/services/enterprise-software/">Enterprise integration →</a></p></article>
+</div>
+</div>
+</section>
+<section class="section section-muted">
 <div class="wrap story">
 <div>
 <p class="eyebrow">Published engineering</p>
@@ -120,6 +137,20 @@
 <article class="card"><span class="card-tag">SECURITY</span><h3>LinkShield</h3><p>Link analysis and protection tooling for safer link handling and digital workflows.</p><p><a class="link-arrow" href="https://github.com/Custom-Logic/Linkshield" rel="noopener">View repository ↗</a></p></article>
 <article class="card"><span class="card-tag">DOCUMENT AI</span><h3>Tender Extract</h3><p>FastAPI service that extracts structured tender data from South African government PDF documents.</p><p><a class="link-arrow" href="https://github.com/Tenders-SA/tender-extract" rel="noopener">View repository ↗</a></p></article>
 <article class="card"><span class="card-tag">DOCUMENTS</span><h3>PDF Smaller</h3><p>In-browser PDF compression with a Python backend for advanced compression services.</p><p><a class="link-arrow" href="https://github.com/Custom-Logic/pdfsmaller" rel="noopener">View repository ↗</a></p></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap story">
+<div>
+<p class="eyebrow">Documentation and review</p>
+<h2>Decisions are written down and checked in public.</h2>
+</div>
+<div class="story-copy">
+<p>Engineering at Custom Logic SA is documented so a system can be understood after the original build conversation is gone. Architecture notes, repository READMEs, data-handling rules and operating runbooks are treated as part of delivery, not as optional extras.</p>
+<p>Work is reviewed against the same questions across products: where does the data come from, who can see it, what happens when processing fails, how a person corrects an error and how the next engineer will deploy a change. Public repositories and published architecture deep dives let readers test that claim directly.</p>
+<p>Start with the Tenders-SA case study for the platform view, the procurement data pipeline deep dive for the ingestion stages, the UniLedger parsing architecture for document and review design, and our technology overview for stack and architecture choices.</p>
+<p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a> · <a class="link-arrow" href="/work/procurement-data-pipeline/">Procurement data pipeline →</a> · <a class="link-arrow" href="/insights/software-engineering/uniledger-bank-statement-parsing-architecture/">UniLedger parsing architecture →</a> · <a class="link-arrow" href="/company/technology/">Technology overview →</a></p>
 </div>
 </div>
 </section>

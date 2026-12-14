@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://customlogic.tech/assets/og/pages/insights-software-engineering-scalable-saas-south-africa.png">
 <meta name="twitter:image:alt" content="Building scalable SaaS platforms in South Africa | Custom Logic SA">
 <meta property="article:published_time" content="2026-11-28T00:00:00+02:00">
-<meta property="article:modified_time" content="2026-12-01T00:00:00+02:00">
+<meta property="article:modified_time" content="2026-12-14T00:00:00+02:00">
 <meta property="article:author" content="Custom Logic SA Editorial">
 <meta property="article:section" content="Software engineering">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://customlogic.tech/#organization","name":"Custom Logic SA Pty Ltd","alternateName":"Custom Logic SA","url":"https://customlogic.tech/","logo":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/custom-logic-logo.png","width":512,"height":512},"image":"https://customlogic.tech/assets/og/custom-logic.png","description":"A South African software product engineering company that builds, owns and operates intelligent platforms, data systems and workflow automation products.","identifier":"2024/853353/07","email":"info@customlogic.tech","address":{"@type":"PostalAddress","addressCountry":"ZA"},"areaServed":{"@type":"Country","name":"South Africa"},"sameAs":["https://www.linkedin.com/company/custom-logic-sa-pty-ltd","https://github.com/Custom-Logic"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://customlogic.tech/insights/"},{"@type":"ListItem","position":3,"name":"Software engineering","item":"https://customlogic.tech/insights/software-engineering/"},{"@type":"ListItem","position":4,"name":"Scalable SaaS in South Africa","item":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/#article","headline":"Building scalable SaaS platforms in South Africa","description":"Architecture and operational lessons for building scalable SaaS platforms in South Africa, drawn from running production software.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-software-engineering-scalable-saas-south-africa.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-01T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Software engineering"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/#article","headline":"Building scalable SaaS platforms in South Africa","description":"Architecture and operational lessons for building scalable SaaS platforms in South Africa, drawn from running production software.","image":{"@type":"ImageObject","url":"https://customlogic.tech/assets/og/pages/insights-software-engineering-scalable-saas-south-africa.png","width":1200,"height":630},"datePublished":"2026-11-28T00:00:00+02:00","dateModified":"2026-12-14T00:00:00+02:00","author":{"@type":"Organization","name":"Custom Logic SA Editorial","url":"https://customlogic.tech/company/about/"},"publisher":{"@id":"https://customlogic.tech/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://customlogic.tech/insights/software-engineering/scalable-saas-south-africa/"},"inLanguage":"en-ZA","isPartOf":{"@id":"https://customlogic.tech/#website"},"articleSection":"Software engineering"}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -67,9 +67,25 @@
 <div class="article-meta"><span>By <a href="/company/about/">Custom Logic SA Editorial</a></span><span>Published 28 November 2026</span><span>Updated 1 December 2026</span><span>3 min read</span></div>
 </div>
 <h2>Start with the operating constraints</h2>
-<p>South African products operate under particular constraints: variable connectivity, data costs, payment integrations, and customers who need dependable support. Good architecture reduces the impact of those constraints rather than ignoring them.</p>
-<p>That means responsive interfaces, sensible caching, clear failure states, and operations that do not assume perfect connectivity.</p>
+<p>South African products operate under particular constraints: variable connectivity, data costs, payment integrations, and customers who need dependable support. Good architecture reduces the impact of those constraints rather than ignoring them. That means responsive interfaces, sensible caching, clear failure states, and operations that do not assume perfect connectivity.</p>
+<p>These constraints are not edge cases to handle after launch. They shape how users experience the product on an ordinary working day: a supplier checking tenders on a phone between meetings, a bookkeeper uploading statements over a slow line, or a team trying to pay an invoice when the first payment attempt times out. Treating them as design inputs is what separates software that demos well from software that keeps earning trust.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Operating constraint</th><th>Product consequence</th><th>Engineering response</th></tr>
+</thead>
+<tbody>
+<tr><td>Variable or intermittent connectivity</td><td>Users abandon slow pages and lose unsaved work</td><td>Small payloads, server-rendered pages where possible, retry-safe forms, optimistic but reversible UI states and explicit offline or timeout messages</td></tr>
+<tr><td>Cost of mobile data</td><td>Heavy dashboards and oversized downloads become a barrier</td><td>Pagination, compressed assets, caching of static files, summaries before detail and no unnecessary background polling</td></tr>
+<tr><td>Mixed payment preferences</td><td>Card-only checkout excludes otherwise willing customers</td><td>Support the payment methods your market actually uses, keep billing state server-authoritative and make failed or pending payment states visible</td></tr>
+<tr><td>High support expectations</td><td>Users expect a person to understand context quickly</td><td>Account activity history, clear identifiers, error references and operator views that reduce back-and-forth</td></tr>
+<tr><td>Power and network interruptions</td><td>Long-running tasks stop halfway and corrupt naive workflows</td><td>Idempotent jobs, checkpoints, leases, retries with backoff and a visible record of what completed</td></tr>
+<tr><td>Small operating teams</td><td>Complex infrastructure is expensive to run and debug</td><td>Fewer services, managed components, documented runbooks and boring deployment over architectural novelty</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Architecture that ages well</h2>
+<p>There is no single correct stack for a South African SaaS product, but there are reliable defaults for common problems. The aim is to choose components that are easy to reason about and that fail in ways the team can see and recover from. A practical default set looks like this:</p>
 <ul>
 <li><strong>Serverless or edge delivery</strong> where it reduces operational overhead.</li>
 <li><strong>Relational data</strong> for structured business records and reporting.</li>
@@ -78,20 +94,72 @@
 <li><strong>Observability</strong> so problems are visible before customers report them.</li>
 <li><strong>Billing and entitlements</strong> designed into the product, not bolted on.</li>
 </ul>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Decision area</th><th>Sensible default</th><th>When to change it</th><th>Common failure mode</th></tr>
+</thead>
+<tbody>
+<tr><td>Application delivery</td><td>Server-rendered pages plus a typed API; static assets on a CDN or edge worker</td><td>When a real-time collaborative surface or offline mode demands a different client model</td><td>Shipping a heavy single-page shell that is slow on constrained connections</td></tr>
+<tr><td>Primary data store</td><td>Relational database with explicit constraints, migrations and backups</td><td>When a specific workload such as full-text search or event streaming genuinely needs a dedicated store</td><td>Introducing several databases before there is a demonstrated query or scale constraint</td></tr>
+<tr><td>Long-running work</td><td>Queued jobs with retries, leases and a dead-letter or review path</td><td>When workload volume or isolation requirements make the current queue a bottleneck</td><td>Doing document parsing, imports or batch sends inside the HTTP request</td></tr>
+<tr><td>Document handling</td><td>Deterministic parsers first, with provenance and human review for uncertain output</td><td>When document formats vary too widely for rules alone and a grounded model is justified</td><td>Sending whole documents to a language model and trusting the output without source references</td></tr>
+<tr><td>Payments and plans</td><td>Server-side entitlement checks, webhook reconciliation and an audit trail</td><td>When expanding to new regions, currencies or billing models</td><td>Hiding billing rules in button state instead of a server-enforced plan model</td></tr>
+<tr><td>Observability</td><td>Structured logs, job outcomes, freshness timestamps and simple alerts</td><td>When diagnosing production issues requires distributed tracing or deeper metrics</td><td>Relying on a dashboard nobody checks until a customer complains</td></tr>
+</tbody>
+</table>
+</div>
 <h2>Scaling in practice</h2>
-<p>Most early scaling problems are not infrastructure problems. They are data-quality problems, unclear permissions and workflows that break under exceptions. Investing in normalisation, access control and recovery pays back long before traffic becomes the constraint.</p>
-<p>It also helps to separate concerns: ingestion, application logic, documents, billing and notifications each fail in different ways. Keeping those boundaries clean makes the system easier to operate and improve.</p>
-<h2>Build for operation</h2>
+<p>Most early scaling problems are not infrastructure problems. They are data-quality problems, unclear permissions and workflows that break under exceptions. Investing in normalisation, access control and recovery pays back long before traffic becomes the constraint. It also helps to separate concerns: ingestion, application logic, documents, billing and notifications each fail in different ways. Keeping those boundaries clean makes the system easier to operate and improve.</p>
+<p>A useful way to plan growth is to treat scaling as a sequence of operating stages. Each stage has a different bottleneck, and solving the wrong one wastes effort.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Stage</th><th>Typical trigger</th><th>What actually hurts</th><th>Worth investing in next</th></tr>
+</thead>
+<tbody>
+<tr><td>1. Early customers</td><td>A handful of teams use the product regularly</td><td>Unclear onboarding and manual data fixes</td><td>Clean data model, audit history and a repeatable setup path</td></tr>
+<tr><td>2. Repeatable onboarding</td><td>New accounts are added every week</td><td>Support load and inconsistent company or user records</td><td>Self-service configuration, validation and permission roles</td></tr>
+<tr><td>3. Asynchronous workload</td><td>Documents, imports or notifications take minutes</td><td>Slow requests, partial failures and duplicate processing</td><td>Queues, idempotency, retries, freshness visibility and backfills</td></tr>
+<tr><td>4. Paid access and governance</td><td>Subscriptions, trials or team plans are introduced</td><td>Entitlement drift, billing disputes and unclear access</td><td>Server-enforced entitlements, reconciliation and operator tooling</td></tr>
+<tr><td>5. Multi-product or larger team</td><td>Several surfaces share accounts or data</td><td>Ownership ambiguity and environment drift</td><td>Clear service boundaries, shared identity, documented interfaces and release checks</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Anti-patterns that cap growth</h2>
+<p>Several patterns look efficient early but create compounding cost later. Recognising them early is cheaper than unwinding them.</p>
+<ul>
+<li><strong>Microservices before product-market fit.</strong> Splitting a young system into many services multiplies deployment, monitoring and debugging work before the domain is stable.</li>
+<li><strong>Only storing derived state.</strong> If the original source record, extraction or user action is discarded, every correction becomes a manual reconstruction instead of a safe reprocess.</li>
+<li><strong>Shared administrator access.</strong> One powerful login hides permission bugs and makes support, auditing and offboarding difficult.</li>
+<li><strong>Unbounded queues.</strong> A retry loop without a ceiling, dead-letter path or visible backlog can turn a transient source failure into an outage.</li>
+<li><strong>Endpoints without rate limits or idempotency.</strong> A customer importing a large file or a partner retrying a webhook should not create duplicate records.</li>
+<li><strong>Treating cost as someone else's problem.</strong> Expensive queries, oversized documents and model calls add up quietly; per-job and per-account visibility keeps the product sustainable.</li>
+</ul>
+<h2>Observability and cost as product features</h2>
 <p>A product is not finished at launch. Monitoring, recovery, support and incremental improvement are part of the engineering. Teams that treat operations as a feature tend to ship more confidently because they can see and fix what matters.</p>
+<p>In practice, observability should answer a small set of operational questions without opening a database console: is the latest ingestion complete, which jobs failed and why, how many records were rejected, how long did a document take, and are notifications actually being delivered? Record the outcome of every scheduled run, keep timestamps for last success and last attempt, and make anomalies visible to an operator. Cost belongs in the same conversation: track expensive jobs and heavy queries, set budgets, and review the noisiest or most costly paths before they become normal.</p>
 <h2>How Tenders-SA reflects this</h2>
-<p>Tenders-SA combines ingestion of authoritative procurement data, structured search, document analysis, accounts and permissions, subscriptions and scheduled processing. Operating it has reinforced that data quality and reliability matter more than feature volume.</p>
+<p>Tenders-SA combines ingestion of authoritative procurement data, structured search, document analysis, accounts and permissions, subscriptions and scheduled processing. Operating it has reinforced that data quality and reliability matter more than feature volume. Its production stack reflects the decisions above: a typed web application and a Python extraction service exchange work through stage queues, relational storage holds domain records, caching and queue coordination support background work, and edge/serverless workers retrieve documents into object storage. Payments support multiple South African payment paths, transactional email is handled reliably, and hosting is chosen to keep latency and data locality aligned with the South African market.</p>
+<p>The lesson is not that every product needs the same stack. It is that each component has a clear owner and failure boundary: ingestion can be retried without taking search down, document enrichment runs off the request path, and commercial state is enforced on the server. You can read more in the <a href="/products/tenders-sa/">Tenders-SA product overview</a>, the <a href="/work/tenders-sa/">Tenders-SA case study</a>, the <a href="/work/uniledger/">UniLedger case study</a> and the companion article on <a href="/insights/software-engineering/reliability-lessons-live-platform/">reliability lessons from operating a live platform</a>.</p>
 <h2>Scaling decisions that age well</h2>
-<p>Choose infrastructure the team can operate. A smaller set of well-understood services, with clear ownership and boring deployment, usually scales further than a complex architecture that nobody can debug at 02:00.</p>
-<p>Make data ownership explicit. Decide which system owns each record, how identifiers are generated and what happens when two systems disagree. Most scaling problems in business software are data problems wearing a performance costume.</p>
-<p>Design for backpressure. Queues, rate limits, retries and idempotency protect a platform when a customer imports a large file or a source system slows down. These are not advanced features; they are the difference between a busy day and an outage.</p>
-<p>Measure cost and latency from the start. South African teams often work with constrained connectivity and careful budgets, so visibility into slow queries, heavy pages and expensive jobs is part of product quality, not an afterthought.</p>
+<p>Choose infrastructure the team can operate. A smaller set of well-understood services, with clear ownership and boring deployment, usually scales further than a complex architecture that nobody can debug at 02:00. Make data ownership explicit: decide which system owns each record, how identifiers are generated and what happens when two systems disagree. Most scaling problems in business software are data problems wearing a performance costume.</p>
+<p>Design for backpressure. Queues, rate limits, retries and idempotency protect a platform when a customer imports a large file or a source system slows down. These are not advanced features; they are the difference between a busy day and an outage. Measure cost and latency from the start. South African teams often work with constrained connectivity and careful budgets, so visibility into slow queries, heavy pages and expensive jobs is part of product quality, not an afterthought.</p>
+<h2>A launch checklist for South African SaaS teams</h2>
+<ul>
+<li>Test the core workflow on a throttled mobile connection and a mid-range device.</li>
+<li>Confirm every payment path, decline and pending state is visible and reconciled server-side.</li>
+<li>Make background jobs idempotent and record what each run processed, skipped and rejected.</li>
+<li>Define permission roles and test access from more than one account type.</li>
+<li>Add freshness and failure signals for ingestion, notifications and scheduled work.</li>
+<li>Keep source data and raw extraction so corrections can be reprocessed rather than rebuilt.</li>
+<li>Put a retry ceiling and dead-letter path on every queue.</li>
+<li>Write down the operator runbook for the three most likely failures.</li>
+<li>Check data residency, privacy obligations and third-party processor terms before launch.</li>
+<li>Review the most expensive queries and jobs monthly, not only when the bill arrives.</li>
+</ul>
 <h2>Sources and further reading</h2>
-<ul><li><a href="https://developers.cloudflare.com/workers/" rel="noopener">Cloudflare Workers documentation</a></li><li><a href="https://developers.cloudflare.com/d1/" rel="noopener">Cloudflare D1 documentation</a></li></ul>
+<ul><li><a href="https://developers.cloudflare.com/workers/" rel="noopener">Cloudflare Workers documentation</a></li><li><a href="https://developers.cloudflare.com/d1/" rel="noopener">Cloudflare D1 documentation</a></li><li><a href="https://nextjs.org/docs" rel="noopener">Next.js documentation</a></li><li><a href="https://www.prisma.io/docs" rel="noopener">Prisma documentation</a></li><li><a href="https://redis.io/docs/latest/" rel="noopener">Redis documentation</a></li></ul>
 <div class="author-box">
 <div class="avatar">CL</div>
 <div>
@@ -104,10 +172,12 @@
 <p><a class="link-arrow" href="/engineering/">Custom Logic SA engineering overview →</a></p>
 <p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
 <p><a class="link-arrow" href="/company/technology/">Technology and infrastructure →</a></p>
+<p><a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p>
+<p><a class="link-arrow" href="/insights/software-engineering/reliability-lessons-live-platform/">Reliability lessons from a live platform →</a></p>
+<p><a class="link-arrow" href="/services/cloud-engineering/">Cloud engineering capability →</a></p>
 </div>
 </div>
 </section>
-<!-- data-expanded="phase6" -->
 </main>
 <footer>
 <div class="wrap footer-grid">

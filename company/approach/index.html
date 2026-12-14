@@ -77,6 +77,80 @@
 </div>
 </section>
 <section class="section section-muted">
+<div class="wrap prose">
+<h2>What happens at each stage</h2>
+<p>Each stage has a clear purpose, a concrete output and a decision gate. That structure keeps the work honest: we do not move into building until the problem is understood and the release is shaped, and we do not treat launch as the finish line.</p>
+<h3>01 / Understand - find the real problem</h3>
+<ul>
+<li><strong>Inputs:</strong> a description of the current workflow, examples of the documents or records involved, the people affected, known constraints and the outcome the organisation needs.</li>
+<li><strong>Activities:</strong> map how work moves today, trace the decisions and exceptions a system must support, inspect sample data, and identify where information is fragmented, manual or unreliable.</li>
+<li><strong>Outputs and artefacts:</strong> a problem map, current-state workflow, decision and exception register, initial scope options and a short risk note.</li>
+<li><strong>Decision gate:</strong> agree that the problem is worth solving and set the boundary. The result may be a decision to proceed, narrow the scope or stop before spending money on build.</li>
+<li><strong>Client involvement:</strong> process owners and operational staff walk us through real cases, review our understanding and confirm which exceptions matter. Where sample data is needed, it is shared safely and only for the purpose of the assessment.</li>
+<li><strong>Typical questions:</strong> Where does work stall today? What happens when a case does not fit the standard process? Who decides, and what evidence do they need? What must never happen?</li>
+</ul>
+<h3>02 / Shape - make the right system clear</h3>
+<ul>
+<li><strong>Inputs:</strong> the agreed problem boundary, priority outcomes, commercial parameters, existing systems that must remain in place and any non-negotiable constraints.</li>
+<li><strong>Activities:</strong> define the smallest useful release, compare practical options, outline data and integration needs, agree how success will be judged and set out a realistic delivery path with assumptions.</li>
+<li><strong>Outputs and artefacts:</strong> a solution outline, release scope with an explicit deferred list, acceptance criteria, delivery plan, key decisions and assumptions.</li>
+<li><strong>Decision gate:</strong> approve the shaped release and commercial path. Both sides confirm what is in the first release, what waits and what would cause a change in direction.</li>
+<li><strong>Client involvement:</strong> decision-makers confirm priorities, validate proposed flows or prototypes, agree the success measures and make their staff available for early feedback.</li>
+<li><strong>Typical questions:</strong> What can safely wait for a later release? Which existing systems must stay? What would make the first release clearly useful?</li>
+</ul>
+<h3>03 / Build - ship in useful increments</h3>
+<ul>
+<li><strong>Inputs:</strong> the shaped release, approved access and environments, appropriate test or sample data, and a schedule for reviews.</li>
+<li><strong>Activities:</strong> build in short increments, demonstrate working software early, test normal and exceptional cases, check data quality, implement permissions and secure defaults, and prepare deployment and handover material.</li>
+<li><strong>Outputs and artefacts:</strong> working software increments, test and data-validation evidence, deployment notes, administrator guidance, release notes and agreed handover material.</li>
+<li><strong>Decision gate:</strong> a release-readiness review against acceptance criteria, operational checks and known limitations. We do not call something ready because the calendar says so.</li>
+<li><strong>Client involvement:</strong> regular reviews of working software, testing against real scenarios, early issue reporting and acceptance of increments before they become the basis for the next step.</li>
+<li><strong>Typical questions:</strong> Is the workflow usable by the people who will rely on it? Are exceptions handled safely? Can operations recover from failure?</li>
+</ul>
+<h3>04 / Improve - operate and improve</h3>
+<ul>
+<li><strong>Inputs:</strong> production usage, support feedback, processing and monitoring evidence, data-quality exceptions and change requests.</li>
+<li><strong>Activities:</strong> run scheduled processing, monitor key flows, resolve defects, improve data quality, refine workflows and roll out controlled changes based on evidence rather than assumption.</li>
+<li><strong>Outputs and artefacts:</strong> an operated service, issue and change records, updated documentation, a prioritised improvement backlog and recovery procedures where applicable.</li>
+<li><strong>Decision gate:</strong> review value and operational evidence to decide what to improve next, what to leave alone and whether a change needs a new shaped scope.</li>
+<li><strong>Client involvement:</strong> feedback from daily users, prioritisation of improvements, acceptance testing for material changes and agreement on how ongoing responsibilities are shared.</li>
+<li><strong>Typical questions:</strong> What is slow, failing or confusing in production? Has the underlying work or regulation changed? What small change would make the biggest difference now?</li>
+</ul>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Engagement models</p>
+<h2>Different starting points, one discipline.</h2>
+<p>Not every organisation needs the same shape of engagement. The stages stay the same, but the scope and level of responsibility vary.</p>
+</div>
+<div class="card-grid">
+<article class="card"><span class="card-tag">01 / FULL PRODUCT BUILD</span><h3>Discovery to operation</h3><p>For a new platform, product or business system that needs an accountable team from problem definition through launch and operation. We carry the architecture, build, deployment and operating path, with clear gates at each stage. Typical outputs include the working product, release documentation, operational procedures and a practical improvement roadmap.</p></article>
+<article class="card"><span class="card-tag">02 / PHASED SYSTEM</span><h3>Release-by-release delivery</h3><p>For organisations that need progress without waiting for a big-bang launch, or that must work around existing systems and operational constraints. Each phase has its own shaped scope, acceptance criteria and decision gate, so value can be validated before the next commitment.</p></article>
+<article class="card"><span class="card-tag">03 / IMPROVE EXISTING</span><h3>Focused intervention</h3><p>For a system that already exists but has reliability, data-quality, workflow, document or AI-assistance gaps. We start with an assessment and a prioritised plan, then make targeted improvements or work alongside an existing team. If a rebuild is not justified, we say so.</p></article>
+</div>
+<p class="help u-mt-4">Most engagements begin with a short, scoped Understand stage rather than a large commitment. That keeps the first decision grounded in the actual work.</p>
+</div>
+</section>
+<section class="section section-muted">
+<div class="wrap prose">
+<h2>From discovery to operation</h2>
+<p>The work moves through understanding, shaping, building and improving, but operation is designed in from the start. Accounts, permissions, data quality, scheduled processing, notifications, monitoring and recovery are treated as parts of the system rather than post-launch extras. That is the same discipline we apply to our own platforms.</p>
+<h3>What happens after launch</h3>
+<p>After launch, the system enters live operation. We look at how it is actually used, where exceptions arise and whether scheduled or background work is completing reliably. Support feedback and production evidence feed an improvement backlog instead of being treated as interruptions to the "real" project.</p>
+<ul>
+<li><strong>Monitor the critical paths.</strong> Ingestion, document processing, notifications, integrations and user workflows are watched for failure or drift.</li>
+<li><strong>Protect data quality.</strong> Validation, reprocessing and clear failure states keep information reliable as source formats and volumes change.</li>
+<li><strong>Recover deliberately.</strong> Retries, job leasing, stored source files and documented recovery steps reduce the impact of failures.</li>
+<li><strong>Release in controlled increments.</strong> Changes are tested against real scenarios and rolled out with awareness of operational impact.</li>
+<li><strong>Review and prioritise.</strong> We agree a practical cadence for reviewing issues, improvements and ownership, including what the client team takes on itself.</li>
+</ul>
+<p>For systems we operate on a client's behalf, responsibilities and boundaries are written down: what we monitor, how issues are reported, what happens outside agreed hours and how changes are approved. For handover or co-delivery arrangements, we include the documentation and access needed for the client's team to run the system confidently.</p>
+<p>Our <a href="/services/cloud-engineering/">cloud engineering capability</a> and <a href="/engineering/">engineering overview</a> describe the production practices behind this work. For security and privacy controls, see <a href="/company/security/">Security and trust</a>.</p>
+</div>
+</section>
+<section class="section">
 <div class="wrap">
 <div class="section-heading">
 <p class="eyebrow">Principles</p>
@@ -89,7 +163,7 @@
 </div>
 </div>
 </section>
-<section class="section">
+<section class="section section-muted">
 <div class="wrap story">
 <div>
 <p class="eyebrow">In practice</p>
@@ -97,6 +171,8 @@
 </div>
 <div class="story-copy">
 <p>Tenders-SA is the clearest example. We understood a fragmented procurement problem, shaped a connected workflow, built and launched it, and continue to improve it in production. The case study documents the problem, the engineering challenge and the outcomes.</p>
+<p>In the Understand stage, the real problem was not a shortage of tender notices. South African suppliers could find information in different places, but discovery, document requirements, readiness and application preparation lived apart. In Shape, the smallest useful release was a connected workflow built on authoritative OCPO/OCDS procurement data rather than another listings page. In Build, we established reliable ingestion and search first, then added procurement intelligence, document analysis, readiness and application workflows. In Improve, operation continues to surface data-quality and workflow improvements.</p>
+<p>Tenders-SA is now a live product with paying customers and more than 2,000 registered users as of September 2026. It is also a working test of our operating model: the same platform discipline is what we bring to client engagements. You can compare the engineering detail in the <a href="/work/tenders-sa/">Tenders-SA case study</a> with the product overview for <a href="/products/tenders-sa/">Tenders-SA</a>, or read how the <a href="/insights/software-engineering/reliability-lessons-live-platform/">reliability lessons from a live platform</a> shaped our production practice.</p>
 <p><a class="link-arrow" href="/work/tenders-sa/">Tenders-SA case study →</a></p>
 </div>
 </div>

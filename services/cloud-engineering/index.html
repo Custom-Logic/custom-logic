@@ -35,6 +35,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/services/cloud-engineering/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://customlogic.tech/services/"},{"@type":"ListItem","position":3,"name":"Cloud engineering","item":"https://customlogic.tech/services/cloud-engineering/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://customlogic.tech/services/cloud-engineering/#service","name":"Cloud engineering for software that has to stay live","serviceType":"Cloud engineering","provider":{"@id":"https://customlogic.tech/#organization"},"areaServed":{"@type":"Country","name":"South Africa"},"description":"Cloud engineering for live software: deployment, monitoring, recovery and controlled improvement on production infrastructure.","url":"https://customlogic.tech/services/cloud-engineering/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://customlogic.tech/services/cloud-engineering/#faq","mainEntity":[{"@type":"Question","name":"Can you take over an existing system?","acceptedAnswer":{"@type":"Answer","text":"Yes, after a baseline review. We need to understand the architecture, dependencies, access and current risks before agreeing to operate or improve it."}},{"@type":"Question","name":"Do you provide 24/7 support?","acceptedAnswer":{"@type":"Answer","text":"Support scope is agreed explicitly. We can design for reliability and provide defined operational coverage, but we do not promise round-the-clock support by default."}},{"@type":"Question","name":"Which cloud platforms do you use?","acceptedAnswer":{"@type":"Answer","text":"We choose the platform that fits the system, the team and the operating constraints. The architecture should not depend on a vendor preference alone."}},{"@type":"Question","name":"How do you handle security in production?","acceptedAnswer":{"@type":"Answer","text":"Access control, secrets management, patching, monitoring and recovery are part of the operating model. The exact controls depend on the system and data."}},{"@type":"Question","name":"Can you improve reliability without a rebuild?","acceptedAnswer":{"@type":"Answer","text":"Often. We start with the highest-risk failure points: deployment, visibility, backups and recovery. A rebuild is proposed only when the current architecture cannot support the requirement."}},{"@type":"Question","name":"What does operations handover include?","acceptedAnswer":{"@type":"Answer","text":"Deployment steps, observability configuration, backup and restore procedures, runbooks, access and secrets review, and a walkthrough of how to check a change and respond to failure. The aim is that your team can operate the system without depending on memory."}},{"@type":"Question","name":"Can you help with cloud costs?","acceptedAnswer":{"@type":"Answer","text":"Yes, as part of production review. We look at where resources are used, whether processing and storage match the work, and how cost is made visible to an owner. We do not sell cloud licences or promise savings without reviewing the system."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -171,6 +172,34 @@
 </div>
 </div>
 </section>
+<section class="section section-muted">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Buyer scenarios</p>
+<h2>Two production problems we are called in for.</h2>
+<p>Cloud engineering work usually starts just before launch or when a live system becomes harder to operate than it should be.</p>
+</div>
+<div class="card-grid cols-2">
+<article class="card"><span class="card-tag">SCENARIO / LAUNCH</span><h3>Going live with no operations capability</h3><p>A team has a working application but deployments are manual, failures surface through users and backups have never been restored. We baseline the architecture, make releases repeatable, add logs, alerts and health checks tied to real failures, test recovery and agree who owns each operational task before launch.</p><p>Evidence: <a class="link-arrow" href="/insights/software-engineering/reliability-lessons-live-platform/">Reliability lessons from a live platform →</a> · <a class="link-arrow" href="/products/tenders-sa/">Tenders-SA product overview →</a></p></article>
+<article class="card"><span class="card-tag">SCENARIO / STABILISATION</span><h3>Scheduled processing and cost are hard to see</h3><p>A live product depends on scheduled jobs and data updates, but freshness and failures are unclear and resource costs keep rising. We instrument processing and freshness, add recovery and backfill paths, review resource usage and cost visibility, then hand over a documented operating rhythm.</p><p>Evidence: <a class="link-arrow" href="/work/procurement-data-pipeline/">Procurement data pipeline deep dive →</a> · <a class="link-arrow" href="/engineering/">Engineering practice →</a></p></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Delivery detail</p>
+<h2>Artefacts, handover and success measures.</h2>
+</div>
+<div class="card-grid">
+<article class="card"><span class="card-tag">ARTEFACTS</span><h3>What the engagement leaves behind</h3><p>An architecture and dependency map, repeatable deployment steps, observability configuration, backup and tested restore procedures, runbooks, an access and secrets review, a cost and capacity summary and an operations handover pack.</p></article>
+<article class="card"><span class="card-tag">ENGAGEMENT MODELS</span><h3>Launch readiness, stabilisation or defined operations</h3><p>We can prepare a platform for launch, stabilise an existing production system, or provide a defined operations arrangement. Ongoing coverage and responsibilities are agreed explicitly rather than assumed.</p></article>
+<article class="card"><span class="card-tag">SUCCESS MEASURES</span><h3>How we judge reliability</h3><p>Agreed measures include deployment risk, time to detect and understand a failure, a recovery path proven by test, useful alert signal, scheduled processing freshness, cost visibility and clear ownership for each task.</p></article>
+<article class="card"><span class="card-tag">OPERATIONS HANDOVER</span><h3>Knowledge that stays with the team</h3><p>Handover covers how the system is deployed, observed, backed up and recovered, what to check after a change and who to contact when something breaks. Documentation and access are part of the deliverable, not folklore.</p></article>
+</div>
+<p class="help u-mt-3">Out of scope by default: reselling cloud licences, acting as a generic managed-service desk, promising round-the-clock coverage unless explicitly agreed, and proposing a rebuild when the existing architecture can meet the requirement.</p>
+</div>
+</section>
 <section class="section">
 <div class="wrap">
 <div class="section-heading">
@@ -183,6 +212,8 @@
 <article class="card"><h3>Which cloud platforms do you use?</h3><p>We choose the platform that fits the system, the team and the operating constraints. The architecture should not depend on a vendor preference alone.</p></article>
 <article class="card"><h3>How do you handle security in production?</h3><p>Access control, secrets management, patching, monitoring and recovery are part of the operating model. The exact controls depend on the system and data.</p></article>
 <article class="card"><h3>Can you improve reliability without a rebuild?</h3><p>Often. We start with the highest-risk failure points: deployment, visibility, backups and recovery. A rebuild is proposed only when the current architecture cannot support the requirement.</p></article>
+<article class="card"><h3>What does operations handover include?</h3><p>Deployment steps, observability configuration, backup and restore procedures, runbooks, access and secrets review, and a walkthrough of how to check a change and respond to failure. The aim is that your team can operate the system without depending on memory.</p></article>
+<article class="card"><h3>Can you help with cloud costs?</h3><p>Yes, as part of production review. We look at where resources are used, whether processing and storage match the work, and how cost is made visible to an owner. We do not sell cloud licences or promise savings without reviewing the system.</p></article>
 </div>
 </div>
 </section>

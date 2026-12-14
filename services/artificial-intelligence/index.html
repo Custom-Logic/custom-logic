@@ -35,6 +35,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://customlogic.tech/#website","url":"https://customlogic.tech/","name":"Custom Logic SA","publisher":{"@id":"https://customlogic.tech/#organization"},"inLanguage":"en-ZA"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://customlogic.tech/services/artificial-intelligence/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://customlogic.tech/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://customlogic.tech/services/"},{"@type":"ListItem","position":3,"name":"AI development","item":"https://customlogic.tech/services/artificial-intelligence/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://customlogic.tech/services/artificial-intelligence/#service","name":"Applied AI development for real, difficult work","serviceType":"Artificial intelligence development","provider":{"@id":"https://customlogic.tech/#organization"},"areaServed":{"@type":"Country","name":"South Africa"},"description":"Applied AI development for South African organisations: document intelligence, grounded assistants and task agents with human review.","url":"https://customlogic.tech/services/artificial-intelligence/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://customlogic.tech/services/artificial-intelligence/#faq","mainEntity":[{"@type":"Question","name":"Will AI make decisions for us?","acceptedAnswer":{"@type":"Answer","text":"No. We design for human review where decisions matter. AI can extract, summarise, retrieve and assist; accountable people approve consequential outcomes."}},{"@type":"Question","name":"Can you use our own documents and data?","acceptedAnswer":{"@type":"Answer","text":"Yes, subject to the data being appropriate for the use case and the access controls being agreed. Grounding is central to useful assistance."}},{"@type":"Question","name":"How do you measure whether it works?","acceptedAnswer":{"@type":"Answer","text":"We define the task, the expected output and the review process, then evaluate whether the assistance reduces rework or improves understanding. A demo is not an evaluation."}},{"@type":"Question","name":"Do we need a data platform first?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. If the source information is fragmented or unreliable, the data layer may need attention before AI can be useful. We will identify that in the first conversation."}},{"@type":"Question","name":"Can you work with our existing product?","acceptedAnswer":{"@type":"Answer","text":"Yes. We can add an AI capability to an existing workflow, provided the integration points and review process can be made clear."}},{"@type":"Question","name":"How do you stop the model inventing requirements?","acceptedAnswer":{"@type":"Answer","text":"We separate deterministic extraction from interpretation, tie outputs back to source material and keep a reviewer responsible for what is used. Grounding and source references are design requirements, not post-processing ideas."}},{"@type":"Question","name":"How do you evaluate an AI workflow?","acceptedAnswer":{"@type":"Answer","text":"We define representative documents, the expected result and the review step, then compare against the current manual baseline. We look at errors, corrections and rework, not just whether a sample output looks impressive."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -196,6 +197,33 @@
 </div>
 </div>
 </section>
+<section class="section">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Buyer scenarios</p>
+<h2>Two document-heavy problems we address.</h2>
+<p>These scenarios show where grounded assistance earns its place: long documents, repeated reading and a clear review point before anything consequential happens.</p>
+</div>
+<div class="card-grid cols-2">
+<article class="card"><span class="card-tag">SCENARIO / BID PREPARATION</span><h3>Finding requirements inside a long tender pack</h3><p>A supplier's bid team receives a large returnable-document pack and needs to locate requirements, schedules, due dates and compliance items quickly. Extraction identifies structured fields and source locations; grounded assistance helps interpret and organise them. A named reviewer confirms what goes into the response, and every output remains traceable to the pack.</p><p>Evidence: <a class="link-arrow" href="/work/ai-tenders-sa/">AI Tenders SA case study →</a> · <a class="link-arrow" href="/products/ai-tenders-sa/">AI Tenders SA product overview →</a></p></article>
+<article class="card"><span class="card-tag">SCENARIO / COMPLIANCE INTAKE</span><h3>Classifying incoming documents with exceptions</h3><p>An operations team receives batches of similar documents in different layouts and must identify fields, missing evidence and exceptions before routing work. The pipeline extracts what it can deterministically, flags uncertain items, and sends them to a review queue where a person corrects or approves the record before it changes another system.</p><p>Evidence: <a class="link-arrow" href="/insights/tenders-sa-engineering/ai-tender-document-analysis-architecture/">AI tender document analysis architecture →</a> · <a class="link-arrow" href="/insights/artificial-intelligence/document-workflows-human-review/">Document workflows with human review →</a></p></article>
+</div>
+</div>
+</section>
+<section class="section section-muted">
+<div class="wrap">
+<div class="section-heading">
+<p class="eyebrow">Delivery detail</p>
+<h2>Artefacts, models and success measures.</h2>
+</div>
+<div class="card-grid">
+<article class="card"><span class="card-tag">ARTEFACTS</span><h3>What an AI engagement leaves behind</h3><p>A document pipeline, defined extraction fields, grounding and retrieval rules, a review interface or approval step, an evaluation set of representative documents, documented failure modes and integration points into the workflow or product.</p></article>
+<article class="card"><span class="card-tag">ENGAGEMENT MODELS</span><h3>Scoped evaluation, capability build or workflow delivery</h3><p>We can run a bounded evaluation on a defined document set to test whether the task is suitable, add an AI capability to an existing product, or deliver a complete document workflow including the review step and operations.</p></article>
+<article class="card"><span class="card-tag">SUCCESS MEASURES</span><h3>How we know assistance works</h3><p>Before building we agree the task and a baseline: time spent finding or re-keying information, reviewer corrections, exceptions reaching a person, and whether the output is trusted enough to use. Evaluation uses representative documents rather than a polished demo.</p></article>
+</div>
+<p class="help u-mt-3">Out of scope by default: autonomous approval or submission, replacing accountable professional judgement, and applying AI to clean deterministic rules that business automation can handle more simply. Where source data is unreliable, a data platform may need to come first.</p>
+</div>
+</section>
 <section class="section section-muted">
 <div class="wrap">
 <div class="section-heading">
@@ -208,6 +236,8 @@
 <article class="card"><h3>How do you measure whether it works?</h3><p>We define the task, the expected output and the review process, then evaluate whether the assistance reduces rework or improves understanding. A demo is not an evaluation.</p></article>
 <article class="card"><h3>Do we need a data platform first?</h3><p>Sometimes. If the source information is fragmented or unreliable, the data layer may need attention before AI can be useful. We will identify that in the first conversation.</p></article>
 <article class="card"><h3>Can you work with our existing product?</h3><p>Yes. We can add an AI capability to an existing workflow, provided the integration points and review process can be made clear.</p></article>
+<article class="card"><h3>How do you stop the model inventing requirements?</h3><p>We separate deterministic extraction from interpretation, tie outputs back to source material and keep a reviewer responsible for what is used. Grounding and source references are design requirements, not post-processing ideas.</p></article>
+<article class="card"><h3>How do you evaluate an AI workflow?</h3><p>We define representative documents, the expected result and the review step, then compare against the current manual baseline. We look at errors, corrections and rework, not just whether a sample output looks impressive.</p></article>
 </div>
 </div>
 </section>
