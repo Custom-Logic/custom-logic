@@ -385,6 +385,7 @@ footer{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8v
 .page-hero .help{color:var(--muted-dark)}
 .page-intro .lead{color:var(--muted)}
 [data-hub-intro],[data-hub-intro2]{max-width:760px;margin-top:16px;color:var(--text)}
+.page-hero [data-hub-intro],.page-hero [data-hub-intro2]{color:var(--muted-dark)}
 
 /* Product hero */
 .product-hero{padding:clamp(56px,8vw,100px) 0;background:linear-gradient(180deg,var(--ink-800),var(--ink-900));color:var(--on-dark)}
@@ -481,6 +482,8 @@ footer{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8v
 .u-max-820{max-width:820px}
 .u-text{color:var(--text)}
 .u-muted{color:var(--muted)}
+.page-hero .u-text,.product-hero .u-text,.hero .u-text{color:var(--on-dark)}
+.page-hero .u-muted,.product-hero .u-muted,.hero .u-muted{color:var(--muted-dark)}
 .u-stack{display:grid;gap:var(--grid-gap)}
 .u-center{text-align:center}
 .u-hide-mobile{display:initial}
@@ -528,9 +531,9 @@ body{background-image:none!important}
 a{color:#000;text-decoration:none}
 .hero,.product-hero,.page-hero,.section-dark,.section-muted,.hero:before,.section-dark:before,.product-hero:before,.page-hero:before,footer:before,.platform-index:before{background:#fff!important;color:#000!important}
 .hero:before,.hero:after,.section-dark:before,.section-dark:after,.product-hero:before,.product-hero:after,.page-hero:before,.page-hero:after,footer:before,footer:after,.platform-index:before,.platform-index:after{display:none!important}
-.section-dark .lead,.hero .lead,.product-hero .lead,.page-hero .lead,.hero .signal,.page-hero .help{color:#222!important}
+.section-dark .lead,.hero .lead,.product-hero .lead,.page-hero .lead,.hero .signal,.page-hero .help,.page-hero [data-hub-intro],.page-hero [data-hub-intro2],.page-hero .u-muted,.product-hero .u-muted,.hero .u-muted{color:#222!important}
 .section-dark .eyebrow,.hero .eyebrow,.product-hero .eyebrow,.page-hero .eyebrow{color:#000!important}
-.section-dark h1,.section-dark h2,.section-dark h3,.product-hero h1,.product-hero h2,.product-hero h3,.hero h1,.hero h2,.hero h3,.page-hero h1,.page-hero h2,.page-hero h3{color:#000!important}
+.section-dark h1,.section-dark h2,.section-dark h3,.product-hero h1,.product-hero h2,.product-hero h3,.hero h1,.hero h2,.hero h3,.page-hero h1,.page-hero h2,.page-hero h3,.page-hero .u-text,.product-hero .u-text,.hero .u-text{color:#000!important}
 }
 }
 
