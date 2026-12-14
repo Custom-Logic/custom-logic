@@ -45,16 +45,16 @@ function esc(value) {
 function iconHtml(size, maskable = false) {
   const mark = maskable ? size * 0.4 : size * 0.5;
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fontsCss}
-*{margin:0;padding:0;box-sizing:border-box}html,body{width:${size}px;height:${size}px;overflow:hidden;background:#0B3D2E}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:${size}px;height:${size}px;overflow:hidden;background:#1F7A5A}
 body{display:grid;place-items:center}
-.mark{width:${mark}px;height:${mark}px;display:grid;place-items:center;color:#C9A227;font-family:'DM Mono',monospace;font-weight:500;font-size:${mark * 0.44}px;letter-spacing:-1px}
+.mark{width:${mark}px;height:${mark}px;display:grid;place-items:center;color:#FFE08A;font-family:'DM Mono',monospace;font-weight:500;font-size:${mark * 0.44}px;letter-spacing:-1px}
 </style></head><body><div class="mark">CL</div></body></html>`;
 }
 
 function iconSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Custom Logic">
-<rect width="64" height="64" rx="13" fill="#0B3D2E"/>
-<text x="32" y="41" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="25" font-weight="600" fill="#C9A227" letter-spacing="-1">CL</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Custom Logic SA">
+<rect width="64" height="64" rx="13" fill="#1F7A5A"/>
+<text x="32" y="41" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="25" font-weight="600" fill="#FFE08A" letter-spacing="-1">CL</text>
 </svg>
 `;
 }
@@ -243,16 +243,18 @@ try {
   await screenshot(ogHtml('Software product engineering from South Africa', 'Custom Logic'), path.join(OUT_OG, 'custom-logic.png'), 1200, 630);
 
   let count = 0;
-  for (const [pathname, data] of Object.entries(PAGES)) {
-    const title = data.h1.replace(/\.$/, '');
-    const category = categoryFor(pathname, data);
-    const slug = pathname === '/' ? 'home' : pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-');
-    const out = path.join(OUT_OG_PAGES, slug + '.png');
-    await screenshot(ogHtml(title, category), out, 1200, 630);
-    const s = pngSize(out);
-    if (s.w !== 1200 || s.h !== 630) throw new Error(`${slug} wrong size ${s.w}x${s.h}`);
-    if (s.bytes > 300 * 1024) console.warn('over 300KB', slug, s.bytes);
-    count++;
+  if (!process.argv.includes('--icons-only')) {
+    for (const [pathname, data] of Object.entries(PAGES)) {
+      const title = data.h1.replace(/\.$/, '');
+      const category = categoryFor(pathname, data);
+      const slug = pathname === '/' ? 'home' : pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+      const out = path.join(OUT_OG_PAGES, slug + '.png');
+      await screenshot(ogHtml(title, category), out, 1200, 630);
+      const s = pngSize(out);
+      if (s.w !== 1200 || s.h !== 630) throw new Error(`${slug} wrong size ${s.w}x${s.h}`);
+      if (s.bytes > 300 * 1024) console.warn('over 300KB', slug, s.bytes);
+      count++;
+    }
   }
 
   for (const f of ['favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest']) {
