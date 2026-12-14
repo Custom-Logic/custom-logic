@@ -14,7 +14,7 @@ const ORG = {
   '@type': 'Organization',
   '@id': ORG_ID,
   name: 'Custom Logic SA Pty Ltd',
-  alternateName: 'Custom Logic',
+  alternateName: 'Custom Logic SA',
   url: SITE + '/',
   logo: { '@type': 'ImageObject', url: SITE + '/assets/og/custom-logic-logo.png', width: 512, height: 512 },
   image: SITE + DEFAULT_OG,
@@ -43,7 +43,7 @@ const OFFER = (pageUrl) => ({
   '@type': 'Offer',
   '@id': SITE + '/#hostinger-offer',
   name: 'Hostinger web hosting - 60% off',
-  description: "Get 60% off eligible Hostinger web hosting plans through Custom Logic's referral link. Discount and eligibility are set by Hostinger and subject to change.",
+  description: "Get 60% off eligible Hostinger web hosting plans through Custom Logic SA's referral link. Discount and eligibility are set by Hostinger and subject to change.",
   url: HOSTINGER_URL,
   category: 'Web hosting',
   availability: 'https://schema.org/InStock',
@@ -56,9 +56,9 @@ const FAQ = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    ['What is the Hostinger 60% off offer?', "Through Custom Logic's referral link, Hostinger offers 60% off eligible web hosting plans. The discount is applied by Hostinger at checkout and can change."],
+    ['What is the Hostinger 60% off offer?', "Through Custom Logic SA's referral link, Hostinger offers 60% off eligible web hosting plans. The discount is applied by Hostinger at checkout and can change."],
     ['How do I claim the discount?', 'Use the Claim 60% off button on this page. It opens Hostinger with our referral code, and the available discount is shown at checkout.'],
-    ['Does Custom Logic earn from this offer?', 'Yes. If you sign up through our referral link, we may earn a commission at no extra cost to you. The price you pay is set by Hostinger.'],
+    ['Does Custom Logic SA earn from this offer?', 'Yes. If you sign up through our referral link, we may earn a commission at no extra cost to you. The price you pay is set by Hostinger.'],
     ['Is the Hostinger offer available in South Africa?', 'The referral link works worldwide, including South Africa. Plan availability, pricing and currency are set by Hostinger for your region.'],
     ['Who is Hostinger?', 'Hostinger is a web hosting provider offering shared, WordPress, cloud and VPS hosting plans for websites, stores and applications.'],
   ].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })),
@@ -128,7 +128,7 @@ function jsonLdFor(pathname, data, ogImage) {
     }
     blocks.push(page);
   } else if (['article', 'case', 'report'].includes(data.type)) {
-    const author = data.author || { name: 'Custom Logic Editorial', url: '/company/about/' };
+    const author = data.author || { name: 'Custom Logic SA Editorial', url: '/company/about/' };
     const authorNode = author.type === 'Person'
       ? { '@type': 'Person', name: author.name, url: SITE + author.url }
       : { '@type': 'Organization', name: author.name, url: SITE + author.url };
@@ -202,7 +202,7 @@ function buildHead(pathname, data) {
   const pageUrl = SITE + pathname;
   const ogImage = ogImageFor(pathname);
   const isArticle = ['article', 'case', 'report'].includes(data.type);
-  const ogAlt = `${data.h1.replace(/\.$/, '')} | Custom Logic`;
+  const ogAlt = `${data.h1.replace(/\.$/, '')} | Custom Logic SA`;
   const lines = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',

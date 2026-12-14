@@ -166,7 +166,7 @@ describe("lead emails", () => {
     assert.equal(autoReply.replyTo, config.replyTo);
     assert.deepEqual(autoReply.from, {
       email: config.from,
-      name: "Custom Logic",
+      name: "Custom Logic SA",
     });
 
     const notification = sender.messages.find((message) =>
@@ -177,7 +177,7 @@ describe("lead emails", () => {
     assert.equal(notification.replyTo, lead.email);
     assert.deepEqual(notification.from, {
       email: config.from,
-      name: "Custom Logic",
+      name: "Custom Logic SA",
     });
   });
 
@@ -252,7 +252,7 @@ describe("transactional templates", () => {
       assert.ok(email.text.includes("independent"));
       assert.ok(email.html.includes("independent"));
       assert.ok(email.html.includes("custom-logic-logo.png"));
-      assert.ok(email.html.includes("Custom Logic"));
+      assert.ok(email.html.includes("Custom Logic SA"));
     }
   });
 });

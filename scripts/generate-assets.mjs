@@ -99,7 +99,7 @@ h1{max-width:1000px;font-size:${size}px;line-height:1.07;letter-spacing:-${(size
 .note{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:1px;text-transform:uppercase;color:#5B665F}
 .accent{color:#C9A227}
 </style></head><body><div class="frame">
-<div class="top"><div class="brand"><span class="mark">CL</span><span>Custom Logic</span></div><span class="pill">${esc(category)}</span></div>
+<div class="top"><div class="brand"><span class="mark">CL</span><span>Custom Logic SA</span></div><span class="pill">${esc(category)}</span></div>
 <h1>${esc(title)}</h1>
 <div class="bottom"><span class="domain">customlogic.tech</span><span class="note">Software product engineering <span class="accent">/</span> South Africa</span></div>
 </div></body></html>`;
@@ -223,8 +223,8 @@ try {
   ]));
 
   const manifest = {
-    name: 'Custom Logic',
-    short_name: 'Custom Logic',
+    name: 'Custom Logic SA',
+    short_name: 'Custom Logic SA',
     description: 'Software product engineering from South Africa.',
     start_url: '/',
     scope: '/',
@@ -240,7 +240,7 @@ try {
   };
   fs.writeFileSync(path.join(ROOT, 'site.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
 
-  await screenshot(ogHtml('Software product engineering from South Africa', 'Custom Logic'), path.join(OUT_OG, 'custom-logic.png'), 1200, 630);
+  await screenshot(ogHtml('Software product engineering from South Africa', 'Custom Logic SA'), path.join(OUT_OG, 'custom-logic.png'), 1200, 630);
 
   let count = 0;
   if (!process.argv.includes('--icons-only')) {

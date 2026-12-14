@@ -7,9 +7,9 @@ export type RenderedEmail = {
 };
 
 const DISCLAIMER =
-  "Custom Logic is an independent software company. It is not affiliated with, endorsed by, or an official portal of any government body, regulator, or third-party platform.";
+  "Custom Logic SA is an independent software company. It is not affiliated with, endorsed by, or an official portal of any government body, regulator, or third-party platform.";
 
-const BRAND = "Custom Logic";
+const BRAND = "Custom Logic SA";
 const BRAND_COLOR = "#0B3D2E";
 const BRAND_LOGO_URL = "https://customlogic.tech/assets/og/custom-logic-logo.png";
 
@@ -67,7 +67,7 @@ export function leadAutoReplyEmail(input: {
         paragraph(
           `In the meantime you can review our services at <a href="${escapeHtml(siteUrl)}/services/" style="color:#0f172a;font-weight:600;">${escapeHtml(siteUrl)}/services/</a>.`,
         ),
-        paragraph("Regards,<br />The Custom Logic team"),
+        paragraph("Regards,<br />The Custom Logic SA team"),
       ].join(""),
     ),
     text: [
@@ -78,7 +78,7 @@ export function leadAutoReplyEmail(input: {
       `Services: ${siteUrl}/services/`,
       "",
       "Regards,",
-      "The Custom Logic team",
+      "The Custom Logic SA team",
       "",
       DISCLAIMER,
     ].join("\n"),

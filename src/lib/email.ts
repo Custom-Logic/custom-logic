@@ -33,7 +33,7 @@ export class EmailError extends Error {
 }
 
 const DEFAULT_FROM = "notifications@customlogic.tech";
-const DEFAULT_FROM_NAME = "Custom Logic";
+const DEFAULT_FROM_NAME = "Custom Logic SA";
 const DEFAULT_SITE_URL = "https://customlogic.tech";
 
 type RuntimeProcess = { env?: Record<string, string | undefined> };
