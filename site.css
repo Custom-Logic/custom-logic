@@ -383,7 +383,6 @@ footer{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8v
 .page-hero h1{font-size:var(--text-h1-page);letter-spacing:-.035em}
 .page-hero .actions{margin-top:24px}
 .page-hero .help{color:var(--muted-dark)}
-.page-intro .lead{color:var(--muted)}
 [data-hub-intro],[data-hub-intro2]{max-width:760px;margin-top:16px;color:var(--text)}
 .page-hero [data-hub-intro],.page-hero [data-hub-intro2]{color:var(--muted-dark)}
 
