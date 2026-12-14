@@ -22,7 +22,7 @@ remote = true
 [vars]
 APP_URL = "https://customlogic.tech"
 EMAIL_FROM = "notifications@customlogic.tech"
-EMAIL_FROM_NAME = "Custom Logic"
+EMAIL_FROM_NAME = "Custom Logic SA"
 
 [[routes]]
 pattern = "customlogic.tech"
