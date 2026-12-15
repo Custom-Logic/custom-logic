@@ -1,7 +1,7 @@
 # Custom Logic keyword map
 
-Scope: 64 indexable pages on https://customlogic.tech.
-Prepared: 1 December 2026. Updated: 14 December 2026.
+Scope: 73 indexable pages on https://customlogic.tech.
+Prepared: 1 December 2026. Updated: 15 December 2026.
 
 ## Method and evidence limits
 
@@ -68,6 +68,15 @@ Action: after deployment, validate every Low and Medium row in Search Console Qu
 | /insights/digital-innovation/ | Informational hub | digital innovation South Africa | regulated industries, compliance software | Low | On-site evidence |
 | /insights/digital-innovation/security-workforce-compliance/ | Informational | security workforce compliance | PSiRA workforce, security company compliance | Medium | On-site evidence |
 | /insights/digital-innovation/psira-compliance-checklist/ | Informational and product | PSiRA compliance checklist | PSiRA company records, personnel verification, audit evidence | Medium | On-site evidence |
+| /insights/digital-innovation/psira-south-africa-guide/ | Informational pillar | psira | PSiRA registration, PSiRA verification, security company registration, Private Security Industry Regulatory Authority | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/psira-registration-guide/ | Informational process guide | psira registration | www psira co za online registration, security company registration, security service provider registration, individual PSiRA registration | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/psira-business-verification/ | Informational due diligence | psira business verification | PSiRA verification, security company verification, verify a security service provider, security company due diligence | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/psira-grades-check/ | Informational workforce guide | psira grades check | PSiRA grades check, PSiRA officer verification, security officer grades, PSiRA registration status, security officer qualifications | Medium | Supplied keyword dataset; supplied `edc` suffix unresolved and not used as a grade or claim |
+| /insights/digital-innovation/psira-check-id-number/ | Informational lookup guide | psira check with id number online | PSiRA verification, check PSiRA status online, PSiRA officer lookup, PSiRA registration number | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/psira-renewal-certificate-download/ | Informational renewal guide | psira renewal certificate download | PSiRA renewal, PSiRA certificate download, PSiRA registration expiry, security officer renewal, security business renewal | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/psira-security-tenders/ | Informational procurement guide | psira tenders | security tenders South Africa, PSiRA compliance for tenders, tender compliance documents, security workforce verification | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/security-company-registration-south-africa/ | Informational business formation guide | security company registration | PSiRA registration, PSiRA business registration, CIPC company registration, security service provider, security business compliance | Medium | Supplied keyword dataset; on-site evidence |
+| /insights/digital-innovation/security-company-compliance-infrastructure/ | Thought leadership | security compliance infrastructure | security company compliance, PSiRA workforce records, compliance records, audit trail, expiry tracking, POPIA | Low | Descriptive topic from existing site research vocabulary; no fresh keyword validation |
 | /insights/software-engineering/ | Informational hub | software engineering insights South Africa | SaaS architecture, reliability | Medium | On-site evidence |
 | /insights/software-engineering/scalable-saas-south-africa/ | Informational | building scalable SaaS in South Africa | SaaS architecture, scaling software | Medium | On-site evidence |
 | /insights/software-engineering/reliability-lessons-live-platform/ | Informational | reliability lessons live platform | data pipeline reliability, production operations | Medium | On-site evidence |
